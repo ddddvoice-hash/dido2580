@@ -81,5 +81,30 @@ img[src$="tuxedo-mask.jpg"]{object-position:center 22%}
 .credits-band .wrap{flex-wrap:wrap;justify-content:flex-start;column-gap:clamp(18px,3vw,42px)}
 .credits-band p{overflow-wrap:anywhere}
 :lang(ja) .credits-band span,:lang(zh-CN) .credits-band span,:lang(th) .credits-band span{letter-spacing:.04em}
-/* 2026-11 fixes: side label crowds the edge on tablet/mobile */
+
+.acting{padding-top:36px;padding-bottom:68px;scroll-margin-top:30px}
+.acting .section-head{margin-bottom:22px}
+.acting-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:16px}
+.acting-reel{position:relative;display:flex;min-height:290px;align-self:start;align-items:flex-end;overflow:hidden;border:1px solid #524438;border-radius:10px;background:#2c211b;color:var(--text);text-decoration:none;isolation:isolate}
+.acting-reel img{position:absolute;inset:0 0 0 auto;width:72%;height:100%;object-fit:cover;object-position:50% 29%;z-index:-2}
+.acting-reel::before{position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(90deg,#2c211b 3%,#2c211b 23%,transparent 85%),linear-gradient(0deg,#151513 2%,#15151399 40%,transparent 100%)}
+.acting-reel-copy{display:grid;gap:8px;padding:clamp(18px,2vw,28px)}
+.acting-reel-source{color:#f1bc9d;font-size:.78rem;line-height:1.35}
+.acting-reel-title{font-size:clamp(1.45rem,3vw,2.35rem);line-height:1.07}
+.acting-reel-button{display:inline-flex;gap:.55rem;align-items:center;margin-top:5px;font-size:.84rem;font-weight:700;color:#ffb293}
+.acting-reel:hover,.acting-play:hover{border-color:var(--accent)}
+.acting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;list-style:none;margin:0;padding:0}
+.acting-play{height:100%;min-height:72px;display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:11px;align-items:center;background:#222721;border:1px solid #424b40;border-radius:8px;color:var(--text);padding:7px;text-align:start;text-decoration:none}
+.acting-thumbnail{width:80px;height:54px;object-fit:cover;border-radius:4px;background:#171912}
+.acting-card-label{display:grid;gap:3px}
+.acting-play strong,.acting-play small{line-height:1.35;overflow-wrap:anywhere}
+.acting-play strong{font-size:.89rem}
+.acting-play small{color:var(--muted);font-size:.76rem}
+.acting-play-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#ffb293;background:#443027}
+.acting-play-icon .play-icon,.acting-reel-button .play-icon{border-top-width:5px;border-bottom-width:5px;border-left-width:7px}
+.acting-channel{display:inline-block;margin-top:10px;color:var(--muted);font-size:.78rem;text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:850px){.acting-layout{grid-template-columns:minmax(0,1fr)}.acting-reel{min-height:210px}.acting-reel img{width:58%}.acting{padding-top:22px;padding-bottom:44px}}
+@media(max-width:540px){.acting-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* fix: side label crowds the edge on tablet/mobile */
 @media (max-width:1100px){.portrait-side{display:none}}
