@@ -1,0 +1,83 @@
+/* effects.css — 시각 효과 모음. 이 파일과 effects.js 를 빼면 원래 화면으로 돌아갑니다.
+ * 모든 움직임은 '동작 줄이기' 설정 사용자에게는 꺼집니다(맨 아래). */
+
+/* 1. 상단 스크롤 진행 막대 */
+.fx-progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(var(--fx-scroll,0));background:linear-gradient(90deg,var(--accent),#ffc2a8);z-index:60;pointer-events:none}
+
+/* 2. 히어로: 음파 배경 캔버스 + 마우스 따라오는 빛 */
+.hero{position:relative;isolation:isolate}
+body{overflow-x:clip}
+.fx-hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55;pointer-events:none}
+.fx-glow{position:absolute;width:520px;height:520px;left:var(--fx-x,30%);top:var(--fx-y,40%);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ff794f22 0%,#ff794f0a 35%,transparent 70%);z-index:-1;pointer-events:none;transition:left .25s ease-out,top .25s ease-out}
+
+/* 3. 히어로 첫 등장 */
+.fx-ready .hero .eyebrow,.fx-ready .hero h1,.fx-ready .hero .intro,.fx-ready .hero-actions,.fx-ready .hero-credit{animation:fx-rise .9s cubic-bezier(.2,.7,.2,1) both}
+.fx-ready .hero h1{animation-name:fx-unmask;animation-duration:1.1s;animation-delay:.1s}
+.fx-ready .hero .intro{animation-delay:.35s}
+.fx-ready .hero-actions{animation-delay:.5s}
+.fx-ready .hero-credit{animation-delay:.65s}
+.fx-ready .portrait{animation:fx-portrait 1.2s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes fx-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fx-unmask{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(28px)}to{opacity:1;clip-path:inset(0 0 -10% 0);transform:none}}
+@keyframes fx-portrait{from{opacity:0;transform:scale(.94) translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* 4. '시작됩니다.' 강조 단어 빛 흐름 */
+.hero h1 em{background:linear-gradient(100deg,var(--accent) 0%,var(--accent) 40%,#ffd5c2 50%,var(--accent) 60%,var(--accent) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fx-shine 5s ease-in-out 1.4s infinite}
+@keyframes fx-shine{0%,60%{background-position:100% 0}100%{background-position:-50% 0}}
+
+/* 5. 프로필 사진: 마우스 기울기 + 빛 반사 */
+.portrait{transform-style:preserve-3d;will-change:transform}
+.portrait.fx-tilt{transform:perspective(900px) rotateX(var(--fx-rx,0deg)) rotateY(var(--fx-ry,0deg));transition:transform .2s ease-out}
+.portrait .fx-glare{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--fx-gx,50%) var(--fx-gy,30%),#ffffff26,transparent 55%);opacity:0;transition:opacity .3s}
+.portrait.fx-tilt:hover .fx-glare{opacity:1}
+
+/* 6. 스크롤 등장 (섹션·카드·목록이 아래에서 떠오름) */
+.fx-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--fx-delay,0s)}
+.fx-reveal.fx-in{opacity:1;transform:none}
+
+/* 7. 대표 샘플 카드: 3D 기울기 + 재생 중 맥동 링 */
+.feature-card{transition:transform .25s ease-out}
+.feature-card.fx-tilt{transform:perspective(800px) rotateX(var(--fx-rx,0deg)) rotateY(var(--fx-ry,0deg)) translateY(-4px)}
+.feature-visual:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--fx-gx,50%) var(--fx-gy,0%),#ffffff22,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.feature-card.fx-tilt .feature-visual:after{opacity:1}
+.feature-card.active .round-play,.row.active .row-play{animation:fx-pulse 1.6s ease-out infinite}
+@keyframes fx-pulse{0%{box-shadow:0 0 0 0 #ff794f88}100%{box-shadow:0 0 0 16px #ff794f00}}
+
+/* 8. 샘플 목록: 마우스 올리면 왼쪽 강조선, 재생 중이면 이퀄라이저 */
+.row{position:relative}
+.row:before{content:'';position:absolute;left:-14px;top:18%;bottom:18%;width:2px;background:var(--accent);transform:scaleY(0);transition:transform .25s ease}
+.row:hover:before,.row.active:before{transform:scaleY(1)}
+.row:hover .row-cover{transform:scale(1.06)}
+.row-cover{transition:transform .3s ease}
+.fx-eq{display:none;align-items:flex-end;gap:2px;height:12px;margin-left:8px;vertical-align:middle}
+.fx-eq i{width:2px;background:var(--accent);border-radius:1px;animation:fx-eq .9s ease-in-out infinite}
+.fx-eq i:nth-child(2){animation-delay:-.3s}.fx-eq i:nth-child(3){animation-delay:-.6s}.fx-eq i:nth-child(4){animation-delay:-.15s}
+.row.active.fx-playing .fx-eq{display:inline-flex}
+@keyframes fx-eq{0%,100%{height:3px}50%{height:12px}}
+
+/* 9. 버튼: 누르면 물결 + 자석처럼 따라오는 주요 버튼 */
+.fx-ripple-host{position:relative;overflow:hidden}
+.fx-ripple{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:#ffffff66;pointer-events:none;animation:fx-ripple .6s ease-out forwards}
+@keyframes fx-ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.primary.fx-magnet{transition:transform .2s ease-out,background .2s}
+
+/* 10. 하단 플레이어: 실시간 파형 춤 + 진행 위치 빛 */
+.player-wave i{transition:height .12s ease-out}
+.player-wave i.played:last-of-type,.player-wave i.fx-head{box-shadow:0 0 10px 2px #ff794faa;background:#ffb59a}
+.player:not([hidden]){animation:fx-slide-up .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes fx-slide-up{from{transform:translateY(100%)}to{transform:none}}
+.now img{transition:transform .4s}
+.player.fx-live .now img{animation:fx-breathe 2.4s ease-in-out infinite}
+@keyframes fx-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+/* 11. 필터 버튼 눌림 */
+.filter{transition:background .2s,color .2s,border-color .2s,transform .15s}
+.filter:active{transform:scale(.95)}
+
+/* 동작 줄이기 설정: 움직임 전부 끔 */
+@media (prefers-reduced-motion:reduce){
+  .fx-hero-canvas,.fx-glow,.fx-progress{display:none}
+  .fx-reveal{opacity:1;transform:none;transition:none}
+  .fx-ready .hero *,.fx-ready .portrait,.hero h1 em,.feature-card.active .round-play,.row.active .row-play,.fx-eq i,.player:not([hidden]),.player.fx-live .now img{animation:none!important}
+  .portrait.fx-tilt,.feature-card.fx-tilt{transform:none}
+}

@@ -58,6 +58,22 @@ style.css 맨 끝에는 아래 CSS를 추가해줘. 그리고 배포해줘.
 재방문 이어듣기, 3개 청취 시 1회 의뢰 안내, GA4 이벤트. 자세한 내용은 `성장전략.md`.
 ※ 이 폴더의 `index.html`·`style.css` 에는 이미 반영돼 있으니, 4개 파일 + `growth.js` 로 덮어쓰면 한 번에 끝납니다.
 
+## 지시문 2-2 — 시각 효과 (effects.js / effects.css)
+
+```
+effects.js 와 effects.css 를 dist 에 추가하고,
+index.html 의 style.css 링크 뒤에 <link rel="stylesheet" href="effects.css?v=1">,
+growth.js 스크립트 뒤에 <script src="effects.js?v=1" defer></script> 를 넣고 배포해줘.
+```
+효과: 히어로 등장 애니메이션·강조 단어 빛 흐름·소리에 반응하는 음파 배경·마우스 따라오는 빛,
+사진/대표 카드 3D 기울기와 빛 반사, 스크롤 등장, 재생 중 이퀄라이저·맥동 링, 버튼 물결·자석 효과,
+플레이어 파형 춤, 상단 스크롤 진행 막대. '동작 줄이기' 설정 사용자와 터치 기기에서는 무거운 효과가 꺼집니다.
+문제가 생기면 두 줄만 지우면 원래대로 돌아갑니다.
+
+### 한 번에 끝내기
+이 폴더의 `index.html`, `style.css`, `app.js`, `samples.json`, `growth.js`, `effects.js`, `effects.css`
+7개를 dist 에 덮어쓰고 배포하면 지시문 2 · 2-1 · 2-2 가 모두 반영됩니다.
+
 ## 지시문 3 — 다음 개선 (자료·결정 필요)
 
 ```
