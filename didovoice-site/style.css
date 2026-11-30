@@ -108,3 +108,13 @@ img[src$="tuxedo-mask.jpg"]{object-position:center 22%}
 
 /* fix: side label crowds the edge on tablet/mobile */
 @media (max-width:1100px){.portrait-side{display:none}}
+/* growth.js: 의뢰 버튼·공유·재방문 배너 */
+.player-extra .growth-cta{width:auto;height:auto;padding:8px 14px;border-radius:4px;background:var(--accent);color:#181b17;font-size:12px;font-weight:700;white-space:nowrap}
+.player-extra .growth-cta:hover{background:#ff966e}
+.player-extra .growth-share svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.growth-banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 22px;padding:14px 18px;background:#20271f;border-left:2px solid var(--accent);font-size:14px}
+.growth-banner span{flex:1;min-width:200px;color:#dfe3d8}
+.growth-banner .primary{padding:8px 16px;font-size:13px}
+.growth-dismiss{border:0;background:none;color:var(--muted);font-size:14px;padding:4px 6px}
+.toast.growth-toast{max-width:min(520px,calc(100% - 32px));line-height:1.6;pointer-events:auto}
+.growth-toast-btn{border:0;background:none;color:#a23d1c;font-weight:700;padding:0 0 0 4px;text-decoration:underline}

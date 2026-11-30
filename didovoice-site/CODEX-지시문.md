@@ -45,6 +45,19 @@ dist 에서 다음을 수정하고 배포해줘.
 ```
 (또는 이 폴더의 `index.html`, `style.css`, `app.js`, `samples.json` 4개로 덮어써도 같습니다.)
 
+## 지시문 2-1 — 섭외 전환 기능 추가 (growth.js)
+
+```
+이 파일(growth.js)을 dist/growth.js 로 추가하고,
+index.html 의 booking.js 스크립트 태그 바로 뒤에
+<script src="growth.js?v=1" defer></script> 를 넣어줘.
+style.css 맨 끝에는 아래 CSS를 추가해줘. 그리고 배포해줘.
+(growth.js 내용과 CSS는 Claude가 준 didovoice-site 폴더의 파일 그대로)
+```
+기능: 플레이어 "이 목소리로 의뢰" 버튼(들은 샘플 자동 입력), 샘플 링크 공유(`?s=샘플id`),
+재방문 이어듣기, 3개 청취 시 1회 의뢰 안내, GA4 이벤트. 자세한 내용은 `성장전략.md`.
+※ 이 폴더의 `index.html`·`style.css` 에는 이미 반영돼 있으니, 4개 파일 + `growth.js` 로 덮어쓰면 한 번에 끝납니다.
+
 ## 지시문 3 — 다음 개선 (자료·결정 필요)
 
 ```
