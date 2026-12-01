@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.1.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.1.1/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.1.1/900.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/900.css">
+<style>
+:root{--bg:#0e0f0e;--text:#f4f5ef;--muted:#8f968d;--accent:#ff794f}
+*{box-sizing:border-box;margin:0}
+body{background:#333}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif}
+.slide.story{height:1920px}
+.brand{position:absolute;left:88px;display:flex;align-items:center;gap:20px}
+.brand b{font:700 64px/1 Georgia,serif;letter-spacing:-6px}.brand b i{font-style:normal;color:var(--accent)}
+.brand span{font-size:20px;font-weight:700;letter-spacing:4px;line-height:1.45}.brand span small{display:block;font-size:14px;font-weight:400;letter-spacing:3px;color:var(--muted)}
+canvas{position:absolute;left:0}
+.tl{position:absolute;left:0;right:0;text-align:center;font-size:44px;font-weight:900;letter-spacing:-1.5px}
+.tl em{font-style:normal;color:var(--accent)}
+.who{position:absolute;left:0;right:0;text-align:center;font-size:24px;color:var(--muted);letter-spacing:2px}
+.url{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px;font-size:34px;font-weight:700;letter-spacing:.5px}
+.url:before{content:'';width:48px;height:3px;background:var(--accent)}
+.ja{font-family:"Noto Sans JP",sans-serif}
+.ja .tl{letter-spacing:0}
+</style></head><body>
+<section class="slide en" id="feed-en">
+  <div class="brand" style="top:84px"><b>tk<i>.</i></b><span>TITUS KIM<small>KOREAN VOICE ACTOR</small></span></div>
+  <canvas data-top="240" data-h="760"></canvas>
+  <p class="tl" style="top:1040px">Every voice <em>has a face.</em></p>
+  <p class="who" style="top:1124px">Korean voice actor Titus Kim · Daewon Broadcasting 2nd Class</p>
+  <div class="url" style="bottom:84px">didovoice.com</div>
+</section>
+<section class="slide story en" id="story-en">
+  <div class="brand" style="top:270px"><b>tk<i>.</i></b><span>TITUS KIM<small>KOREAN VOICE ACTOR</small></span></div>
+  <canvas data-top="540" data-h="760"></canvas>
+  <p class="tl" style="top:1390px">Every voice <em>has a face.</em></p>
+  <p class="who" style="top:1474px">Korean voice actor Titus Kim · Daewon Broadcasting 2nd Class</p>
+  <div class="url" style="bottom:290px">didovoice.com</div>
+</section>
+<section class="slide ja" id="feed-ja">
+  <div class="brand" style="top:84px"><b>tk<i>.</i></b><span>TITUS KIM<small>KOREAN VOICE ACTOR</small></span></div>
+  <canvas data-top="240" data-h="760"></canvas>
+  <p class="tl" style="top:1040px">声にも、<em>顔</em>がある。</p>
+  <p class="who" style="top:1124px">韓国の声優 キム・ディド · 大元放送 公募2期</p>
+  <div class="url" style="bottom:84px">didovoice.com</div>
+</section>
+<section class="slide story ja" id="story-ja">
+  <div class="brand" style="top:270px"><b>tk<i>.</i></b><span>TITUS KIM<small>KOREAN VOICE ACTOR</small></span></div>
+  <canvas data-top="540" data-h="760"></canvas>
+  <p class="tl" style="top:1390px">声にも、<em>顔</em>がある。</p>
+  <p class="who" style="top:1474px">韓国の声優 キム・ディド · 大元放送 公募2期</p>
+  <div class="url" style="bottom:290px">didovoice.com</div>
+</section>
+<script>
+// 직접 그린 옆얼굴(오른쪽을 봄). 이 모양을 세로 막대들로 '샘플링'해서 파형 얼굴을 만든다.
+const HEAD='M215 690 C212 640 196 600 172 560 C112 486 88 392 110 300 C140 172 250 92 370 96 C486 100 560 178 566 282 C568 312 566 334 576 358 C588 386 612 414 622 438 C628 452 618 462 600 464 C604 476 606 484 598 492 C608 502 607 514 594 520 C600 538 594 556 578 564 C556 576 516 576 488 582 C482 612 488 650 500 690 Z';
+const MOUTH_Y=482;          // 입 높이 (도형 좌표)
+function draw(cv){
+  const W=1080,H=+cv.dataset.h,dpr=2;
+  cv.style.top=cv.dataset.top+'px';cv.style.width=W+'px';cv.style.height=H+'px';
+  cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  // 도형 좌표(약 90~880 x 90~690)를 캔버스 안에 배치
+  const s=H/640, ox=W/2-(500*s), oy=-80*s;          // 얼굴+음파 전체가 가운데 오도록
+  const off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d');
+  o.setTransform(s,0,0,s,ox,oy);o.fill(new Path2D(HEAD));
+  const px=o.getImageData(0,0,W,H).data;
+  const bar=6,gap=4,step=bar+gap;
+  const filled=(x,y)=>px[(y*W+x)*4+3]>128;
+  let lastFace=0;
+  // 1) 얼굴: 가로선마다 도형의 왼쪽~오른쪽 끝까지 그린다 → 오른쪽 끝들이 이마·코·입·턱 윤곽이 된다
+  ctx.fillStyle='#f4f5ef';
+  let seed=11;const rnd=()=>((seed=(seed*9301+49297)%233280)/233280);
+  const lh=6,lg=5,ls=lh+lg;
+  for(let y=0;y<H;y+=ls){
+    const cy=y+lh/2|0;let l=-1,r=-1;
+    for(let x=0;x<W;x++){if(filled(x,cy)){if(l<0)l=x;r=x;}}
+    if(l<0)continue;
+    lastFace=Math.max(lastFace,r);
+    const jl=rnd()*14;                                    // 뒤통수 쪽 끝만 살짝 들쭉날쭉 (얼굴 쪽 윤곽은 정확히)
+    roundH(ctx,l+jl,y,Math.max(lh,r-l-jl),lh);
+  }
+  // 2) 입에서 나오는 소리: 얼굴 오른쪽으로 주황 막대가 점점 작아지며 퍼짐
+  const my=MOUTH_Y*s+oy; ctx.fillStyle='#ff794f';
+  for(let i=1,x=lastFace+28;x<W-40;i++,x+=step){
+    const fade=Math.max(0,1-i/26);
+    const h=(30+rnd()*110)*(0.35+fade)*(i<3?0.6:1);
+    ctx.globalAlpha=0.35+0.65*fade;
+    roundBar(ctx,x,my-h/2,bar,Math.max(bar,h));
+  }
+  ctx.globalAlpha=1;
+}
+function roundH(c,x,y,w,h){const r=h/2;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.fill();}
+function roundBar(c,x,y,w,h){const r=w/2;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.fill();}
+document.querySelectorAll('canvas').forEach(draw);
+</script>
+</body></html>
