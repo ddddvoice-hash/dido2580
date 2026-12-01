@@ -1,0 +1,250 @@
+{
+ "game-character": {
+  "file": "media/demo-reel-game-character.mp3",
+  "duration": 58.8,
+  "cues": [
+   {
+    "at": 0.0,
+    "id": "trickster",
+    "title": "Dead by Daylight",
+    "role": "트릭스터 · 학지운",
+    "category": "게임"
+   },
+   {
+    "at": 7.3,
+    "id": "manju",
+    "title": "쿠키런: 킹덤",
+    "role": "만쥬맛 쿠키",
+    "category": "게임"
+   },
+   {
+    "at": 14.7,
+    "id": "tuxedo",
+    "title": "달의 요정 세일러문",
+    "role": "턱시도 가면",
+    "category": "애니메이션"
+   },
+   {
+    "at": 22.0,
+    "id": "buggy",
+    "title": "원피스",
+    "role": "버기",
+    "category": "애니메이션"
+   },
+   {
+    "at": 29.4,
+    "id": "ranger",
+    "title": "파워레인저 다이노소울",
+    "role": "소울 블루 · 멜트",
+    "category": "특촬"
+   },
+   {
+    "at": 36.8,
+    "id": "kamen-rider-w",
+    "title": "가면라이더 W (더블)",
+    "role": "까칠하고 반항적인 10대",
+    "category": "특촬"
+   },
+   {
+    "at": 44.1,
+    "id": "monster",
+    "title": "하스스톤",
+    "role": "괴물 캐릭터",
+    "category": "게임"
+   },
+   {
+    "at": 51.5,
+    "id": "fairytail",
+    "title": "페어리 테일",
+    "role": "아리아",
+    "category": "애니메이션"
+   }
+  ]
+ },
+ "commercial": {
+  "file": "media/demo-reel-commercial.mp3",
+  "duration": 58.8,
+  "cues": [
+   {
+    "at": 0.0,
+    "id": "nintendo",
+    "title": "Nintendo Switch",
+    "role": "TVCM",
+    "category": "광고"
+   },
+   {
+    "at": 7.3,
+    "id": "asahi-shokusai",
+    "title": "아사히 쇼쿠사이",
+    "role": "생맥주캔 TVCM · 15초",
+    "category": "광고"
+   },
+   {
+    "at": 14.7,
+    "id": "adidas",
+    "title": "아디다스",
+    "role": "스포츠 광고",
+    "category": "광고"
+   },
+   {
+    "at": 22.0,
+    "id": "posco",
+    "title": "포스코",
+    "role": "TVCM",
+    "category": "광고"
+   },
+   {
+    "at": 29.4,
+    "id": "maxim",
+    "title": "맥심",
+    "role": "TVCM",
+    "category": "광고"
+   },
+   {
+    "at": 36.8,
+    "id": "toyota",
+    "title": "토요타",
+    "role": "TVCM",
+    "category": "광고"
+   },
+   {
+    "at": 44.1,
+    "id": "somersby",
+    "title": "써머스비",
+    "role": "TVCM",
+    "category": "광고"
+   },
+   {
+    "at": 51.5,
+    "id": "pokemon",
+    "title": "포켓몬 놀이공원",
+    "role": "피카츄 롤러코스터 TVCM",
+    "category": "광고"
+   }
+  ]
+ },
+ "narration": {
+  "file": "media/demo-reel-narration.mp3",
+  "duration": 58.8,
+  "cues": [
+   {
+    "at": 0.0,
+    "id": "mbc",
+    "title": "MBC 다큐스페셜",
+    "role": "방송 다큐멘터리",
+    "category": "내레이션"
+   },
+   {
+    "at": 7.3,
+    "id": "kakaogames",
+    "title": "카카오게임즈",
+    "role": "기업·브랜드 내레이션",
+    "category": "내레이션"
+   },
+   {
+    "at": 14.7,
+    "id": "ig-DKPp7ofvxYS",
+    "title": "삼성전자",
+    "role": "내레이션",
+    "category": "내레이션"
+   },
+   {
+    "at": 22.0,
+    "id": "canon",
+    "title": "캐논",
+    "role": "제품 소개 내레이션",
+    "category": "내레이션"
+   },
+   {
+    "at": 29.4,
+    "id": "ytn",
+    "title": "YTN 캠페인",
+    "role": "캠페인 내레이션",
+    "category": "내레이션"
+   },
+   {
+    "at": 36.8,
+    "id": "ig-DEUwmdPC2hs",
+    "title": "LS전선아시아",
+    "role": "내레이션",
+    "category": "내레이션"
+   },
+   {
+    "at": 44.1,
+    "id": "ig-Dd9BEstSG9k",
+    "title": "포스코 나눔재단",
+    "role": "Change My Town",
+    "category": "내레이션"
+   },
+   {
+    "at": 51.5,
+    "id": "dad",
+    "title": "아빠랑",
+    "role": "서비스 소개",
+    "category": "내레이션"
+   }
+  ]
+ },
+ "audio-description": {
+  "file": "media/demo-reel-audio-description.mp3",
+  "duration": 58.8,
+  "cues": [
+   {
+    "at": 0.0,
+    "id": "ig-Deyidp5S7Js",
+    "title": "보건복지부",
+    "role": "화면해설 내레이션",
+    "category": "화면해설"
+   },
+   {
+    "at": 7.3,
+    "id": "ig-Dd9NdlbyE77",
+    "title": "경찰청 공공정보",
+    "role": "화면해설 내레이션",
+    "category": "화면해설"
+   },
+   {
+    "at": 14.7,
+    "id": "ig-DOIU59EEgLM",
+    "title": "해양경찰청 · 물놀이 안전",
+    "role": "화면해설 내레이션",
+    "category": "화면해설"
+   },
+   {
+    "at": 22.0,
+    "id": "ig-DXWuRzFEj1S",
+    "title": "문화체육관광부",
+    "role": "화면해설 내레이션",
+    "category": "화면해설"
+   },
+   {
+    "at": 29.4,
+    "id": "ig-DXrW226kp8b",
+    "title": "행정안전부",
+    "role": "화면해설 내레이션",
+    "category": "화면해설"
+   },
+   {
+    "at": 36.8,
+    "id": "ig-Dd9LftmSHOX",
+    "title": "질병관리청",
+    "role": "화면해설 내레이션",
+    "category": "화면해설"
+   },
+   {
+    "at": 44.1,
+    "id": "ig-DVyG9d-D0eo",
+    "title": "산림청",
+    "role": "화면해설 내레이션",
+    "category": "화면해설"
+   },
+   {
+    "at": 51.5,
+    "id": "ig-DVkQ3vWkomR",
+    "title": "기획재정부",
+    "role": "화면해설 내레이션",
+    "category": "화면해설"
+   }
+  ]
+ }
+}
