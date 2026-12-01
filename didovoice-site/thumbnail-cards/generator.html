@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/900.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#222;display:flex;flex-wrap:wrap;gap:8px;padding:8px;font-family:'Noto Sans KR',sans-serif}
+.card{width:800px;height:600px;position:relative;overflow:hidden;background:#121412;color:#fff;--c:#ff794f}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(.55) contrast(1.15) brightness(.52);transform:scale(1.06)}
+.glow{position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,color-mix(in srgb,var(--c) 55%,transparent) 0%,transparent 55%),linear-gradient(180deg,transparent 30%,#0b0c0bee 100%)}
+.noise{position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff07 0 2px,transparent 2px 14px)}
+.edge{position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--c)}
+.chip{position:absolute;left:58px;top:56px;background:var(--c);color:#111;font-weight:900;font-size:40px;padding:4px 20px;letter-spacing:1px}
+.num{position:absolute;right:56px;top:52px;font:900 120px/1 'Noto Sans KR';color:transparent;-webkit-text-stroke:3px color-mix(in srgb,var(--c) 85%,#fff)}
+.title{position:absolute;left:58px;right:50px;top:130px;height:300px;display:flex;align-items:center;font-weight:900;line-height:1.05;letter-spacing:-4px;word-break:keep-all;text-shadow:0 6px 30px #000a}
+.role{position:absolute;left:60px;top:398px;font-size:30px;color:#d9ddd4;font-weight:700;letter-spacing:-.5px}
+.wave{position:absolute;left:58px;right:50px;bottom:44px;height:110px;display:flex;align-items:center;gap:9px}
+.wave i{flex:1;border-radius:3px;background:var(--c)}
+.wave i:nth-child(n+22){opacity:.45}
+.dur{position:absolute;right:56px;bottom:84px;font:900 36px 'Noto Sans KR';letter-spacing:-1px}
+.play{position:absolute;right:56px;bottom:136px;width:0;height:0;border-top:22px solid transparent;border-bottom:22px solid transparent;border-left:36px solid #fff;opacity:.9}
+
+/* 정부·공공기관 화면해설 전용 */
+.gov{background:linear-gradient(160deg,#16305f 0%,#0c1d3d 55%,#081428 100%)}
+.gov .grid{position:absolute;inset:0;background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/40px 40px}
+.gov .edge{background:#d8b36a}
+.gov .label{position:absolute;left:58px;top:58px;display:flex;align-items:center;gap:16px;color:#cfdcf5;font-weight:700;font-size:30px;letter-spacing:1px}
+.gov .ad{border:4px solid #fff;color:#fff;font:900 34px/1 'Noto Sans KR';padding:6px 10px;letter-spacing:0;border-radius:6px}
+.gov .rule{position:absolute;left:58px;right:50px;top:128px;height:3px;background:linear-gradient(90deg,#d8b36a,#d8b36a00)}
+.gov .title{top:150px;height:270px;letter-spacing:-3px;text-shadow:none}
+.gov .sub{position:absolute;left:60px;top:430px;font-size:30px;font-weight:500;color:#b9c8e6;letter-spacing:.5px}
+.gov .wave{bottom:40px;height:70px;gap:8px}
+.gov .wave i{background:#d8b36a}
+.gov .num{-webkit-text-stroke:0;color:#d8b36a;top:52px;right:50px;font-size:44px;opacity:1}
+</style></head><body><div id="root"></div>
+<script>
+const C={'게임':'#8f7cff','애니메이션':'#ff5fa2','특촬':'#ff4b3e','캐릭터 연기 데모':'#c27bff','광고':'#ffb020','방송 스팟':'#3ea0ff','내레이션':'#3fd0a6','화면해설':'#7fd34e','홈쇼핑·인포머셜':'#ff794f','낭독·ASMR':'#b8a1ff','외화 더빙':'#ff6f61','기타 영상':'#9aa39a','ARS':'#9aa39a'};
+const label=c=>({'홈쇼핑·인포머셜':'홈쇼핑','캐릭터 연기 데모':'캐릭터 연기'}[c]||c);
+let seed=7;const rnd=()=>((seed=(seed*9301+49297)%233280)/233280);
+const fmt=t=>t?Math.floor(t/60)+':'+String(Math.round(t%60)).padStart(2,'0'):'';
+fetch('cards.json').then(r=>r.json()).then(list=>{
+ const root=document.getElementById('root');
+ for(const s of list){
+  const el=document.createElement('div');el.className='card';el.id='c-'+s.id;el.style.setProperty('--c',C[s.cat]||'#ff794f');
+  let w=s.wave&&s.wave.length?s.wave:Array.from({length:64},(_,i)=>.25+.75*rnd()*Math.sin(Math.PI*i/63));
+  w=w.filter((_,i)=>i%2===0).slice(0,32);
+  if(s.cat==='화면해설'){el.classList.add('gov');
+   el.innerHTML=`<div class="grid"></div><div class="edge"></div>
+    <div class="label"><span class="ad">AD</span>정부·공공기관 화면해설</div><div class="rule"></div>
+    ${s.num?`<div class="num">${s.num.padStart(2,'0')}</div>`:''}
+    <div class="title"><span></span></div><div class="sub">배리어프리 화면해설 내레이션</div>
+    <div class="wave">${w.map(v=>`<i style="height:${Math.max(10,Math.round(v*70))}px"></i>`).join('')}</div>`;
+  } else
+  el.innerHTML=`${s.bg?`<div class="bg" style="background-image:url('${s.bg}')"></div>`:'<div class="noise"></div>'}<div class="glow"></div><div class="edge"></div>
+   <div class="chip">${label(s.cat)}</div>${s.num?`<div class="num">${s.num.padStart(2,'0')}</div>`:''}
+   <div class="title"><span></span></div>
+   <div class="wave">${w.map(v=>`<i style="height:${Math.max(14,Math.round(v*110))}px"></i>`).join('')}</div>
+   `;
+  el.querySelector('.title span').textContent=s.main;
+  root.append(el);
+  // 제목 크기 자동 맞춤: 2줄·영역 안에서 최대
+  const box=el.querySelector('.title'),sp=box.querySelector('span');let fs=170;
+  sp.style.fontSize=fs+'px';
+  while((sp.offsetHeight>box.clientHeight||sp.offsetWidth>box.clientWidth||sp.getClientRects().length>2)&&fs>54){fs-=4;sp.style.fontSize=fs+'px';}
+ }
+ document.body.dataset.ready='1';
+});
+</script></body></html>
