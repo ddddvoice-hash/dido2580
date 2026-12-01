@@ -69,6 +69,29 @@ body{background:#000;font-family:'Noto Sans KR',sans-serif;color:var(--text);wor
 
 .foot{position:absolute;left:88px;right:88px;bottom:88px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:26px;letter-spacing:1px}
 .foot .url{font-size:34px;color:var(--text)}
+
+/* 한 장 요약 */
+.one .photo{position:absolute;right:0;top:0;width:520px;height:760px}
+.one .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.8)}
+.one .photo:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,#151716b3 25%,transparent 60%),linear-gradient(0deg,var(--bg) 0%,transparent 45%)}
+.one .tag{display:inline-block;margin-top:74px;padding:10px 20px;border:2px solid var(--accent);color:var(--accent);font-size:24px;font-weight:700;letter-spacing:2px}
+.one h1{font-size:84px;font-weight:900;line-height:1.2;letter-spacing:-5px;margin-top:30px}
+.one h1 em{font-style:normal;color:var(--accent)}
+.one .sub{margin-top:22px;font-size:28px;color:#c8cdc4;line-height:1.6}
+.one .sub b{color:var(--text)}
+.one .cr{position:absolute;left:88px;right:88px;top:736px}
+.one .cr div{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:18px 0;border-top:2px solid var(--line);align-items:baseline}
+.one .cr div:last-child{border-bottom:2px solid var(--line)}
+.one .cr dt{font-size:24px;font-weight:700;color:var(--accent)}
+.one .cr dd{font-size:28px;font-weight:500}
+.one .cr dd small{font-size:23px;color:var(--muted);font-weight:400;margin-left:10px}
+.one .chips{position:absolute;left:88px;right:88px;top:1090px;display:flex;gap:12px;flex-wrap:wrap}
+.one .chips span{padding:10px 20px;background:var(--panel);border:2px solid var(--line);font-size:23px;color:#d4d8cf}
+.one .chips b{color:var(--accent)}
+.one .bar{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--accent);color:#151716;display:flex;align-items:center;justify-content:space-between;padding:0 88px}
+.one .bar .u{font-size:52px;font-weight:900;letter-spacing:-.5px}
+.one .bar small{display:block;font-size:22px;font-weight:700;letter-spacing:1px;opacity:.75}
+.one .bar svg{width:64px;stroke:#151716;stroke-width:3;fill:none}
 /* 스토리 */
 .story .photo{position:absolute;left:0;right:0;top:0;height:1120px}
 .story .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(.8)}
@@ -158,6 +181,27 @@ body{background:#000;font-family:'Noto Sans KR',sans-serif;color:var(--text);wor
     <p class="sub">게임 · 애니 · 광고 · 내레이션<br>성우 김디도의 목소리 160여 개</p>
   </div>
   <div class="link"><div><small>LINK</small>didovoice.com</div><svg viewBox="0 0 24 24" width="60" style="stroke:#151716;stroke-width:3;fill:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</section>
+
+
+<!-- 한 장 요약 -->
+<section class="slide one" id="one">
+  <div class="photo"><img src="../images/portrait.jpg" alt=""></div>
+  <div class="glow" style="left:-350px;top:80px"></div>
+  <div class="pad" style="bottom:auto">
+    <div class="brand"><b>tk<i>.</i></b><span>TITUS KIM<small>KOREAN VOICE ACTOR</small></span></div>
+    <div class="tag">공식 홈페이지 OPEN</div>
+    <h1>듣는 순간,<br>이야기가<br><em>시작됩니다.</em></h1>
+    <p class="sub">대원방송 공채 2기 성우 <b>김디도</b></p>
+  </div>
+  <dl class="cr">
+    <div><dt>게임</dt><dd>Dead by Daylight 트릭스터<small>쿠키런: 킹덤 · 하스스톤</small></dd></div>
+    <div><dt>애니메이션</dt><dd>세일러문 턱시도 가면<small>원피스 · 페어리 테일</small></dd></div>
+    <div><dt>광고</dt><dd>Nintendo Switch<small>삼성전자 · 포스코</small></dd></div>
+    <div><dt>내레이션</dt><dd>MBC 다큐스페셜<small>정부 캠페인 · 화면해설</small></dd></div>
+  </dl>
+  <div class="chips"><span><b>160+</b> 음성 샘플</span><span>장르·톤 검색</span><span><b>10</b>개 언어</span><span>녹음 의뢰·견적</span></div>
+  <div class="bar"><div><small>프로필 링크에서 바로 들어보세요</small><span class="u">didovoice.com</span></div><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
 </section>
 
 <script>
