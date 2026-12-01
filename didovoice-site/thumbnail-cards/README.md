@@ -12,3 +12,5 @@ python apply_cards.py <dist 폴더> 를 실행하고,
 app.js 의 samples.json?v= 숫자를 1 올린 뒤 배포해줘.
 ```
 되돌리기: dist/samples.json 을 이전 버전으로 되돌리면 원래 썸네일로 돌아갑니다.
+
+> ⚠️ 사용하지 않음: 원본 이미지가 사라지는 방식이라 폐기했습니다. `thumbnail-v2` 를 쓰세요.

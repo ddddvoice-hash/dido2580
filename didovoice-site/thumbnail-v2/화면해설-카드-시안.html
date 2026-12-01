@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/900.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0a0a0a;color:#fff;font-family:'Noto Sans KR',sans-serif;padding:40px}
+h2{font-size:40px;font-weight:900;margin:0 0 6px}
+p.lead{color:#9aa;font-size:16px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(3,330px);gap:22px}
+/* 레퍼런스(캐릭터 섹션) 구조를 그대로 따름: 이미지가 카드 전체, 글자는 아래에 얹음 */
+.card{position:relative;height:410px;overflow:hidden;border:1px solid #3a3426;background:#111}
+.card .img{position:absolute;inset:0;background-size:cover;background-position:center}
+.card.logo .img{background-size:contain;background-repeat:no-repeat;background-color:#fff;background-position:center 34%}
+.card:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,#0d1a33cc 66%,#0a1226 100%)}
+.chip,.dur{position:absolute;top:14px;z-index:2;background:#111c;padding:6px 12px;font-size:16px;font-weight:700}
+.chip{left:14px}.dur{right:14px}
+.official{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;background:#d8b36a;color:#151515;font-size:14px;font-weight:900;padding:4px 10px}
+.official i{font-style:normal;border:2px solid #151515;padding:0 4px;font-size:12px}
+.info{position:absolute;left:18px;right:92px;bottom:24px;z-index:2;display:flex;flex-direction:column;gap:8px}
+.t{font-size:29px;font-weight:900;line-height:1.15;letter-spacing:-1px;text-shadow:0 2px 12px #000c}
+.s{font-size:17px;font-weight:700;color:#e6c98a}
+.play{position:absolute;right:16px;bottom:24px;z-index:2;width:62px;height:62px;border-radius:50%;background:#f1ede4;display:grid;place-items:center}
+.play:before{content:'';border-left:16px solid #111;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+</style></head><body>
+<h2>화면해설</h2><p class="lead">정부·공공기관 화면해설 — 기관 로고를 크게 보여 공신력을 앞에 세웁니다.</p>
+<div class="grid" id="g"></div>
+<script>
+const items=[
+ ['ig-Deyidp5S7Js','보건복지부','logo','0:36'],['ig-Dd9NdlbyE77','경찰청','logo','0:45'],['ig-DOIU59EEgLM','해양경찰청','logo','0:45','물놀이 안전'],
+ ['ig-DXWuRzFEj1S','문화체육관광부','logo','0:45'],['ig-DVyG9d-D0eo','산림청','logo','0:45'],['ig-DVkQ3vWkomR','기획재정부','logo','0:45'],
+ ['ig-DXrW226kp8b','행정안전부','photo','0:45'],['ig-4dvoice-respiratory','호흡기 감염병 예방수칙','photo','0:49'],['ig-C42y2lwvVjK','위험 상황 시민 행동요령','photo','0:52']];
+document.getElementById('g').innerHTML=items.map(([id,t,k,dur,sub])=>`<div class="card ${k}"><div class="img" style="background-image:url(images/enhanced/${id}.webp)"></div>
+ <span class="chip">공공기관</span><span class="dur">${dur}</span>
+ <div class="info"><span class="official"><i>AD</i>정부·공공기관 화면해설</span><div class="t">${t}</div><div class="s">${sub||'배리어프리 화면해설 내레이션'}</div></div><span class="play"></span></div>`).join('');
+</script></body></html>

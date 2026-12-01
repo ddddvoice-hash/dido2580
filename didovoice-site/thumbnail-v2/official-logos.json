@@ -1,0 +1,30 @@
+{
+ "금융위원회": {
+  "commons": "https://commons.wikimedia.org/wiki/File:Financial_Services_Commission_of_the_Republic_of_Korea_Logo_(horizontal).svg",
+  "svg": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Financial_Services_Commission_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg"
+ },
+ "기후에너지환경부": {
+  "commons": "https://commons.wikimedia.org/wiki/File:Ministry_of_Climate,_Energy_and_Environment_of_the_Republic_of_Korea_Logo_(horizontal).svg",
+  "svg": "https://upload.wikimedia.org/wikipedia/commons/8/85/Ministry_of_Climate%2C_Energy_and_Environment_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg"
+ },
+ "문화체육관광부": {
+  "commons": "https://commons.wikimedia.org/wiki/File:Ministry_of_Culture,_Sports_and_Tourism_of_the_Republic_of_Korea_Logo_(horizontal).svg",
+  "svg": "https://upload.wikimedia.org/wikipedia/commons/2/29/Ministry_of_Culture%2C_Sports_and_Tourism_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg"
+ },
+ "기획재정부": {
+  "commons": "https://commons.wikimedia.org/wiki/File:Ministry_of_Economy_and_Finance_of_the_Republic_of_Korea_Logo_(horizontal).svg",
+  "svg": "https://upload.wikimedia.org/wikipedia/commons/4/47/Ministry_of_Economy_and_Finance_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg"
+ },
+ "보건복지부": {
+  "commons": "https://commons.wikimedia.org/wiki/File:Ministry_of_Health_and_Welfare_of_the_Republic_of_Korea_Logo_(horizontal).svg",
+  "svg": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Ministry_of_Health_and_Welfare_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg"
+ },
+ "기획예산처": {
+  "commons": "https://commons.wikimedia.org/wiki/File:Ministry_of_Planning_and_Budget_of_the_Republic_of_Korea_Logo_(horizontal).svg",
+  "svg": "https://upload.wikimedia.org/wikipedia/commons/6/63/Ministry_of_Planning_and_Budget_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg"
+ },
+ "행정안전부": {
+  "commons": "https://commons.wikimedia.org/wiki/File:Ministry_of_the_Interior_and_Safety_of_the_Republic_of_Korea_Logo_(horizontal).svg",
+  "svg": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Ministry_of_the_Interior_and_Safety_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg"
+ }
+}
