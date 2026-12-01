@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.1.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.1.1/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.1.1/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.1.1/900.css">
+<style>
+@font-face{font-family:'Archivo Black';src:url(https://cdn.jsdelivr.net/npm/@fontsource/archivo-black@5.1.1/files/archivo-black-latin-400-normal.woff2) format('woff2')}
+:root{--bg:#151716;--panel:#1e211f;--line:#343934;--text:#f4f5ef;--muted:#a9afa8;--accent:#ff794f}
+*{box-sizing:border-box;margin:0}
+body{background:#333}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg);color:var(--text);word-break:keep-all}
+.en{font-family:'Noto Sans KR',sans-serif}
+.ja{font-family:'Noto Sans JP',sans-serif;line-break:strict}
+.pad{position:absolute;inset:88px}
+.brand{display:flex;align-items:center;gap:22px}
+.brand b{font:700 76px/1 Georgia,serif;letter-spacing:-7px}.brand b i{font-style:normal;color:var(--accent)}
+.brand span{font-size:22px;font-weight:700;letter-spacing:4px;line-height:1.45;font-family:'Noto Sans KR'}.brand span small{display:block;font-size:16px;font-weight:400;letter-spacing:3px;color:var(--muted)}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#ff794f30,#ff794f0c 40%,transparent 70%)}
+/* 한 장 요약 */
+.one .photo{position:absolute;right:0;top:0;width:520px;height:760px}
+.one .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.8)}
+.one .photo:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,#151716b3 25%,transparent 60%),linear-gradient(0deg,var(--bg) 0%,transparent 45%)}
+.one .tag{display:inline-block;margin-top:74px;padding:10px 20px;border:2px solid var(--accent);color:var(--accent);font-size:24px;font-weight:700;letter-spacing:2px}
+.one h1{font-weight:900;line-height:1.2;margin-top:30px}
+.one.en h1{font-size:74px;letter-spacing:-3px}
+.one.ja h1{font-size:72px;letter-spacing:-3px}
+.one h1 em{font-style:normal;color:var(--accent)}
+.one .sub{margin-top:22px;font-size:28px;color:#c8cdc4;line-height:1.6}
+.one .sub b{color:var(--text)}
+.one .cr{position:absolute;left:88px;right:88px;top:688px}
+.one .cr div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:13px 0;border-top:2px solid var(--line);align-items:baseline}
+.one .cr div:last-child{border-bottom:2px solid var(--line)}
+.one .cr dt{font-size:22px;font-weight:700;color:var(--accent);letter-spacing:1px}
+.one .cr dd{font-size:27px;font-weight:500;line-height:1.4}
+.one .cr dd small{display:block;font-size:21px;color:var(--muted);font-weight:400;margin-top:2px}
+.one .chips{position:absolute;left:88px;right:88px;top:1112px;display:flex;gap:10px;flex-wrap:nowrap}
+.one .chips span{white-space:nowrap;padding:9px 16px;background:var(--panel);border:2px solid var(--line);font-size:22px;color:#d4d8cf}
+.one .chips b{color:var(--accent)}
+.one .bar{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--accent);color:#151716;display:flex;align-items:center;justify-content:space-between;padding:0 88px}
+.one .bar .u{font-size:52px;font-weight:900;letter-spacing:-.5px;font-family:'Noto Sans KR'}
+.one .bar small{display:block;font-size:22px;font-weight:700;letter-spacing:1px;opacity:.75}
+.one .bar svg{width:64px;stroke:#151716;stroke-width:3;fill:none}
+/* 흑백 엠블럼 */
+.hm{background:#000;color:#fff}
+.hm .mark{position:absolute;top:78px;right:96px;text-align:right;line-height:1}
+.hm .mark b{display:block;font-weight:900;font-size:40px;letter-spacing:-1px}
+.hm.en .mark b{font-family:'Archivo Black';font-weight:400;font-size:38px;letter-spacing:0}
+.hm .mark small{display:block;font:17px 'Archivo Black';letter-spacing:1.5px;margin-top:8px}
+.hm .emblem{position:absolute;left:50%;transform:translateX(-50%);top:270px;width:700px;height:536px}
+.hm .tl{position:absolute;left:0;right:0;top:880px;text-align:center;font-size:30px;letter-spacing:4px}
+.hm.en .tl{font-family:'Archivo Black';font-size:28px;letter-spacing:2px}
+.hm .icons{position:absolute;left:0;right:0;top:970px;display:flex;justify-content:center;gap:34px}
+.hm .icons svg{width:46px;height:46px}
+.hm .line{position:absolute;left:0;right:0;text-align:center;font:24px 'Archivo Black';letter-spacing:1px;text-transform:uppercase}
+.hm .copy{position:absolute;left:0;right:0;bottom:72px;text-align:center;font:19px 'Archivo Black';letter-spacing:1px;text-transform:uppercase}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="head" viewBox="70 80 810 620">
+    <path fill="#fff" d="M215 690 C212 640 196 600 172 560 C112 486 88 392 110 300 C140 172 250 92 370 96 C486 100 560 178 566 282 C568 312 566 334 576 358 C588 386 612 414 622 438 C628 452 618 462 600 464 C604 476 606 484 598 492 C608 502 607 514 594 520 C600 538 594 556 578 564 C556 576 516 576 488 582 C482 612 488 650 500 690 Z"/>
+    <g transform="translate(330 150)"><rect x="-62" y="0" width="124" height="196" rx="62" fill="#000"/>
+      <g stroke="#fff" stroke-width="7" stroke-linecap="round"><line x1="-30" y1="46" x2="30" y2="46"/><line x1="-38" y1="78" x2="38" y2="78"/><line x1="-38" y1="110" x2="38" y2="110"/><line x1="-30" y1="142" x2="30" y2="142"/></g>
+      <path d="M-96 116 C-96 216 96 216 96 116" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round"/>
+      <line x1="0" y1="218" x2="0" y2="262" stroke="#000" stroke-width="22"/><line x1="-52" y1="268" x2="52" y2="268" stroke="#000" stroke-width="22" stroke-linecap="round"/></g>
+    <g fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"><path d="M652 462 A44 44 0 0 1 652 538"/><path d="M684 424 A92 92 0 0 1 684 576"/><path d="M716 386 A140 140 0 0 1 716 614" opacity=".55"/></g>
+  </symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#fff"/><path d="M10 8.6v6.8l5.6-3.4z" fill="#000"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+</defs></svg>
+
+<div id="out"></div>
+<script>
+const T={
+ en:{tag:'OFFICIAL WEBSITE OPEN',h1:'The moment<br>you listen,<br><em>the story begins.</em>',
+   sub:'Korean voice actor <b>Titus Kim</b> · Daewon Broadcasting 2nd Class',
+   cr:[['GAME','Dead by Daylight · The Trickster','Cookie Run: Kingdom · Hearthstone'],['ANIMATION','Sailor Moon · Tuxedo Mask','One Piece · Fairy Tail'],['COMMERCIAL','Nintendo Switch','Samsung · POSCO'],['NARRATION','MBC Documentary Special','Public campaigns · Audio description']],
+   chips:['<b>160+</b> samples','Genre & tone search','<b>10</b> languages','Booking & quotes'],
+   bar:['Link in bio · Korean dubs & voice-over','didovoice.com'],
+   mark:['TITUS KIM','KOREAN VOICE ACTOR'],tl:'A VOICE LIVES IN HERE.'},
+ ja:{tag:'公式サイト OPEN',h1:'聴いた瞬間、<br>物語が<br><em>はじまる。</em>',
+   sub:'韓国の声優 <b>キム・ディド</b> · 大元放送 公募2期',
+   cr:[['ゲーム','Dead by Daylight トリックスター','クッキーラン：キングダム · ハースストーン'],['アニメ','セーラームーン タキシード仮面','ワンピース · フェアリーテイル'],['CM','Nintendo Switch','サムスン電子 · POSCO'],['ナレーション','MBC ドキュメンタリー','公共キャンペーン · 音声解説']],
+   chips:['<b>160+</b> サンプル','ジャンル・トーン検索','<b>10</b>言語対応','出演のご依頼'],
+   bar:['プロフィールのリンクから · 韓国語吹き替え','didovoice.com'],
+   mark:['キム・ディド','TITUS KIM VOICE'],tl:'頭の中に、声が住んでいる。'}
+};
+const arrow='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+let html='';
+for(const [k,t] of Object.entries(T)){
+ html+=`<section class="slide one ${k}" id="one-${k}" lang="${k}">
+  <div class="photo"><img src="../images/portrait.jpg" alt=""></div><div class="glow" style="left:-350px;top:80px"></div>
+  <div class="pad" style="bottom:auto"><div class="brand"><b>tk<i>.</i></b><span>TITUS KIM<small>KOREAN VOICE ACTOR</small></span></div>
+   <div class="tag">${t.tag}</div><h1>${t.h1}</h1><p class="sub">${t.sub}</p></div>
+  <dl class="cr">${t.cr.map(c=>`<div><dt>${c[0]}</dt><dd>${c[1]}<small>${c[2]}</small></dd></div>`).join('')}</dl>
+  <div class="chips">${t.chips.map(c=>`<span>${c}</span>`).join('')}</div>
+  <div class="bar"><div><small>${t.bar[0]}</small><span class="u">${t.bar[1]}</span></div>${arrow}</div></section>`;
+ html+=`<section class="slide hm ${k}" id="hm-${k}" lang="${k}">
+  <div class="mark"><b>${t.mark[0]}</b><small>${t.mark[1]}</small></div>
+  <svg class="emblem"><use href="#head"/></svg>
+  <p class="tl">${t.tl}</p>
+  <div class="icons"><svg><use href="#i-yt"/></svg><svg><use href="#i-ig"/></svg><svg><use href="#i-web"/></svg></div>
+  <p class="line" style="top:1058px">Daewon Broadcasting 2nd Class · Korean Voice Actor</p>
+  <p class="line" style="top:1104px">didovoice.com</p>
+  <p class="copy">Copyrightⓒ Titus Kim · All Voices Reserved.</p></section>`;
+}
+document.getElementById('out').innerHTML=html;
+</script>
+</body></html>
