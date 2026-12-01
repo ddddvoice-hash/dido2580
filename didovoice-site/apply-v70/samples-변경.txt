@@ -1,57 +1,145 @@
-바뀐 항목 134 / 샘플 수 변화 없음: True
+바뀐 항목 272 {'title': 48, 'tags': 94, 'image': 130} / 샘플 수 변화 없음: True
+ig-DXt16r9D7oG	title	홈쇼핑·인포머셜 샘플 · 01	→ 버디버디 자외선 패치
+ig-DXt16r9D7oG	tags	['Instagram']	→ ['경쾌한', '친근한', '밝은', 'Instagram']
 ig-DXt16r9D7oG	image	images/instagram/DXt16r9D7oG.webp	→ images/enhanced/ig-DXt16r9D7oG.webp
+ig-DXt1mp2j0Qq	title	홈쇼핑·인포머셜 샘플 · 02	→ 무선 모기 퇴치기
+ig-DXt1mp2j0Qq	tags	['Instagram']	→ ['코믹', '경쾌한', '에너지', 'Instagram']
 ig-DXt1mp2j0Qq	image	images/instagram/DXt1mp2j0Qq.webp	→ images/enhanced/ig-DXt1mp2j0Qq.webp
+ig-DXt1MaZD3iE	title	홈쇼핑·인포머셜 샘플 · 03	→ 부산 돼지국밥
+ig-DXt1MaZD3iE	tags	['Instagram']	→ ['친근한', '따뜻한', 'Instagram']
 ig-DXt1MaZD3iE	image	images/instagram/DXt1MaZD3iE.webp	→ images/enhanced/ig-DXt1MaZD3iE.webp
+ig-DXt08FEDxA7	title	홈쇼핑·인포머셜 샘플 · 04	→ 자동차 카매트
+ig-DXt08FEDxA7	tags	['Instagram']	→ ['강렬한', '에너지', '경쾌한', 'Instagram']
 ig-DXt08FEDxA7	image	images/instagram/DXt08FEDxA7.webp	→ images/enhanced/ig-DXt08FEDxA7.webp
+ig-DXt0o70D2rV	title	홈쇼핑·인포머셜 샘플 · 05	→ 요술 에코백
+ig-DXt0o70D2rV	tags	['Instagram']	→ ['경쾌한', '코믹', '밝은', 'Instagram']
 ig-DXt0o70D2rV	image	images/instagram/DXt0o70D2rV.webp	→ images/enhanced/ig-DXt0o70D2rV.webp
+ig-DXt0Kaqj0in	title	홈쇼핑·인포머셜 샘플 · 06	→ 기능성 바람막이 점퍼
+ig-DXt0Kaqj0in	tags	['Instagram']	→ ['경쾌한', '또렷한', 'Instagram']
 ig-DXt0Kaqj0in	image	images/instagram/DXt0Kaqj0in.webp	→ images/enhanced/ig-DXt0Kaqj0in.webp
+ig-DXtzvHyjxyn	title	홈쇼핑·인포머셜 샘플 · 07	→ 흑삼 흑도라지차
+ig-DXtzvHyjxyn	tags	['Instagram']	→ ['신뢰감', '또렷한', 'Instagram']
 ig-DXtzvHyjxyn	image	images/instagram/DXtzvHyjxyn.webp	→ images/enhanced/ig-DXtzvHyjxyn.webp
+ig-DXtzUaAD_tC	title	홈쇼핑·인포머셜 샘플 · 08	→ 바디닥터 요실금 치료기
+ig-DXtzUaAD_tC	tags	['Instagram']	→ ['신뢰감', '또렷한', '친근한', 'Instagram']
 ig-DXtzUaAD_tC	image	images/instagram/DXtzUaAD_tC.webp	→ images/enhanced/ig-DXtzUaAD_tC.webp
+ig-DXtzI-WDwDh	title	홈쇼핑·인포머셜 샘플 · 09	→ 4080 남성 기능성 화장품
+ig-DXtzI-WDwDh	tags	['Instagram']	→ ['경쾌한', '친근한', '코믹', 'Instagram']
 ig-DXtzI-WDwDh	image	images/instagram/DXtzI-WDwDh.webp	→ images/enhanced/ig-DXtzI-WDwDh.webp
+ig-DXtwX38D6Qa	tags	['Instagram']	→ ['경쾌한', '에너지', 'Instagram']
 ig-DXtwX38D6Qa	image	images/instagram/DXtwX38D6Qa.webp	→ images/enhanced/ig-DXtwX38D6Qa.webp
+ig-DVkSjHnD7WD	title	홈쇼핑·인포머셜 샘플 · 10	→ 타이팡팡 종아리 마사지기
+ig-DVkSjHnD7WD	tags	['Instagram']	→ ['경쾌한', '코믹', '에너지', 'Instagram']
 ig-DVkSjHnD7WD	image	images/instagram/DVkSjHnD7WD.webp	→ images/enhanced/ig-DVkSjHnD7WD.webp
+ig-DVkSO1bD8D8	title	홈쇼핑·인포머셜 샘플 · 11	→ 무릎 찜질 마사지기
+ig-DVkSO1bD8D8	tags	['Instagram']	→ ['친근한', '따뜻한', 'Instagram']
 ig-DVkSO1bD8D8	image	images/instagram/DVkSO1bD8D8.webp	→ images/enhanced/ig-DVkSO1bD8D8.webp
+ig-DVkSDcXj3He	title	홈쇼핑·인포머셜 샘플 · 12	→ 5분 샴푸 염색
+ig-DVkSDcXj3He	tags	['Instagram']	→ ['코믹', '친근한', '경쾌한', 'Instagram']
 ig-DVkSDcXj3He	image	images/instagram/DVkSDcXj3He.webp	→ images/enhanced/ig-DVkSDcXj3He.webp
 ig-DSJX_9ID3--	image	images/instagram/DSJX_9ID3--.webp	→ images/enhanced/ig-DSJX_9ID3--.webp
 ig-DSJXpzKDzNR	image	images/instagram/DSJXpzKDzNR.webp	→ images/enhanced/ig-DSJXpzKDzNR.webp
 ig-DSJXYnhjwTR	image	images/instagram/DSJXYnhjwTR.webp	→ images/enhanced/ig-DSJXYnhjwTR.webp
+ig-DN-RY1qD7hf	tags	['Instagram']	→ ['신뢰감', '친근한', 'Instagram']
 ig-DN-RY1qD7hf	image	images/instagram/DN-RY1qD7hf.webp	→ images/enhanced/ig-DN-RY1qD7hf.webp
+ig-DN-RQxZj-YM	tags	['Instagram']	→ ['신뢰감', '또렷한', 'Instagram']
 ig-DN-RQxZj-YM	image	images/instagram/DN-RQxZj-YM.webp	→ images/enhanced/ig-DN-RQxZj-YM.webp
+ig-DN-RFS7D5Ut	tags	['Instagram']	→ ['경쾌한', '밝은', 'Instagram']
+ig-DN-Q2BBj8MH	tags	['Instagram']	→ ['경쾌한', '밝은', 'Instagram']
 ig-DN-Q2BBj8MH	image	images/instagram/DN-Q2BBj8MH.webp	→ images/enhanced/ig-DN-Q2BBj8MH.webp
+ig-DN-Qohmj0l8	tags	['Instagram']	→ ['신뢰감', '또렷한', 'Instagram']
 ig-DN-Qohmj0l8	image	images/instagram/DN-Qohmj0l8.webp	→ images/enhanced/ig-DN-Qohmj0l8.webp
+ig-DN-QhRqjz6X	tags	['Instagram']	→ ['경쾌한', '밝은', 'Instagram']
 ig-DN-QhRqjz6X	image	images/instagram/DN-QhRqjz6X.webp	→ images/enhanced/ig-DN-QhRqjz6X.webp
 ig-DN-QODBD3Oz	image	images/instagram/DN-QODBD3Oz.webp	→ images/enhanced/ig-DN-QODBD3Oz.webp
+ig-DN-P29Yj_gV	tags	['Instagram']	→ ['경쾌한', '코믹', 'Instagram']
 ig-DN-P29Yj_gV	image	images/instagram/DN-P29Yj_gV.webp	→ images/enhanced/ig-DN-P29Yj_gV.webp
+ig-DN-PsQ0D6d_	tags	['Instagram']	→ ['신뢰감', '또렷한', 'Instagram']
 ig-DN-PsQ0D6d_	image	images/instagram/DN-PsQ0D6d_.webp	→ images/enhanced/ig-DN-PsQ0D6d_.webp
+ig-DKPgscJPJKV	title	홈쇼핑·인포머셜 샘플 · 13	→ 보험·생활가전 광고 모음
+ig-DKPgscJPJKV	tags	['Instagram']	→ ['경쾌한', '친근한', 'Instagram']
 ig-DKPgscJPJKV	image	images/instagram/DKPgscJPJKV.webp	→ images/enhanced/ig-DKPgscJPJKV.webp
+ig-DKPgYsuPT0C	title	홈쇼핑·인포머셜 샘플 · 14	→ 냉감 롱팬츠 2종 세트
+ig-DKPgYsuPT0C	tags	['Instagram']	→ ['경쾌한', '에너지', '코믹', 'Instagram']
 ig-DKPgYsuPT0C	image	images/instagram/DKPgYsuPT0C.webp	→ images/enhanced/ig-DKPgYsuPT0C.webp
+ig-DKPeP3YPqfZ	title	홈쇼핑·인포머셜 샘플 · 15	→ 보험 약관 고지
+ig-DKPeP3YPqfZ	tags	['Instagram']	→ ['또렷한', '신뢰감', 'Instagram']
 ig-DKPeP3YPqfZ	image	images/instagram/DKPeP3YPqfZ.webp	→ images/enhanced/ig-DKPeP3YPqfZ.webp
+ig-DKPduVWPYBv	title	홈쇼핑·인포머셜 샘플 · 16	→ 접이식 무선 선풍기
+ig-DKPduVWPYBv	tags	['Instagram']	→ ['경쾌한', '밝은', 'Instagram']
 ig-DKPduVWPYBv	image	images/instagram/DKPduVWPYBv.webp	→ images/enhanced/ig-DKPduVWPYBv.webp
+ig-DKPdbiTPAJs	title	홈쇼핑·인포머셜 샘플 · 17	→ 통영 장어 진액
+ig-DKPdbiTPAJs	tags	['Instagram']	→ ['강렬한', '에너지', 'Instagram']
 ig-DKPdbiTPAJs	image	images/instagram/DKPdbiTPAJs.webp	→ images/enhanced/ig-DKPdbiTPAJs.webp
+ig-DKPdL-KP7nD	title	홈쇼핑·인포머셜 샘플 · 18	→ MSM 관절 크림 마사지기
+ig-DKPdL-KP7nD	tags	['Instagram']	→ ['경쾌한', '친근한', 'Instagram']
 ig-DKPdL-KP7nD	image	images/instagram/DKPdL-KP7nD.webp	→ images/enhanced/ig-DKPdL-KP7nD.webp
+ig-DKPdKkCPVEA	title	홈쇼핑·인포머셜 샘플 · 19	→ 회전 물걸레 청소기
+ig-DKPdKkCPVEA	tags	['Instagram']	→ ['경쾌한', '밝은', 'Instagram']
 ig-DKPdKkCPVEA	image	images/instagram/DKPdKkCPVEA.webp	→ images/enhanced/ig-DKPdKkCPVEA.webp
+ig-DKPdDbzPmrj	title	홈쇼핑·인포머셜 샘플 · 21	→ 관절 건강기능식품
+ig-DKPdDbzPmrj	tags	['Instagram']	→ ['신뢰감', '친근한', 'Instagram']
 ig-DKPdDbzPmrj	image	images/instagram/DKPdDbzPmrj.webp	→ images/enhanced/ig-DKPdDbzPmrj.webp
+ig-DKPcNEZPADI	title	홈쇼핑·인포머셜 샘플 · 22	→ 신협 간병인 입원비 공제
+ig-DKPcNEZPADI	tags	['Instagram']	→ ['친근한', '신뢰감', '다정한', 'Instagram']
 ig-DKPcNEZPADI	image	images/instagram/DKPcNEZPADI.webp	→ images/enhanced/ig-DKPcNEZPADI.webp
+ig-DKPc1KevGA5	title	홈쇼핑·인포머셜 샘플 · 23	→ 신협 운전자 공제
+ig-DKPc1KevGA5	tags	['Instagram']	→ ['신뢰감', '또렷한', 'Instagram']
 ig-DKPc1KevGA5	image	images/instagram/DKPc1KevGA5.webp	→ images/enhanced/ig-DKPc1KevGA5.webp
+ig-DKPb7xAv-6G	title	홈쇼핑·인포머셜 샘플 · 24	→ 엔진 성능 개선제
+ig-DKPb7xAv-6G	tags	['Instagram']	→ ['강렬한', '에너지', 'Instagram']
 ig-DKPb7xAv-6G	image	images/instagram/DKPb7xAv-6G.webp	→ images/enhanced/ig-DKPb7xAv-6G.webp
+ig-DKPbbg3PTya	title	홈쇼핑·인포머셜 샘플 · 25	→ 크루즈 여행 상품
+ig-DKPbbg3PTya	tags	['Instagram']	→ ['밝은', '경쾌한', 'Instagram']
 ig-DKPbbg3PTya	image	images/instagram/DKPbbg3PTya.webp	→ images/enhanced/ig-DKPbbg3PTya.webp
+ig-DKPbHm5vWVj	title	홈쇼핑·인포머셜 샘플 · 26	→ 접이식 반신욕기
+ig-DKPbHm5vWVj	tags	['Instagram']	→ ['경쾌한', '따뜻한', 'Instagram']
 ig-DKPbHm5vWVj	image	images/instagram/DKPbHm5vWVj.webp	→ images/enhanced/ig-DKPbHm5vWVj.webp
+ig-DKPa0jdPgxM	title	홈쇼핑·인포머셜 샘플 · 27	→ 욕실·주방 세정 코팅제
+ig-DKPa0jdPgxM	tags	['Instagram']	→ ['또렷한', '경쾌한', 'Instagram']
 ig-DKPa0jdPgxM	image	images/instagram/DKPa0jdPgxM.webp	→ images/enhanced/ig-DKPa0jdPgxM.webp
+ig-DKParOGPdLu	title	홈쇼핑·인포머셜 샘플 · 28	→ 안경 김서림 방지제
+ig-DKParOGPdLu	tags	['Instagram']	→ ['친근한', '경쾌한', 'Instagram']
 ig-DKParOGPdLu	image	images/instagram/DKParOGPdLu.webp	→ images/enhanced/ig-DKParOGPdLu.webp
+ig-DKPaXgNPvBb	title	홈쇼핑·인포머셜 샘플 · 29	→ 생황토 온열통
+ig-DKPaXgNPvBb	tags	['Instagram']	→ ['따뜻한', '친근한', 'Instagram']
 ig-DKPaXgNPvBb	image	images/instagram/DKPaXgNPvBb.webp	→ images/enhanced/ig-DKPaXgNPvBb.webp
+ig-DKPZ6BKPzzz	title	홈쇼핑·인포머셜 샘플 · 30	→ 냉동실 정리 용기
+ig-DKPZ6BKPzzz	tags	['Instagram']	→ ['경쾌한', '밝은', 'Instagram']
 ig-DKPZ6BKPzzz	image	images/instagram/DKPZ6BKPzzz.webp	→ images/enhanced/ig-DKPZ6BKPzzz.webp
+ig-DKPZgFUvAz_	title	홈쇼핑·인포머셜 샘플 · 31	→ 발가락 핫팩
+ig-DKPZgFUvAz_	tags	['Instagram']	→ ['경쾌한', '따뜻한', 'Instagram']
 ig-DKPZgFUvAz_	image	images/instagram/DKPZgFUvAz_.webp	→ images/enhanced/ig-DKPZgFUvAz_.webp
-ig-DKPZXQ4v-of	title	https://golagola.co.kr/	→ golagola
+ig-DKPZXQ4v-of	title	https://golagola.co.kr/	→ golagola 셀프 헤어 커트기
+ig-DKPZXQ4v-of	tags	['Instagram']	→ ['경쾌한', '친근한', 'Instagram']
 ig-DKPZXQ4v-of	image	images/instagram/DKPZXQ4v-of.webp	→ images/enhanced/ig-DKPZXQ4v-of.webp
+ig-DKPZR9IvOlc	title	홈쇼핑·인포머셜 샘플 · 32	→ 흡착 샤워기 거치대
+ig-DKPZR9IvOlc	tags	['Instagram']	→ ['경쾌한', '밝은', 'Instagram']
 ig-DKPZR9IvOlc	image	images/instagram/DKPZR9IvOlc.webp	→ images/enhanced/ig-DKPZR9IvOlc.webp
+ig-DKPZIe8vwtn	title	홈쇼핑·인포머셜 샘플 · 33	→ 제주 야관문 진액
+ig-DKPZIe8vwtn	tags	['Instagram']	→ ['중저음', '카리스마', 'Instagram']
 ig-DKPZIe8vwtn	image	images/instagram/DKPZIe8vwtn.webp	→ images/enhanced/ig-DKPZIe8vwtn.webp
 ig-DKPYdxCv_xU	image	images/instagram/DKPYdxCv_xU.webp	→ images/enhanced/ig-DKPYdxCv_xU.webp
+ig-DKPYJwgvQFD	title	홈쇼핑·인포머셜 샘플 · 34	→ 7존 매트리스
+ig-DKPYJwgvQFD	tags	['Instagram']	→ ['부드러운', '신뢰감', 'Instagram']
 ig-DKPYJwgvQFD	image	images/instagram/DKPYJwgvQFD.webp	→ images/enhanced/ig-DKPYJwgvQFD.webp
+ig-DKPXdgDvBTa	title	홈쇼핑·인포머셜 샘플 · 35	→ 접이식 반신욕기 · 02
+ig-DKPXdgDvBTa	tags	['Instagram']	→ ['경쾌한', '코믹', 'Instagram']
 ig-DKPXdgDvBTa	image	images/instagram/DKPXdgDvBTa.webp	→ images/enhanced/ig-DKPXdgDvBTa.webp
+ig-DKPXKdVvcwy	title	홈쇼핑·인포머셜 샘플 · 36	→ 국내산 생강 건강식품
+ig-DKPXKdVvcwy	tags	['Instagram']	→ ['신뢰감', '따뜻한', 'Instagram']
 ig-DKPXKdVvcwy	image	images/instagram/DKPXKdVvcwy.webp	→ images/enhanced/ig-DKPXKdVvcwy.webp
+ig-DKPW3c2PWMg	title	홈쇼핑·인포머셜 샘플 · 37	→ 5분 샴푸 염색 · 02
+ig-DKPW3c2PWMg	tags	['Instagram']	→ ['코믹', '친근한', 'Instagram']
 ig-DKPW3c2PWMg	image	images/instagram/DKPW3c2PWMg.webp	→ images/enhanced/ig-DKPW3c2PWMg.webp
+ig-DKPWmxQPB6-	title	홈쇼핑·인포머셜 샘플 · 38	→ 파비스 변신 찜질기
+ig-DKPWmxQPB6-	tags	['Instagram']	→ ['경쾌한', '에너지', 'Instagram']
 ig-DKPWmxQPB6-	image	images/instagram/DKPWmxQPB6-.webp	→ images/enhanced/ig-DKPWmxQPB6-.webp
+ig-DKPWWqOPVBR	title	홈쇼핑·인포머셜 샘플 · 39	→ 파비스 인버터 욕실 히터
+ig-DKPWWqOPVBR	tags	['Instagram']	→ ['강렬한', '경쾌한', 'Instagram']
 ig-DKPWWqOPVBR	image	images/instagram/DKPWWqOPVBR.webp	→ images/enhanced/ig-DKPWWqOPVBR.webp
+ig-DKPWCpNPibm	title	홈쇼핑·인포머셜 샘플 · 40	→ 파비스 목·어깨 찜질기
+ig-DKPWCpNPibm	tags	['Instagram']	→ ['따뜻한', '친근한', 'Instagram']
 ig-DKPWCpNPibm	image	images/instagram/DKPWCpNPibm.webp	→ images/enhanced/ig-DKPWCpNPibm.webp
 ig-DflkDlNycNV	image	images/instagram/DflkDlNycNV.webp	→ images/enhanced/ig-DflkDlNycNV.webp
 ig-Deyisg1yrRW	image	images/instagram/Deyisg1yrRW.webp	→ images/enhanced/ig-Deyisg1yrRW.webp
@@ -79,17 +167,26 @@ ig-DVkQWLOEosp	image	images/instagram/DVkQWLOEosp.webp	→ images/enhanced/ig-DV
 ig-DVkQJ47kjHY	image	images/instagram/DVkQJ47kjHY.webp	→ images/enhanced/ig-DVkQJ47kjHY.webp
 ig-DOIU59EEgLM	image	images/instagram/DOIU59EEgLM.webp	→ images/enhanced/ig-DOIU59EEgLM.webp
 ig-DOIUppOkiQ6	image	images/instagram/DOIUppOkiQ6.webp	→ images/enhanced/ig-DOIUppOkiQ6.webp
+ig-DKPp7ofvxYS	tags	['Instagram']	→ ['청년', '자연스러운', 'Instagram']
 ig-DKPp7ofvxYS	image	images/instagram/DKPp7ofvxYS.webp	→ images/enhanced/ig-DKPp7ofvxYS.webp
+ig-DKPpk88vhDk	tags	['Instagram']	→ ['청년', '자연스러운', 'Instagram']
 ig-DKPpk88vhDk	image	images/instagram/DKPpk88vhDk.webp	→ images/enhanced/ig-DKPpk88vhDk.webp
+ig-DKPpMVaPb5Y	tags	['Instagram']	→ ['청년', '자연스러운', 'Instagram']
+ig-DKPojYqvvdK	title	광고 샘플 · 02	→ ETRI 인공지능 기술 홍보
+ig-DKPojYqvvdK	tags	['Instagram']	→ ['신뢰감', '또렷한', '차분한', 'Instagram']
 ig-DKPojYqvvdK	image	images/instagram/DKPojYqvvdK.webp	→ images/enhanced/ig-DKPojYqvvdK.webp
+ig-DKPoDcMvAL9	title	광고 샘플 · 03	→ ETRI AI 솔루션 홍보
+ig-DKPoDcMvAL9	tags	['Instagram']	→ ['신뢰감', '또렷한', '차분한', 'Instagram']
 ig-DKPoDcMvAL9	image	images/instagram/DKPoDcMvAL9.webp	→ images/enhanced/ig-DKPoDcMvAL9.webp
 ig-DKPkof6J0mC	image	images/instagram/DKPkof6J0mC.webp	→ images/enhanced/ig-DKPkof6J0mC.webp
 ig-DKPkP1yJtkH	image	images/instagram/DKPkP1yJtkH.webp	→ images/enhanced/ig-DKPkP1yJtkH.webp
 ig-DEWK6bdCFy6	image	images/instagram/DEWK6bdCFy6.webp	→ images/enhanced/ig-DEWK6bdCFy6.webp
+ig-DEWKZqdCBxl	tags	['Instagram']	→ ['중저음', '카리스마', '차분한', 'Instagram']
 ig-DEUwmdPC2hs	image	images/instagram/DEUwmdPC2hs.webp	→ images/enhanced/ig-DEUwmdPC2hs.webp
 ig-DEUvG1aSy0G	image	images/instagram/DEUvG1aSy0G.webp	→ images/enhanced/ig-DEUvG1aSy0G.webp
 ig-DEUrMuiy5zh	title	etri	→ ETRI
 ig-DEUrMuiy5zh	image	images/instagram/DEUrMuiy5zh.webp	→ images/enhanced/ig-DEUrMuiy5zh.webp
+ig-DEUrAlQSoDK	tags	['Instagram']	→ ['코믹', '친근한', 'Instagram']
 ig-DEUrAlQSoDK	image	images/instagram/DEUrAlQSoDK.webp	→ images/enhanced/ig-DEUrAlQSoDK.webp
 ig-DEUoxSuSsVp	image	images/instagram/DEUoxSuSsVp.webp	→ images/enhanced/ig-DEUoxSuSsVp.webp
 ig-C3m3t07rZCz	image	images/instagram/C3m3t07rZCz.webp	→ images/enhanced/ig-C3m3t07rZCz.webp
@@ -98,6 +195,8 @@ ig-C3m3fqhL9S4	image	images/instagram/C3m3fqhL9S4.webp	→ images/enhanced/ig-C3
 ig-C3joT2GLuJl	image	images/instagram/C3joT2GLuJl.webp	→ images/enhanced/ig-C3joT2GLuJl.webp
 ig-C3jnxmGL8aN	image	images/instagram/C3jnxmGL8aN.webp	→ images/enhanced/ig-C3jnxmGL8aN.webp
 ig-C3faL-eL0Zn	image	images/instagram/C3faL-eL0Zn.webp	→ images/enhanced/ig-C3faL-eL0Zn.webp
+ig-C0dOdS-rOcA	title	내레이션 샘플 · 01	→ 당진 4·4 독립만세운동
+ig-C0dOdS-rOcA	tags	['Instagram']	→ ['강렬한', '신뢰감', 'Instagram']
 ig-C0dOdS-rOcA	image	images/instagram/C0dOdS-rOcA.webp	→ images/enhanced/ig-C0dOdS-rOcA.webp
 ig-CpiACj4Jeve	image	images/instagram/CpiACj4Jeve.webp	→ images/enhanced/ig-CpiACj4Jeve.webp
 ig-Cph_7ohsCYE	image	images/instagram/Cph_7ohsCYE.webp	→ images/enhanced/ig-Cph_7ohsCYE.webp
@@ -109,18 +208,52 @@ ig-CWuq-KFPyFu	image	images/instagram/CWuq-KFPyFu.webp	→ images/enhanced/ig-CW
 ig-CWuq7fkNZBI	image	images/instagram/CWuq7fkNZBI.webp	→ images/enhanced/ig-CWuq7fkNZBI.webp
 ig-CWOXFdqJB9O	image	images/instagram/CWOXFdqJB9O.webp	→ images/enhanced/ig-CWOXFdqJB9O.webp
 ig-CVnrTm5lOvK	image	images/instagram/CVnrTm5lOvK.webp	→ images/enhanced/ig-CVnrTm5lOvK.webp
+ig-CVnrGfIl5iM	tags	['Instagram']	→ ['따뜻한', '다정한', 'Instagram']
 ig-CVnrGfIl5iM	image	images/instagram/CVnrGfIl5iM.webp	→ images/enhanced/ig-CVnrGfIl5iM.webp
+ig-CVStbT3puYe	tags	['Instagram']	→ ['또렷한', '밝은', 'Instagram']
 ig-CVStbT3puYe	image	images/instagram/CVStbT3puYe.webp	→ images/enhanced/ig-CVStbT3puYe.webp
+ig-CVJwVevJy3g	tags	['Instagram']	→ ['코믹', '강렬한', 'Instagram']
 ig-CVJwVevJy3g	image	images/instagram/CVJwVevJy3g.webp	→ images/enhanced/ig-CVJwVevJy3g.webp
+ig-CUueJytpFF9	tags	['Instagram']	→ ['부드러운', '고급스러운', 'Instagram']
 ig-CUueJytpFF9	image	images/instagram/CUueJytpFF9.webp	→ images/enhanced/ig-CUueJytpFF9.webp
+ig-CUklIzcpsiO	title	기타 영상 샘플 · 01	→ 대한민국 청소년 창업경진대회
+ig-CUklIzcpsiO	tags	['Instagram']	→ ['밝은', '에너지', '청년', 'Instagram']
 ig-CUklIzcpsiO	image	images/instagram/CUklIzcpsiO.webp	→ images/enhanced/ig-CUklIzcpsiO.webp
 ig-CUkVIOGpfSz	image	images/instagram/CUkVIOGpfSz.webp	→ images/enhanced/ig-CUkVIOGpfSz.webp
 ig-CUZyjaBh-VI	image	images/instagram/CUZyjaBh-VI.webp	→ images/enhanced/ig-CUZyjaBh-VI.webp
+ig-CUZxpVphI8S	title	내레이션 샘플 · 02	→ 은행 디지털 라운지 소개
+ig-CUZxpVphI8S	tags	['Instagram']	→ ['밝은', '친근한', 'Instagram']
 ig-CUZxpVphI8S	image	images/instagram/CUZxpVphI8S.webp	→ images/enhanced/ig-CUZxpVphI8S.webp
+yt-child-voice	tags	['캐릭터 연기']	→ ['아역', '밝은', '캐릭터 연기']
+yt-zancrow	tags	['캐릭터 연기']	→ ['위협적인', '강렬한', '광기', '캐릭터 연기']
+yt-hibiki	tags	['캐릭터 연기']	→ ['청년', '차분한', '캐릭터 연기']
+yt-yeon-hae-jin	tags	['캐릭터 연기']	→ ['코믹', '청년', '캐릭터 연기']
+wolfblood-tom	tags	['캐릭터 연기']	→ ['반항적인', '청년', '캐릭터 연기']
+gundam-huang-gai	tags	['캐릭터 연기']	→ ['중저음', '중장년', '캐릭터 연기']
+kamen-rider-w	tags	['캐릭터 연기']	→ ['반항적인', '강렬한', '10대', '캐릭터 연기']
+miracle-force	tags	['캐릭터 연기']	→ ['박력 있는', '코믹', '강렬한', '캐릭터 연기']
+doraemon-demon	tags	['캐릭터 연기']	→ ['코믹', '부드러운', '캐릭터 연기']
+heartcatch	tags	['캐릭터 연기']	→ ['따뜻한', '다정한', '캐릭터 연기']
+bokura-ga-ita	tags	['캐릭터 연기']	→ ['청년', '차분한', '캐릭터 연기']
+duke-demo	tags	['캐릭터 연기']	→ ['소년', '부드러운', '다정한', '캐릭터 연기']
+sailor-moon-r	tags	['캐릭터 연기']	→ ['냉정한', '청년', '캐릭터 연기']
+miracle-class-president	tags	['캐릭터 연기']	→ ['청년', '다정한', '캐릭터 연기']
+blog-digimon-wisemon	tags	['캐릭터 연기']	→ ['차분한', '중저음', '캐릭터 연기']
+blog-digimon-gravimon	tags	['캐릭터 연기']	→ ['위협적인', '강렬한', '캐릭터 연기']
+blog-dragonball-android19	tags	['캐릭터 연기']	→ ['냉정한', '위협적인', '캐릭터 연기']
+blog-decade-kotaro	tags	['캐릭터 연기']	→ ['따뜻한', '중장년', '캐릭터 연기']
+blog-decade-shinken-gold	tags	['캐릭터 연기']	→ ['코믹', '에너지', '캐릭터 연기']
 yt-toppin	image	images/instagram/BxCHtENAxYU.webp	→ images/enhanced/yt-toppin.webp
+blog-heartcatch-dune	tags	['캐릭터 연기']	→ ['위협적인', '카리스마', '캐릭터 연기']
+blog-captain-cameo	tags	['캐릭터 연기']	→ ['코믹', '소심한', '캐릭터 연기']
 ig-4dvoice-kbs	image	images/instagram/C-SZlOYPuSt.webp	→ images/enhanced/ig-4dvoice-kbs.webp
 ig-4dvoice-chuseok	image	images/instagram/C__7BaeBUjz.webp	→ images/enhanced/ig-4dvoice-chuseok.webp
 yt-gogodino	image	images/instagram/BwG7ka4gQo4.webp	→ images/enhanced/yt-gogodino.webp
+blog-kamen-ice-age	tags	['캐릭터 연기']	→ ['위협적인', '강렬한', '캐릭터 연기']
+blog-kamen-detective	tags	['캐릭터 연기']	→ ['코믹', '친근한', '캐릭터 연기']
+blog-kamen-bird	tags	['캐릭터 연기']	→ ['반항적인', '에너지', '캐릭터 연기']
+blog-heartcatch-father	tags	['캐릭터 연기']	→ ['따뜻한', '다정한', '캐릭터 연기']
+blog-everyday-wolf	tags	['캐릭터 연기']	→ ['코믹', '캐릭터 연기']
 ig-4dvoice-travel-host	image	images/instagram/BfVKSbknAqG.webp	→ images/enhanced/ig-4dvoice-travel-host.webp
 ig-4dvoice-respiratory	image	images/instagram/C8J8Sa9vlVR.webp	→ images/enhanced/ig-4dvoice-respiratory.webp
 ig-CYA2x8BBdTN	image	images/instagram/CYA2x8BBdTN.webp	→ images/enhanced/ig-CYA2x8BBdTN.webp
@@ -133,3 +266,8 @@ ig-CKU1ATrA-ax	image	images/instagram/CKU1ATrA-ax.webp	→ images/enhanced/ig-CK
 ig-CE_iUe-AAmk	image	images/instagram/CE_iUe-AAmk.webp	→ images/enhanced/ig-CE_iUe-AAmk.webp
 ig-C42zK_qPKWD	image	images/instagram/C42zK_qPKWD.webp	→ images/enhanced/ig-C42zK_qPKWD.webp
 ig-C42y2lwvVjK	image	images/instagram/C42y2lwvVjK.webp	→ images/enhanced/ig-C42y2lwvVjK.webp
+yt-one-piece-woop-slap	tags	['캐릭터 연기']	→ ['중장년', '코믹', '캐릭터 연기']
+yt-one-piece-fullbody	tags	['캐릭터 연기']	→ ['거만한', '코믹', '캐릭터 연기']
+yt-one-piece-yosaku	tags	['캐릭터 연기']	→ ['코믹', '청년', '캐릭터 연기']
+yt-one-piece-koushirou	tags	['캐릭터 연기']	→ ['차분한', '중저음', '캐릭터 연기']
+yt-one-piece-lafitte	tags	['캐릭터 연기']	→ ['위협적인', '차분한', '캐릭터 연기']
