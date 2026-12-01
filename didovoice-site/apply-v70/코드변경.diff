@@ -1,0 +1,8 @@
+-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=64">
++<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=64"><link rel="stylesheet" href="sample-cards.css?v=1">
+-<script src="app.js?v=69" defer></script>
++<script src="app.js?v=70" defer></script>
+-  return `<section class="sample-group" aria-label="${esc(categoryName(c))}"><h3>${esc(categoryName(c))} <span>${entries.length}</span></h3>${entries.slice(0,category==='전체'&&!query.trim()?previe
++  return `<section class="sample-group" data-cat="${esc(c)}" aria-label="${esc(categoryName(c))}"><h3>${esc(categoryName(c))} <span>${entries.length}</span></h3>${entries.slice(0,category==='전체'&
+-  const response=await fetch('samples.json?v=69');
++  const response=await fetch('samples.json?v=70');
