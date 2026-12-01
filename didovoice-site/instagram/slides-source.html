@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5.1.1/900.css">
+<style>
+:root{--bg:#151716;--panel:#1e211f;--line:#343934;--text:#f4f5ef;--muted:#a9afa8;--accent:#ff794f;--sage:#aabd92}
+*{box-sizing:border-box;margin:0}
+body{background:#000;font-family:'Noto Sans KR',sans-serif;color:var(--text);word-break:keep-all}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg)}
+.slide.story{height:1920px}
+.pad{position:absolute;inset:88px}
+.brand{display:flex;align-items:center;gap:22px}
+.brand b{font:700 76px/1 Georgia,serif;letter-spacing:-7px}.brand b i{font-style:normal;color:var(--accent)}
+.brand span{font-size:22px;font-weight:700;letter-spacing:4px;line-height:1.45}.brand span small{display:block;font-size:16px;font-weight:400;letter-spacing:3px;color:var(--muted)}
+.eyebrow{font-size:26px;font-weight:700;letter-spacing:5px;color:var(--accent)}
+.page{position:absolute;right:88px;top:104px;font-size:22px;letter-spacing:3px;color:var(--muted)}
+.url{display:inline-flex;align-items:center;gap:18px;font-size:40px;font-weight:700;letter-spacing:.5px}
+.url:before{content:'';width:56px;height:3px;background:var(--accent)}
+.wave{display:flex;align-items:center;gap:7px;height:120px}
+.wave i{flex:1;border-radius:4px;background:#3c4339}
+.wave i.on{background:var(--accent)}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#ff794f30,#ff794f0c 40%,transparent 70%)}
+
+/* 1. 표지 */
+.cover .photo{position:absolute;right:0;top:0;width:600px;height:100%;}
+.cover .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:saturate(.8)}
+.cover .photo:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,#151716cc 22%,transparent 55%),linear-gradient(0deg,var(--bg) 0%,transparent 40%)}
+.cover h1{font-size:108px;font-weight:900;line-height:1.2;letter-spacing:-6px;margin-top:40px}
+.cover h1 em{font-style:normal;color:var(--accent)}
+.cover .tag{display:inline-block;margin-top:250px;padding:14px 26px;border:2px solid var(--accent);color:var(--accent);font-size:30px;font-weight:700;letter-spacing:2px}
+.cover .sub{margin-top:30px;font-size:34px;line-height:1.7;color:#c8cdc4}
+.cover .sub b{color:var(--text)}
+.cover .bottom{position:absolute;left:0;right:0;bottom:0}
+.cover .bottom .wave{margin-bottom:40px}
+
+/* 2. 대표 작품 */
+.credits h2,.features h2{font-size:76px;font-weight:900;letter-spacing:-4px;line-height:1.25;margin-top:30px}
+.credits h2 em,.features h2 em{font-style:normal;color:var(--accent)}
+.list{margin-top:64px;display:flex;flex-direction:column}
+.list div{display:grid;grid-template-columns:220px 1fr;gap:30px;padding:30px 0;border-top:2px solid var(--line)}
+.list div:last-child{border-bottom:2px solid var(--line)}
+.list dt{font-size:28px;font-weight:700;color:var(--accent);letter-spacing:1px;padding-top:6px}
+.list dd{font-size:36px;font-weight:500;line-height:1.5}
+.list dd small{display:block;font-size:26px;color:var(--muted);font-weight:400}
+
+/* 3. 사이트 기능 */
+.grid{margin-top:70px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.card{background:var(--panel);border:2px solid var(--line);padding:46px 40px;height:330px;display:flex;flex-direction:column;justify-content:space-between}
+.card .num{font-size:92px;font-weight:900;letter-spacing:-4px;color:var(--accent);line-height:1}
+.card .num small{font-size:40px;margin-left:4px}
+.card .ico{width:84px;height:84px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.card .ico svg{width:40px;height:40px;fill:none;stroke:#151716;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:40px;font-weight:700;letter-spacing:-1px}
+.card p{font-size:26px;color:var(--muted);margin-top:8px;line-height:1.5}
+
+/* 4. 마지막 CTA */
+.cta{background:#e5e9de;color:#20261d}
+.cta .eyebrow{color:#526345}
+.cta h2{font-size:96px;font-weight:900;letter-spacing:-5px;line-height:1.25;margin-top:40px}
+.cta p{font-size:34px;line-height:1.7;color:#4c5744;margin-top:40px}
+.cta .box{position:absolute;left:0;right:0;bottom:0;background:#20261d;color:var(--text);padding:56px 60px;display:flex;justify-content:space-between;align-items:center}
+.cta .box .url{font-size:58px}
+.cta .box small{display:block;font-size:26px;color:var(--muted);margin-bottom:12px;font-weight:400;letter-spacing:1px}
+.cta .arrow{width:120px;height:120px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.cta .arrow svg{width:56px;stroke:#151716;stroke-width:3;fill:none}
+.cta .wave i{background:#c4cbb9}.cta .wave i.on{background:#20261d}
+
+.foot{position:absolute;left:88px;right:88px;bottom:88px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:26px;letter-spacing:1px}
+.foot .url{font-size:34px;color:var(--text)}
+/* 스토리 */
+.story .photo{position:absolute;left:0;right:0;top:0;height:1120px}
+.story .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(.8)}
+.story .photo:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,#151716aa 25%,transparent 60%),linear-gradient(180deg,#151716cc 0%,transparent 20%)}
+.story .txt{position:absolute;left:88px;right:88px;top:860px}
+.story h1{font-size:100px;font-weight:900;letter-spacing:-6px;line-height:1.2;margin-top:28px}
+.story h1 em{font-style:normal;color:var(--accent)}
+.story .sub{font-size:36px;color:#c8cdc4;margin-top:34px;line-height:1.6}
+.story .link{position:absolute;left:88px;right:88px;bottom:270px;background:var(--accent);color:#151716;padding:38px 44px;display:flex;justify-content:space-between;align-items:center;font-size:46px;font-weight:900}
+.story .link small{display:block;font-size:24px;font-weight:700;letter-spacing:2px;opacity:.75;margin-bottom:6px}
+</style></head><body>
+
+<!-- 1 표지 -->
+<section class="slide cover" id="s1">
+  <div class="photo"><img src="../images/portrait.jpg" alt=""></div>
+  <div class="glow" style="left:-300px;top:200px"></div>
+  <div class="pad">
+    <div class="brand"><b>tk<i>.</i></b><span>TITUS KIM<small>KOREAN VOICE ACTOR</small></span></div>
+    <div class="tag">공식 홈페이지 OPEN</div>
+    <h1>듣는 순간,<br>이야기가<br><em>시작됩니다.</em></h1>
+    <p class="sub">대원방송 공채 2기 성우 <b>김디도</b>의<br>목소리를 한곳에 모았습니다.</p>
+    <div class="bottom">
+      <div class="wave" data-wave="38" data-on="14"></div>
+      <div class="url">didovoice.com</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 대표 작품 -->
+<section class="slide credits" id="s2">
+  <div class="glow" style="right:-420px;top:-300px"></div>
+  <div class="page">02 / 04</div>
+  <div class="pad">
+    <p class="eyebrow">SELECTED CREDITS</p>
+    <h2>캐릭터의 광기부터<br><em>다큐의 신뢰감</em>까지</h2>
+    <dl class="list">
+      <div><dt>게임</dt><dd>Dead by Daylight 트릭스터<small>쿠키런: 킹덤 만쥬맛 쿠키 · 하스스톤</small></dd></div>
+      <div><dt>애니메이션</dt><dd>달의 요정 세일러문 턱시도 가면<small>원피스 버기 · 페어리 테일 · 짱구는 못말려</small></dd></div>
+      <div><dt>광고</dt><dd>Nintendo Switch TVCM<small>삼성전자 · 포스코 · 아디다스</small></dd></div>
+      <div><dt>내레이션</dt><dd>MBC 다큐스페셜<small>정부·공공기관 캠페인 · 화면해설</small></dd></div>
+    </dl>
+  </div>
+  <div class="foot"><span class="url">didovoice.com</span><span>대원방송 공채 2기 성우 김디도</span></div>
+</section>
+
+<!-- 3 사이트 기능 -->
+<section class="slide features" id="s3">
+  <div class="glow" style="left:-450px;bottom:-450px"></div>
+  <div class="page">03 / 04</div>
+  <div class="pad">
+    <p class="eyebrow">ON DIDOVOICE.COM</p>
+    <h2>필요한 톤을<br><em>바로 찾아</em> 들어보세요</h2>
+    <div class="grid">
+      <div class="card"><div class="num">160<small>+</small></div><div><h3>음성 샘플</h3><p>게임 · 애니 · 광고 · 내레이션<br>화면해설 · 홈쇼핑 · ARS</p></div></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg></div><div><h3>장르·톤 검색</h3><p>강렬한, 차분한, 신뢰감…<br>원하는 결로 골라 듣기</p></div></div>
+      <div class="card"><div class="num">10<small>개 언어</small></div><div><h3>다국어 지원</h3><p>한국어 · English · 日本語<br>中文 · Español 외</p></div></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></div><div><h3>녹음 의뢰</h3><p>프로젝트 정보를 보내면<br>일정 · 견적 안내</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="url">didovoice.com</span><span>대원방송 공채 2기 성우 김디도</span></div>
+</section>
+
+<!-- 4 CTA -->
+<section class="slide cta" id="s4">
+  <div class="page" style="color:#6b7762">04 / 04</div>
+  <div class="pad">
+    <p class="eyebrow">LET’S MAKE IT SOUND RIGHT</p>
+    <h2>당신의 다음 이야기,<br>함께 들려드리겠습니다.</h2>
+    <p>게임 · 애니메이션 더빙, 광고, 내레이션,<br>화면해설, ARS 녹음 의뢰를 받습니다.</p>
+    <div class="wave" style="margin-top:110px" data-wave="40" data-on="40"></div>
+  </div>
+  <div class="box">
+    <div><small>프로필 링크에서 바로 들어보세요</small><div class="url">didovoice.com</div></div>
+    <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  </div>
+</section>
+
+<!-- 스토리 -->
+<section class="slide story" id="story">
+  <div class="photo"><img src="../images/portrait.jpg" alt=""></div>
+  <div class="pad" style="bottom:auto">
+    <div class="brand"><b>tk<i>.</i></b><span>TITUS KIM<small>KOREAN VOICE ACTOR</small></span></div>
+  </div>
+  <div class="txt">
+    <p class="eyebrow">공식 홈페이지 OPEN</p>
+    <h1>듣는 순간,<br>이야기가 <em>시작됩니다.</em></h1>
+    <p class="sub">게임 · 애니 · 광고 · 내레이션<br>성우 김디도의 목소리 160여 개</p>
+  </div>
+  <div class="link"><div><small>LINK</small>didovoice.com</div><svg viewBox="0 0 24 24" width="60" style="stroke:#151716;stroke-width:3;fill:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+</section>
+
+<script>
+// 고정 패턴 파형 (매번 같은 모양)
+document.querySelectorAll('[data-wave]').forEach(el=>{
+  const n=+el.dataset.wave,on=+el.dataset.on;let h=7;
+  for(let i=0;i<n;i++){h=(h*9301+49297)%233280;const r=h/233280;const env=.35+.65*Math.sin(Math.PI*i/(n-1));
+    const b=document.createElement('i');b.style.height=Math.round((12+r*88)*env+10)+'px';if(i<on)b.className='on';el.append(b);}
+});
+</script>
+</body></html>
