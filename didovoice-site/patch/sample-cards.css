@@ -90,3 +90,5 @@
 /* 접근성: 작은 링크를 터치 기준(24px) 이상으로, 움직임 줄이기 존중 */
 .voice-feed,.voice-extra-episode{display:inline-flex;align-items:center;min-height:24px;min-width:24px;padding-block:2px}
 @media (prefers-reduced-motion:reduce){.sample-group[data-cat] .row-cover img{transition:none!important}.sample-group[data-cat] .row:hover .row-cover img{transform:none}}
+
+.a11y-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

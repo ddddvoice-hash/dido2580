@@ -15,6 +15,7 @@ log = []
 
 # 1) 파일 복사
 shutil.copy2(here / 'sample-cards.css', dist / 'sample-cards.css')
+shutil.copy2(here / 'a11y.js', dist / 'a11y.js')
 for sub in ('images/enhanced', 'media'):
     (dist / sub).mkdir(parents=True, exist_ok=True)
     for f in (here / sub).iterdir():
@@ -46,6 +47,8 @@ for cls, label in (('community-write', '글쓰기'), ('booking-payment', '결제
     m = re.search(r'<aside class="' + cls + r'">(.*?)</aside>', h, flags=re.S)
     if m and '<aside' not in m.group(1):
         h = h.replace(m.group(0), f'<div class="{cls}" role="group" aria-label="{label}">' + m.group(1) + '</div>', 1); log.append(f'접근성: {label} 상자 구역 정리')
+h = re.sub(r'<script src="a11y\.js\?v=\d+" defer></script>', '', h)
+h = h.replace('</body>', '<script src="a11y.js?v=2" defer></script></body>', 1)
 ix.write_text(h, encoding='utf-8')
 
 # 4) samples.json
@@ -62,7 +65,9 @@ for x in d:
         x['image'] = ch['enhanced'][i]; ni += 1
 no = 0
 for x in d:
-    o = ch.get('overrides', {}).get(x.get('id'))
+    o = dict(ch.get('overrides', {}).get(x.get('id')) or {})
+    cond = o.pop('only_if_src', None)
+    if cond and x.get('src') != cond: continue   # 이미 다른 사람이 바꿨으면 손대지 않음
     if o and any(x.get(k) != v for k, v in o.items()):
         x.update(o); no += 1
 if no: log.append(f'음원 교체 {no}개 (요넥스 등)')
