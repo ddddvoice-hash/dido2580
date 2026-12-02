@@ -73,3 +73,16 @@
  .sample-group:is([data-cat="화면해설"],[data-cat="광고"],[data-cat="내레이션"]) .row-share{margin:8px;width:calc(100% - 16px);font-size:13px}
  .sample-group[data-cat="화면해설"] .row-cover::after{content:"AD  공공";font-size:11px;padding:2px 6px}
 }
+
+/* 장르별 페이지와 첫 화면 장르 링크 */
+.genre-page{max-width:980px;margin:0 auto;padding:24px max(5vw,16px) 60px}
+.genre-page h1{font-size:clamp(30px,5vw,46px);margin:6px 0 10px;letter-spacing:-.02em}
+.genre-intro{color:var(--muted,#a9afa8);font-size:16px;line-height:1.7;max-width:70ch}
+.genre-list{list-style:none;padding:0;margin:26px 0;display:grid;gap:8px}
+.genre-list a{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;padding:12px 14px;border:1px solid var(--line,#343934);text-decoration:none;color:inherit}
+.genre-list a:hover{border-color:var(--accent,#ff794f)}
+.genre-list span{color:var(--muted,#a9afa8);font-size:14px}.genre-list em{font-style:normal;font-size:13px;color:#e6c98a}
+.g-play{margin-left:auto;color:var(--accent,#ff794f)!important;font-weight:700}.g-ext{margin-left:auto}
+.genre-others ul,.genre-index ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.genre-others a,.genre-index a{display:inline-block;padding:8px 14px;border:1px solid var(--line,#343934);text-decoration:none;color:inherit;font-size:14px}
+.genre-index{max-width:1280px;margin:0 auto;padding:10px max(5vw,16px) 40px}.genre-index h2{font-size:20px}.genre-index span{color:var(--muted,#a9afa8);margin-left:4px}

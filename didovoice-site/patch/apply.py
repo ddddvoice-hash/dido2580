@@ -55,4 +55,8 @@ for x in d:
         x.update(o); no += 1
 if no: log.append(f'음원 교체 {no}개 (요넥스 등)')
 sp.write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+sys.path.insert(0, str(here))
+from genre_pages import build
+made = build(dist)
+log.append('장르별 페이지 ' + ', '.join(f'{t}({n})' for _, t, n in made))
 print(*log, f'제목 {nt}개 · 태그 {ng}개 · 썸네일 {ni}개 적용 (샘플 {len(d)}개)', sep='\n')
