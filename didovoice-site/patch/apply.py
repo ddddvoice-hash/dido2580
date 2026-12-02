@@ -36,6 +36,18 @@ if 'sample-cards.css' not in h:
 h = re.sub(r'app\.js\?v=(\d+)', lambda m: f"app.js?v={int(m.group(1))+1}", h, count=1)
 ix.write_text(h, encoding='utf-8')
 
+# 3-1) 접근성: 화면낭독기 구역 이름 겹침·aside 위치 정리
+s = app.read_text(encoding='utf-8')
+old = '<section class="acting-group"${anchor} aria-label="${heading}">'
+if old in s:
+    s = s.replace(old, '<section class="acting-group"${anchor}>', 1); app.write_text(s, encoding='utf-8'); log.append('접근성: 캐릭터 구역 이름 겹침 해소')
+h = ix.read_text(encoding='utf-8')
+for cls, label in (('community-write', '글쓰기'), ('booking-payment', '결제 안내')):
+    m = re.search(r'<aside class="' + cls + r'">(.*?)</aside>', h, flags=re.S)
+    if m and '<aside' not in m.group(1):
+        h = h.replace(m.group(0), f'<div class="{cls}" role="group" aria-label="{label}">' + m.group(1) + '</div>', 1); log.append(f'접근성: {label} 상자 구역 정리')
+ix.write_text(h, encoding='utf-8')
+
 # 4) samples.json
 sp = dist / 'samples.json'; d = json.loads(sp.read_text(encoding='utf-8'))
 nt = ng = ni = 0

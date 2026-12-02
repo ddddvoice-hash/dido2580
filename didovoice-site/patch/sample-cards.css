@@ -86,3 +86,7 @@
 .genre-others ul,.genre-index ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .genre-others a,.genre-index a{display:inline-block;padding:8px 14px;border:1px solid var(--line,#343934);text-decoration:none;color:inherit;font-size:14px}
 .genre-index{max-width:1280px;margin:0 auto;padding:10px max(5vw,16px) 40px}.genre-index h2{font-size:20px}.genre-index span{color:var(--muted,#a9afa8);margin-left:4px}
+
+/* 접근성: 작은 링크를 터치 기준(24px) 이상으로, 움직임 줄이기 존중 */
+.voice-feed,.voice-extra-episode{display:inline-flex;align-items:center;min-height:24px;min-width:24px;padding-block:2px}
+@media (prefers-reduced-motion:reduce){.sample-group[data-cat] .row-cover img{transition:none!important}.sample-group[data-cat] .row:hover .row-cover img{transform:none}}
