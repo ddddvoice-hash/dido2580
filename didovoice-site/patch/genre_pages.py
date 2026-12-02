@@ -24,7 +24,12 @@ OWN = ('Instagram', '캐릭터 연기')
 
 def build(dist: Path):
     d = json.loads((dist / 'samples.json').read_text(encoding='utf-8'))
-    voices = {p.name for p in (dist / 'voices').iterdir() if p.is_dir()} if (dist / 'voices').exists() else set()
+    # Codex가 만든 작품별 페이지(/voices/<slug>/)를 샘플 id 로 찾아 연결
+    vmap = {}
+    if (dist / 'voices').exists():
+        for vp in (dist / 'voices').glob('*/index.html'):
+            for sid in re.findall(r'data-sample-id="([^"]+)"', vp.read_text(encoding='utf-8')):
+                vmap.setdefault(sid, f'/voices/{vp.parent.name}/')
     made = []
     for slug, cats, h1, sub, intro in GENRES:
         items = [s for s in d if s.get('category') in cats and not re.search(r'샘플 · \d+$', s.get('title', ''))]
@@ -41,7 +46,7 @@ def build(dist: Path):
         for s in items:
             tags = [t for t in s.get('tags', []) if t not in OWN][:3]
             role = s.get('role') or ''
-            link = f'/?sample={e(s["id"])}#samples'
+            link = vmap.get(s['id']) or f'/?sample={e(s["id"])}#samples'
             listen = '<span class="g-play">▶ 바로 듣기</span>' if s.get('src') else '<span class="g-ext">원본 영상</span>'
             li.append(f'<li><a href="{link}"><strong>{e(s["title"])}</strong>'
                       + (f' <span>{e(role)}</span>' if role and role != s['title'] else '')
@@ -102,4 +107,4 @@ def build(dist: Path):
     h = re.sub(r'<nav class="genre-index".*?</nav>', '', h, flags=re.S)
     h = h.replace('</main>', nav + '</main>', 1) if '</main>' in h else h
     ix.write_text(h, encoding='utf-8')
-    return made
+    return made, len(vmap)
