@@ -30,6 +30,7 @@ app.write_text(s, encoding='utf-8')
 
 # 3) index.html: 카드 스타일 연결 + app.js 캐시 버전 +1
 ix = dist / 'index.html'; h = ix.read_text(encoding='utf-8')
+h = re.sub(r'sample-cards\.css\?v=(\d+)', lambda m: f"sample-cards.css?v={int(m.group(1))+1}", h, count=1)
 if 'sample-cards.css' not in h:
     h = re.sub(r'(<link rel="stylesheet" href="style\.css\?v=\d+">)', r'\1<link rel="stylesheet" href="sample-cards.css?v=1">', h, count=1); log.append('index.html 카드 스타일 연결')
 h = re.sub(r'app\.js\?v=(\d+)', lambda m: f"app.js?v={int(m.group(1))+1}", h, count=1)

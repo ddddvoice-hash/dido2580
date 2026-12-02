@@ -71,4 +71,5 @@
  .sample-group:is([data-cat="화면해설"],[data-cat="광고"],[data-cat="내레이션"]) .source-links{display:none}
  .sample-group:is([data-cat="화면해설"],[data-cat="광고"],[data-cat="내레이션"]) .list-pick{min-width:0;min-height:0;width:26px;height:26px;padding:0;font-size:14px;line-height:1}
  .sample-group:is([data-cat="화면해설"],[data-cat="광고"],[data-cat="내레이션"]) .row-share{margin:8px;width:calc(100% - 16px);font-size:13px}
+ .sample-group[data-cat="화면해설"] .row-cover::after{content:"AD  공공";font-size:11px;padding:2px 6px}
 }
