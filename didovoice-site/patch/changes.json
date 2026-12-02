@@ -1,0 +1,711 @@
+{
+ "titles": {
+  "ig-DXt16r9D7oG": "버디버디 자외선 패치",
+  "ig-DXt1mp2j0Qq": "무선 모기 퇴치기",
+  "ig-DXt1MaZD3iE": "부산 돼지국밥",
+  "ig-DXt08FEDxA7": "자동차 카매트",
+  "ig-DXt0o70D2rV": "요술 에코백",
+  "ig-DXt0Kaqj0in": "기능성 바람막이 점퍼",
+  "ig-DXtzvHyjxyn": "흑삼 흑도라지차",
+  "ig-DXtzUaAD_tC": "바디닥터 요실금 치료기",
+  "ig-DXtzI-WDwDh": "4080 남성 기능성 화장품",
+  "ig-DVkSjHnD7WD": "타이팡팡 종아리 마사지기",
+  "ig-DVkSO1bD8D8": "무릎 찜질 마사지기",
+  "ig-DVkSDcXj3He": "5분 샴푸 염색",
+  "ig-DKPgscJPJKV": "보험·생활가전 광고 모음",
+  "ig-DKPgYsuPT0C": "냉감 롱팬츠 2종 세트",
+  "ig-DKPeP3YPqfZ": "보험 약관 고지",
+  "ig-DKPduVWPYBv": "접이식 무선 선풍기",
+  "ig-DKPdbiTPAJs": "통영 장어 진액",
+  "ig-DKPdL-KP7nD": "MSM 관절 크림 마사지기",
+  "ig-DKPdKkCPVEA": "회전 물걸레 청소기",
+  "ig-DKPdDbzPmrj": "관절 건강기능식품",
+  "ig-DKPcNEZPADI": "신협 간병인 입원비 공제",
+  "ig-DKPc1KevGA5": "신협 운전자 공제",
+  "ig-DKPb7xAv-6G": "엔진 성능 개선제",
+  "ig-DKPbbg3PTya": "크루즈 여행 상품",
+  "ig-DKPbHm5vWVj": "접이식 반신욕기",
+  "ig-DKPa0jdPgxM": "욕실·주방 세정 코팅제",
+  "ig-DKParOGPdLu": "안경 김서림 방지제",
+  "ig-DKPaXgNPvBb": "생황토 온열통",
+  "ig-DKPZ6BKPzzz": "냉동실 정리 용기",
+  "ig-DKPZgFUvAz_": "발가락 핫팩",
+  "ig-DKPZR9IvOlc": "흡착 샤워기 거치대",
+  "ig-DKPZIe8vwtn": "제주 야관문 진액",
+  "ig-DKPYJwgvQFD": "7존 매트리스",
+  "ig-DKPXdgDvBTa": "접이식 반신욕기 · 02",
+  "ig-DKPXKdVvcwy": "국내산 생강 건강식품",
+  "ig-DKPW3c2PWMg": "5분 샴푸 염색 · 02",
+  "ig-DKPWmxQPB6-": "파비스 변신 찜질기",
+  "ig-DKPWWqOPVBR": "파비스 인버터 욕실 히터",
+  "ig-DKPWCpNPibm": "파비스 목·어깨 찜질기",
+  "ig-DKPojYqvvdK": "ETRI 인공지능 기술 홍보",
+  "ig-DKPoDcMvAL9": "ETRI AI 솔루션 홍보",
+  "ig-C0dOdS-rOcA": "당진 4·4 독립만세운동",
+  "ig-CUklIzcpsiO": "대한민국 청소년 창업경진대회",
+  "ig-CUZxpVphI8S": "은행 디지털 라운지 소개",
+  "ig-DKPZXQ4v-of": "golagola 셀프 헤어 커트기",
+  "ig-Dd9L0ISSR5G": "대한민국정부 화면해설",
+  "ig-DEUrMuiy5zh": "ETRI",
+  "ig-C3m3fqhL9S4": "SK렌터카"
+ },
+ "tags": {
+  "ig-DXt16r9D7oG": [
+   "경쾌한",
+   "친근한",
+   "밝은"
+  ],
+  "ig-DXt1mp2j0Qq": [
+   "코믹",
+   "경쾌한",
+   "에너지"
+  ],
+  "ig-DXt1MaZD3iE": [
+   "친근한",
+   "따뜻한"
+  ],
+  "ig-DXt08FEDxA7": [
+   "강렬한",
+   "에너지",
+   "경쾌한"
+  ],
+  "ig-DXt0o70D2rV": [
+   "경쾌한",
+   "코믹",
+   "밝은"
+  ],
+  "ig-DXt0Kaqj0in": [
+   "경쾌한",
+   "또렷한"
+  ],
+  "ig-DXtzvHyjxyn": [
+   "신뢰감",
+   "또렷한"
+  ],
+  "ig-DXtzUaAD_tC": [
+   "신뢰감",
+   "또렷한",
+   "친근한"
+  ],
+  "ig-DXtzI-WDwDh": [
+   "경쾌한",
+   "친근한",
+   "코믹"
+  ],
+  "ig-DVkSjHnD7WD": [
+   "경쾌한",
+   "코믹",
+   "에너지"
+  ],
+  "ig-DVkSO1bD8D8": [
+   "친근한",
+   "따뜻한"
+  ],
+  "ig-DVkSDcXj3He": [
+   "코믹",
+   "친근한",
+   "경쾌한"
+  ],
+  "ig-DKPgscJPJKV": [
+   "경쾌한",
+   "친근한"
+  ],
+  "ig-DKPgYsuPT0C": [
+   "경쾌한",
+   "에너지",
+   "코믹"
+  ],
+  "ig-DKPeP3YPqfZ": [
+   "또렷한",
+   "신뢰감"
+  ],
+  "ig-DKPduVWPYBv": [
+   "경쾌한",
+   "밝은"
+  ],
+  "ig-DKPdbiTPAJs": [
+   "강렬한",
+   "에너지"
+  ],
+  "ig-DKPdL-KP7nD": [
+   "경쾌한",
+   "친근한"
+  ],
+  "ig-DKPdKkCPVEA": [
+   "경쾌한",
+   "밝은"
+  ],
+  "ig-DKPdDbzPmrj": [
+   "신뢰감",
+   "친근한"
+  ],
+  "ig-DKPcNEZPADI": [
+   "친근한",
+   "신뢰감",
+   "다정한"
+  ],
+  "ig-DKPc1KevGA5": [
+   "신뢰감",
+   "또렷한"
+  ],
+  "ig-DKPb7xAv-6G": [
+   "강렬한",
+   "에너지"
+  ],
+  "ig-DKPbbg3PTya": [
+   "밝은",
+   "경쾌한"
+  ],
+  "ig-DKPbHm5vWVj": [
+   "경쾌한",
+   "따뜻한"
+  ],
+  "ig-DKPa0jdPgxM": [
+   "또렷한",
+   "경쾌한"
+  ],
+  "ig-DKParOGPdLu": [
+   "친근한",
+   "경쾌한"
+  ],
+  "ig-DKPaXgNPvBb": [
+   "따뜻한",
+   "친근한"
+  ],
+  "ig-DKPZ6BKPzzz": [
+   "경쾌한",
+   "밝은"
+  ],
+  "ig-DKPZgFUvAz_": [
+   "경쾌한",
+   "따뜻한"
+  ],
+  "ig-DKPZR9IvOlc": [
+   "경쾌한",
+   "밝은"
+  ],
+  "ig-DKPZIe8vwtn": [
+   "중저음",
+   "카리스마"
+  ],
+  "ig-DKPYJwgvQFD": [
+   "부드러운",
+   "신뢰감"
+  ],
+  "ig-DKPXdgDvBTa": [
+   "경쾌한",
+   "코믹"
+  ],
+  "ig-DKPXKdVvcwy": [
+   "신뢰감",
+   "따뜻한"
+  ],
+  "ig-DKPW3c2PWMg": [
+   "코믹",
+   "친근한"
+  ],
+  "ig-DKPWmxQPB6-": [
+   "경쾌한",
+   "에너지"
+  ],
+  "ig-DKPWWqOPVBR": [
+   "강렬한",
+   "경쾌한"
+  ],
+  "ig-DKPWCpNPibm": [
+   "따뜻한",
+   "친근한"
+  ],
+  "ig-DKPojYqvvdK": [
+   "신뢰감",
+   "또렷한",
+   "차분한"
+  ],
+  "ig-DKPoDcMvAL9": [
+   "신뢰감",
+   "또렷한",
+   "차분한"
+  ],
+  "ig-C0dOdS-rOcA": [
+   "강렬한",
+   "신뢰감"
+  ],
+  "ig-CUklIzcpsiO": [
+   "밝은",
+   "에너지",
+   "청년"
+  ],
+  "ig-CUZxpVphI8S": [
+   "밝은",
+   "친근한"
+  ],
+  "ig-DXtwX38D6Qa": [
+   "경쾌한",
+   "에너지"
+  ],
+  "ig-DN-RY1qD7hf": [
+   "신뢰감",
+   "친근한"
+  ],
+  "ig-DN-RQxZj-YM": [
+   "신뢰감",
+   "또렷한"
+  ],
+  "ig-DN-RFS7D5Ut": [
+   "경쾌한",
+   "밝은"
+  ],
+  "ig-DN-Q2BBj8MH": [
+   "경쾌한",
+   "밝은"
+  ],
+  "ig-DN-Qohmj0l8": [
+   "신뢰감",
+   "또렷한"
+  ],
+  "ig-DN-QhRqjz6X": [
+   "경쾌한",
+   "밝은"
+  ],
+  "ig-DN-P29Yj_gV": [
+   "경쾌한",
+   "코믹"
+  ],
+  "ig-DN-PsQ0D6d_": [
+   "신뢰감",
+   "또렷한"
+  ],
+  "ig-DKPZXQ4v-of": [
+   "경쾌한",
+   "친근한"
+  ],
+  "ig-DKPp7ofvxYS": [
+   "청년",
+   "자연스러운"
+  ],
+  "ig-DKPpk88vhDk": [
+   "청년",
+   "자연스러운"
+  ],
+  "ig-DKPpMVaPb5Y": [
+   "청년",
+   "자연스러운"
+  ],
+  "ig-DEWKZqdCBxl": [
+   "중저음",
+   "카리스마",
+   "차분한"
+  ],
+  "ig-DEUrAlQSoDK": [
+   "코믹",
+   "친근한"
+  ],
+  "ig-CVnrGfIl5iM": [
+   "따뜻한",
+   "다정한"
+  ],
+  "ig-CVStbT3puYe": [
+   "또렷한",
+   "밝은"
+  ],
+  "ig-CVJwVevJy3g": [
+   "코믹",
+   "강렬한"
+  ],
+  "ig-CUueJytpFF9": [
+   "부드러운",
+   "고급스러운"
+  ],
+  "yt-zancrow": [
+   "위협적인",
+   "강렬한",
+   "광기"
+  ],
+  "yt-hibiki": [
+   "청년",
+   "차분한"
+  ],
+  "yt-yeon-hae-jin": [
+   "코믹",
+   "청년"
+  ],
+  "wolfblood-tom": [
+   "반항적인",
+   "청년"
+  ],
+  "gundam-huang-gai": [
+   "중저음",
+   "중장년"
+  ],
+  "kamen-rider-w": [
+   "반항적인",
+   "강렬한",
+   "10대"
+  ],
+  "miracle-force": [
+   "박력 있는",
+   "코믹",
+   "강렬한"
+  ],
+  "doraemon-demon": [
+   "코믹",
+   "부드러운"
+  ],
+  "heartcatch": [
+   "따뜻한",
+   "다정한"
+  ],
+  "bokura-ga-ita": [
+   "청년",
+   "차분한"
+  ],
+  "duke-demo": [
+   "소년",
+   "부드러운",
+   "다정한"
+  ],
+  "sailor-moon-r": [
+   "냉정한",
+   "청년"
+  ],
+  "miracle-class-president": [
+   "청년",
+   "다정한"
+  ],
+  "blog-decade-kotaro": [
+   "따뜻한",
+   "중장년"
+  ],
+  "blog-decade-shinken-gold": [
+   "코믹",
+   "에너지"
+  ],
+  "blog-heartcatch-dune": [
+   "위협적인",
+   "카리스마"
+  ],
+  "blog-captain-cameo": [
+   "코믹",
+   "소심한"
+  ],
+  "blog-kamen-ice-age": [
+   "위협적인",
+   "강렬한"
+  ],
+  "blog-kamen-detective": [
+   "코믹",
+   "친근한"
+  ],
+  "blog-kamen-bird": [
+   "반항적인",
+   "에너지"
+  ],
+  "blog-dragonball-android19": [
+   "냉정한",
+   "위협적인"
+  ],
+  "blog-digimon-wisemon": [
+   "차분한",
+   "중저음"
+  ],
+  "blog-digimon-gravimon": [
+   "위협적인",
+   "강렬한"
+  ],
+  "blog-heartcatch-father": [
+   "따뜻한",
+   "다정한"
+  ],
+  "blog-everyday-wolf": [
+   "코믹"
+  ],
+  "yt-child-voice": [
+   "아역",
+   "밝은"
+  ],
+  "yt-one-piece-lafitte": [
+   "위협적인",
+   "차분한"
+  ],
+  "yt-one-piece-yosaku": [
+   "코믹",
+   "청년"
+  ],
+  "yt-one-piece-koushirou": [
+   "차분한",
+   "중저음"
+  ],
+  "yt-one-piece-fullbody": [
+   "거만한",
+   "코믹"
+  ],
+  "yt-one-piece-woop-slap": [
+   "중장년",
+   "코믹"
+  ]
+ },
+ "enhanced": {
+  "ig-DN-Q2BBj8MH": "images/enhanced/ig-DN-Q2BBj8MH.webp",
+  "ig-DKPkof6J0mC": "images/enhanced/ig-DKPkof6J0mC.webp",
+  "yt-comwel-logo-song": "images/enhanced/yt-comwel-logo-song.webp",
+  "local-organic-produce": "images/enhanced/local-organic-produce.webp",
+  "ig-CNwpsXaAQzW": "images/enhanced/ig-CNwpsXaAQzW.webp",
+  "monster": "images/enhanced/monster.webp",
+  "ranger": "images/enhanced/ranger.webp",
+  "miracle-force": "images/enhanced/miracle-force.webp",
+  "yt-psy-pitch": "images/enhanced/yt-psy-pitch.webp",
+  "ig-Deyisg1yrRW": "images/enhanced/ig-Deyisg1yrRW.webp",
+  "ig-CVJwVevJy3g": "images/enhanced/ig-CVJwVevJy3g.webp",
+  "ig-DKPaXgNPvBb": "images/enhanced/ig-DKPaXgNPvBb.webp",
+  "ig-Cph_7ohsCYE": "images/enhanced/ig-Cph_7ohsCYE.webp",
+  "local-borimsa-dragons": "images/enhanced/local-borimsa-dragons.webp",
+  "mbc": "images/enhanced/mbc.webp",
+  "ig-DEUwmdPC2hs": "images/enhanced/ig-DEUwmdPC2hs.webp",
+  "ig-4dvoice-travel-host": "images/enhanced/ig-4dvoice-travel-host.webp",
+  "blog-champ-golden-day": "images/enhanced/blog-champ-golden-day.webp",
+  "ig-DVkQJ47kjHY": "images/enhanced/ig-DVkQJ47kjHY.webp",
+  "ig-CUZyjaBh-VI": "images/enhanced/ig-CUZyjaBh-VI.webp",
+  "ig-CaGZtKYvGup": "images/enhanced/ig-CaGZtKYvGup.webp",
+  "ig-C42zK_qPKWD": "images/enhanced/ig-C42zK_qPKWD.webp",
+  "ig-DSJXpzKDzNR": "images/enhanced/ig-DSJXpzKDzNR.webp",
+  "canon": "images/enhanced/canon.webp",
+  "blog-fresh-kyunghoon": "images/enhanced/blog-fresh-kyunghoon.webp",
+  "ig-DVkQ3vWkomR": "images/enhanced/ig-DVkQ3vWkomR.webp",
+  "ig-DYHq16KSoEk": "images/enhanced/ig-DYHq16KSoEk.webp",
+  "blog-chuggington": "images/enhanced/blog-chuggington.webp",
+  "ig-DEWKZqdCBxl": "images/enhanced/ig-DEWKZqdCBxl.webp",
+  "warrior": "images/enhanced/warrior.webp",
+  "wolfblood-tom": "images/enhanced/wolfblood-tom.webp",
+  "ig-CmvchoKBXJ5": "images/enhanced/ig-CmvchoKBXJ5.webp",
+  "ig-DN-PsQ0D6d_": "images/enhanced/ig-DN-PsQ0D6d_.webp",
+  "ig-DKPdDbzPmrj": "images/enhanced/ig-DKPdDbzPmrj.webp",
+  "virreal": "images/enhanced/virreal.webp",
+  "ig-DEUvG1aSy0G": "images/enhanced/ig-DEUvG1aSy0G.webp",
+  "ig-DVkSDcXj3He": "images/enhanced/ig-DVkSDcXj3He.webp",
+  "ig-DSJX_9ID3--": "images/enhanced/ig-DSJX_9ID3--.webp",
+  "ig-DOIU59EEgLM": "images/enhanced/ig-DOIU59EEgLM.webp",
+  "ig-Dd9LqhIyoWq": "images/enhanced/ig-Dd9LqhIyoWq.webp",
+  "captain-jealousit": "images/enhanced/captain-jealousit.webp",
+  "ig-DXt0o70D2rV": "images/enhanced/ig-DXt0o70D2rV.webp",
+  "ig-Dd9MCFAyNWb": "images/enhanced/ig-Dd9MCFAyNWb.webp",
+  "asahi-shokusai": "images/enhanced/asahi-shokusai.webp",
+  "ig-DEUoxSuSsVp": "images/enhanced/ig-DEUoxSuSsVp.webp",
+  "posco": "images/enhanced/posco.webp",
+  "ig-CY4GU31PBxw": "images/enhanced/ig-CY4GU31PBxw.webp",
+  "trickster": "images/enhanced/trickster.webp",
+  "ig-CmvcUnrhRvo": "images/enhanced/ig-CmvcUnrhRvo.webp",
+  "ig-DXb6IU4khGj": "images/enhanced/ig-DXb6IU4khGj.webp",
+  "blog-kamen-detective": "images/enhanced/blog-kamen-detective.webp",
+  "ig-DKPYdxCv_xU": "images/enhanced/ig-DKPYdxCv_xU.webp",
+  "ig-CW6VFTYhEqo": "images/enhanced/ig-CW6VFTYhEqo.webp",
+  "ig-DOIUppOkiQ6": "images/enhanced/ig-DOIUppOkiQ6.webp",
+  "ig-DKPa0jdPgxM": "images/enhanced/ig-DKPa0jdPgxM.webp",
+  "ig-CpiACj4Jeve": "images/enhanced/ig-CpiACj4Jeve.webp",
+  "ig-DN-QhRqjz6X": "images/enhanced/ig-DN-QhRqjz6X.webp",
+  "ig-CIiTmT-Aka1": "images/enhanced/ig-CIiTmT-Aka1.webp",
+  "ig-C42y2lwvVjK": "images/enhanced/ig-C42y2lwvVjK.webp",
+  "blog-kfn-mother": "images/enhanced/blog-kfn-mother.webp",
+  "ig-CIcwMBngeUy": "images/enhanced/ig-CIcwMBngeUy.webp",
+  "local-creative-consulting": "images/enhanced/local-creative-consulting.webp",
+  "local-strict-broadcast": "images/enhanced/local-strict-broadcast.webp",
+  "local-analytical-twenties": "images/enhanced/local-analytical-twenties.webp",
+  "ig-DVyG9d-D0eo": "images/enhanced/ig-DVyG9d-D0eo.webp",
+  "ig-DXtzvHyjxyn": "images/enhanced/ig-DXtzvHyjxyn.webp",
+  "shopping-knee-massager": "images/enhanced/shopping-knee-massager.webp",
+  "ig-DKPZR9IvOlc": "images/enhanced/ig-DKPZR9IvOlc.webp",
+  "yt-doosan-demo": "images/enhanced/yt-doosan-demo.webp",
+  "ig-CVnrTm5lOvK": "images/enhanced/ig-CVnrTm5lOvK.webp",
+  "ig-CVnrGfIl5iM": "images/enhanced/ig-CVnrGfIl5iM.webp",
+  "ig-DKParOGPdLu": "images/enhanced/ig-DKParOGPdLu.webp",
+  "local-galaxy-learning": "images/enhanced/local-galaxy-learning.webp",
+  "ig-DN-Qohmj0l8": "images/enhanced/ig-DN-Qohmj0l8.webp",
+  "decade-shoichi": "images/enhanced/decade-shoichi.webp",
+  "blog-kindaichi-asato": "images/enhanced/blog-kindaichi-asato.webp",
+  "ig-DKPZXQ4v-of": "images/enhanced/ig-DKPZXQ4v-of.webp",
+  "ig-DXWuRzFEj1S": "images/enhanced/ig-DXWuRzFEj1S.webp",
+  "yt-vampire-princess": "images/enhanced/yt-vampire-princess.webp",
+  "ig-CE_iUe-AAmk": "images/enhanced/ig-CE_iUe-AAmk.webp",
+  "ig-DXWug9_ErEL": "images/enhanced/ig-DXWug9_ErEL.webp",
+  "shopping-upbeat": "images/enhanced/shopping-upbeat.webp",
+  "local-dasan": "images/enhanced/local-dasan.webp",
+  "ig-DN-RFS7D5Ut": "images/enhanced/ig-DN-RFS7D5Ut.webp",
+  "ig-DKPWmxQPB6-": "images/enhanced/ig-DKPWmxQPB6-.webp",
+  "ig-DEUrMuiy5zh": "images/enhanced/ig-DEUrMuiy5zh.webp",
+  "ig-CVStbT3puYe": "images/enhanced/ig-CVStbT3puYe.webp",
+  "ig-DN-RY1qD7hf": "images/enhanced/ig-DN-RY1qD7hf.webp",
+  "local-project-100": "images/enhanced/local-project-100.webp",
+  "yt-asmr-younger": "images/enhanced/yt-asmr-younger.webp",
+  "blog-fairytail-jato": "images/enhanced/blog-fairytail-jato.webp",
+  "yt-mario-u-guide": "images/enhanced/yt-mario-u-guide.webp",
+  "ig-DKPWWqOPVBR": "images/enhanced/ig-DKPWWqOPVBR.webp",
+  "ig-DVkSjHnD7WD": "images/enhanced/ig-DVkSjHnD7WD.webp",
+  "ig-yonex-tennis": "images/enhanced/ig-yonex-tennis.webp",
+  "local-ssa-fy": "images/enhanced/local-ssa-fy.webp",
+  "blog-heartcatch-father": "images/enhanced/blog-heartcatch-father.webp",
+  "yt-zancrow": "images/enhanced/yt-zancrow.webp",
+  "ig-DKPXdgDvBTa": "images/enhanced/ig-DKPXdgDvBTa.webp",
+  "ig-DN-QODBD3Oz": "images/enhanced/ig-DN-QODBD3Oz.webp",
+  "ig-CUklIzcpsiO": "images/enhanced/ig-CUklIzcpsiO.webp",
+  "yt-octonauts": "images/enhanced/yt-octonauts.webp",
+  "ig-DKPduVWPYBv": "images/enhanced/ig-DKPduVWPYBv.webp",
+  "ig-DKPZIe8vwtn": "images/enhanced/ig-DKPZIe8vwtn.webp",
+  "ig-DXWuD5fkoh9": "images/enhanced/ig-DXWuD5fkoh9.webp",
+  "ig-DKPc1KevGA5": "images/enhanced/ig-DKPc1KevGA5.webp",
+  "buggy": "images/enhanced/buggy.webp",
+  "ig-CWOXFdqJB9O": "images/enhanced/ig-CWOXFdqJB9O.webp",
+  "yt-asmr-reading": "images/enhanced/yt-asmr-reading.webp",
+  "ig-DYHqPA8yx-5": "images/enhanced/ig-DYHqPA8yx-5.webp",
+  "ig-DKPojYqvvdK": "images/enhanced/ig-DKPojYqvvdK.webp",
+  "ig-DXt16r9D7oG": "images/enhanced/ig-DXt16r9D7oG.webp",
+  "ig-C0dOdS-rOcA": "images/enhanced/ig-C0dOdS-rOcA.webp",
+  "hearthstone-henchman": "images/enhanced/hearthstone-henchman.webp",
+  "yt-calm-na": "images/enhanced/yt-calm-na.webp",
+  "blog-miracle-juni": "images/enhanced/blog-miracle-juni.webp",
+  "ig-DKPgscJPJKV": "images/enhanced/ig-DKPgscJPJKV.webp",
+  "disney": "images/enhanced/disney.webp",
+  "maxim": "images/enhanced/maxim.webp",
+  "local-disney-dramatic": "images/enhanced/local-disney-dramatic.webp",
+  "ig-DKPdL-KP7nD": "images/enhanced/ig-DKPdL-KP7nD.webp",
+  "ig-CdIWxUQPHq2": "images/enhanced/ig-CdIWxUQPHq2.webp",
+  "ig-DN-P29Yj_gV": "images/enhanced/ig-DN-P29Yj_gV.webp",
+  "local-shelter-for-soul": "images/enhanced/local-shelter-for-soul.webp",
+  "local-sagopang": "images/enhanced/local-sagopang.webp",
+  "ig-4dvoice-kbs": "images/enhanced/ig-4dvoice-kbs.webp",
+  "ig-DSJXYnhjwTR": "images/enhanced/ig-DSJXYnhjwTR.webp",
+  "ig-C3m3t07rZCz": "images/enhanced/ig-C3m3t07rZCz.webp",
+  "ig-DEWK6bdCFy6": "images/enhanced/ig-DEWK6bdCFy6.webp",
+  "ig-4dvoice-respiratory": "images/enhanced/ig-4dvoice-respiratory.webp",
+  "yt-child-voice": "images/enhanced/yt-child-voice.webp",
+  "ig-DKPoDcMvAL9": "images/enhanced/ig-DKPoDcMvAL9.webp",
+  "ig-CY4Gcbitvn-": "images/enhanced/ig-CY4Gcbitvn-.webp",
+  "ig-Dd9NdlbyE77": "images/enhanced/ig-Dd9NdlbyE77.webp",
+  "ig-DKPpk88vhDk": "images/enhanced/ig-DKPpk88vhDk.webp",
+  "ig-DN-RQxZj-YM": "images/enhanced/ig-DN-RQxZj-YM.webp",
+  "blog-decade-kotaro": "images/enhanced/blog-decade-kotaro.webp",
+  "yt-toppin": "images/enhanced/yt-toppin.webp",
+  "blog-digimon-baristamon": "images/enhanced/blog-digimon-baristamon.webp",
+  "ig-CYA2x8BBdTN": "images/enhanced/ig-CYA2x8BBdTN.webp",
+  "pokemon": "images/enhanced/pokemon.webp",
+  "yt-octonauts-arctic": "images/enhanced/yt-octonauts-arctic.webp",
+  "dad": "images/enhanced/dad.webp",
+  "ig-CWuq-KFPyFu": "images/enhanced/ig-CWuq-KFPyFu.webp",
+  "kamen-rider-w": "images/enhanced/kamen-rider-w.webp",
+  "ig-4dvoice-chuseok": "images/enhanced/ig-4dvoice-chuseok.webp",
+  "bokura-ga-ita": "images/enhanced/bokura-ga-ita.webp",
+  "kakaogames": "images/enhanced/kakaogames.webp",
+  "ig-CWLu3diL43f": "images/enhanced/ig-CWLu3diL43f.webp",
+  "yt-little-big-emotion": "images/enhanced/yt-little-big-emotion.webp",
+  "blog-digimon-gravimon": "images/enhanced/blog-digimon-gravimon.webp",
+  "tuxedo": "images/enhanced/tuxedo.webp",
+  "doraemon-demon": "images/enhanced/doraemon-demon.webp",
+  "ig-DVkSO1bD8D8": "images/enhanced/ig-DVkSO1bD8D8.webp",
+  "ytn": "images/enhanced/ytn.webp",
+  "baemin": "images/enhanced/baemin.webp",
+  "ig-DKPb7xAv-6G": "images/enhanced/ig-DKPb7xAv-6G.webp",
+  "yt-fishing-club": "images/enhanced/yt-fishing-club.webp",
+  "yt-asmr-intro": "images/enhanced/yt-asmr-intro.webp",
+  "yt-yeon-hae-jin": "images/enhanced/yt-yeon-hae-jin.webp",
+  "yt-sand-art": "images/enhanced/yt-sand-art.webp",
+  "local-gwangju-startup": "images/enhanced/local-gwangju-startup.webp",
+  "local-pyeongchang": "images/enhanced/local-pyeongchang.webp",
+  "local-admissions": "images/enhanced/local-admissions.webp",
+  "ig-pokemon-charizard": "images/enhanced/ig-pokemon-charizard.webp",
+  "miracle-class-president": "images/enhanced/miracle-class-president.webp",
+  "adidas": "images/enhanced/adidas.webp",
+  "ig-CYVpx0uvuRl": "images/enhanced/ig-CYVpx0uvuRl.webp",
+  "ig-DXt1mp2j0Qq": "images/enhanced/ig-DXt1mp2j0Qq.webp",
+  "fairytail": "images/enhanced/fairytail.webp",
+  "ig-CYVpNviuUf6": "images/enhanced/ig-CYVpNviuUf6.webp",
+  "ig-DKPcNEZPADI": "images/enhanced/ig-DKPcNEZPADI.webp",
+  "ig-C3m3fqhL9S4": "images/enhanced/ig-C3m3fqhL9S4.webp",
+  "honda-civic": "images/enhanced/honda-civic.webp",
+  "somersby": "images/enhanced/somersby.webp",
+  "ig-DKPgYsuPT0C": "images/enhanced/ig-DKPgYsuPT0C.webp",
+  "blog-captain-miracle-movie": "images/enhanced/blog-captain-miracle-movie.webp",
+  "shinhan-digilog": "images/enhanced/shinhan-digilog.webp",
+  "ig-DSJXFn5j-2T": "images/enhanced/ig-DSJXFn5j-2T.webp",
+  "ig-Dd9LftmSHOX": "images/enhanced/ig-Dd9LftmSHOX.webp",
+  "manju": "images/enhanced/manju.webp",
+  "yt-lg-knock": "images/enhanced/yt-lg-knock.webp",
+  "ig-DXtwX38D6Qa": "images/enhanced/ig-DXtwX38D6Qa.webp",
+  "ig-DXt0Kaqj0in": "images/enhanced/ig-DXt0Kaqj0in.webp",
+  "ig-C3fVWezre6f": "images/enhanced/ig-C3fVWezre6f.webp",
+  "ig-DEUrAlQSoDK": "images/enhanced/ig-DEUrAlQSoDK.webp",
+  "shinchan": "images/enhanced/shinchan.webp",
+  "local-naver-connect": "images/enhanced/local-naver-connect.webp",
+  "ig-DKPWCpNPibm": "images/enhanced/ig-DKPWCpNPibm.webp",
+  "nintendo": "images/enhanced/nintendo.webp",
+  "ig-CWuq7fkNZBI": "images/enhanced/ig-CWuq7fkNZBI.webp",
+  "blog-anibox-power-zone": "images/enhanced/blog-anibox-power-zone.webp",
+  "ig-DKPpMVaPb5Y": "images/enhanced/ig-DKPpMVaPb5Y.webp",
+  "blog-decade-shinken-gold": "images/enhanced/blog-decade-shinken-gold.webp",
+  "ig-DXWtsi-Eo4C": "images/enhanced/ig-DXWtsi-Eo4C.webp",
+  "ig-DXrW226kp8b": "images/enhanced/ig-DXrW226kp8b.webp",
+  "yt-dubbing": "images/enhanced/yt-dubbing.webp",
+  "local-hwaseong-air": "images/enhanced/local-hwaseong-air.webp",
+  "toyota": "images/enhanced/toyota.webp",
+  "blog-kamen-bird": "images/enhanced/blog-kamen-bird.webp",
+  "ig-DKPXKdVvcwy": "images/enhanced/ig-DKPXKdVvcwy.webp",
+  "ig-DKPZgFUvAz_": "images/enhanced/ig-DKPZgFUvAz_.webp",
+  "disney-play": "images/enhanced/disney-play.webp",
+  "ig-DVkQWLOEosp": "images/enhanced/ig-DVkQWLOEosp.webp",
+  "ig-DKPZ6BKPzzz": "images/enhanced/ig-DKPZ6BKPzzz.webp",
+  "local-steel-fleet-reversal": "images/enhanced/local-steel-fleet-reversal.webp",
+  "ig-CKU1ATrA-ax": "images/enhanced/ig-CKU1ATrA-ax.webp",
+  "ig-DKPp7ofvxYS": "images/enhanced/ig-DKPp7ofvxYS.webp",
+  "blog-heartcatch-dune": "images/enhanced/blog-heartcatch-dune.webp",
+  "blog-everyday-wolf": "images/enhanced/blog-everyday-wolf.webp",
+  "local-student-na": "images/enhanced/local-student-na.webp",
+  "ig-Deyidp5S7Js": "images/enhanced/ig-Deyidp5S7Js.webp",
+  "ig-DXt08FEDxA7": "images/enhanced/ig-DXt08FEDxA7.webp",
+  "ig-CUkVIOGpfSz": "images/enhanced/ig-CUkVIOGpfSz.webp",
+  "local-chemical-safety": "images/enhanced/local-chemical-safety.webp",
+  "ig-C3joT2GLuJl": "images/enhanced/ig-C3joT2GLuJl.webp",
+  "local-disney-festival": "images/enhanced/local-disney-festival.webp",
+  "heartcatch": "images/enhanced/heartcatch.webp",
+  "ig-Dd9NtEYScPh": "images/enhanced/ig-Dd9NtEYScPh.webp",
+  "ig-DKPbbg3PTya": "images/enhanced/ig-DKPbbg3PTya.webp",
+  "ig-Dd9L0ISSR5G": "images/enhanced/ig-Dd9L0ISSR5G.webp",
+  "ig-DKPeP3YPqfZ": "images/enhanced/ig-DKPeP3YPqfZ.webp",
+  "ig-DKPYJwgvQFD": "images/enhanced/ig-DKPYJwgvQFD.webp",
+  "gundam-huang-gai": "images/enhanced/gundam-huang-gai.webp",
+  "ig-DKPdbiTPAJs": "images/enhanced/ig-DKPdbiTPAJs.webp",
+  "yt-kids-csi-58": "images/enhanced/yt-kids-csi-58.webp",
+  "ig-C3faL-eL0Zn": "images/enhanced/ig-C3faL-eL0Zn.webp",
+  "ig-CUZxpVphI8S": "images/enhanced/ig-CUZxpVphI8S.webp",
+  "blog-champ-blue-nite": "images/enhanced/blog-champ-blue-nite.webp",
+  "ig-DXtzI-WDwDh": "images/enhanced/ig-DXtzI-WDwDh.webp",
+  "blog-perfect-kyubeom": "images/enhanced/blog-perfect-kyubeom.webp",
+  "ig-DXt1MaZD3iE": "images/enhanced/ig-DXt1MaZD3iE.webp",
+  "duke-demo": "images/enhanced/duke-demo.webp",
+  "local-cool-twenties": "images/enhanced/local-cool-twenties.webp",
+  "blog-digimon-wisemon": "images/enhanced/blog-digimon-wisemon.webp",
+  "yt-gogodino": "images/enhanced/yt-gogodino.webp",
+  "local-eokbulsan": "images/enhanced/local-eokbulsan.webp",
+  "blog-digimon-bastemon": "images/enhanced/blog-digimon-bastemon.webp",
+  "blog-dragonball-android19": "images/enhanced/blog-dragonball-android19.webp",
+  "ig-DXtzUaAD_tC": "images/enhanced/ig-DXtzUaAD_tC.webp",
+  "yt-hibiki": "images/enhanced/yt-hibiki.webp",
+  "blog-captain-cameo": "images/enhanced/blog-captain-cameo.webp",
+  "yt-disney-winter": "images/enhanced/yt-disney-winter.webp",
+  "sailor-moon-r": "images/enhanced/sailor-moon-r.webp",
+  "terbinew": "images/enhanced/terbinew.webp",
+  "ig-DN-OdzrEsdE": "images/enhanced/ig-DN-OdzrEsdE.webp",
+  "local-radio-student": "images/enhanced/local-radio-student.webp",
+  "ig-DKPW3c2PWMg": "images/enhanced/ig-DKPW3c2PWMg.webp",
+  "ig-C3jnxmGL8aN": "images/enhanced/ig-C3jnxmGL8aN.webp",
+  "ig-DKPbHm5vWVj": "images/enhanced/ig-DKPbHm5vWVj.webp",
+  "local-sustainable-development": "images/enhanced/local-sustainable-development.webp",
+  "ig-CUueJytpFF9": "images/enhanced/ig-CUueJytpFF9.webp",
+  "ig-DEUo8XoyC2v": "images/enhanced/ig-DEUo8XoyC2v.webp",
+  "blog-kamen-ice-age": "images/enhanced/blog-kamen-ice-age.webp",
+  "ig-Dd9BEstSG9k": "images/enhanced/ig-Dd9BEstSG9k.webp",
+  "ig-DXWuZO4EnyM": "images/enhanced/ig-DXWuZO4EnyM.webp",
+  "blog-one-piece-3d": "images/enhanced/blog-one-piece-3d.webp",
+  "ig-DflkDlNycNV": "images/enhanced/ig-DflkDlNycNV.webp",
+  "ig-DKPdKkCPVEA": "images/enhanced/ig-DKPdKkCPVEA.webp",
+  "yt-asmr-stars": "images/enhanced/yt-asmr-stars.webp",
+  "ig-DKPkP1yJtkH": "images/enhanced/ig-DKPkP1yJtkH.webp",
+  "local-disney-child": "images/enhanced/local-disney-child.webp"
+ }
+}

@@ -1,0 +1,51 @@
+"""didovoice 사이트 폴더(dist)에 Claude 수정 사항을 적용한다. 버전이 바뀌어도 동작한다.
+사용: python apply.py <dist 폴더>      (같은 폴더에 두 번 실행해도 안전)
+- 화면해설·광고·내레이션 목록 → 이미지 카드 (sample-cards.css + app.js 에 data-cat 한 곳)
+- Instagram 출처 썸네일 → 보정본 (images/enhanced)
+- 번호뿐인 제목 → 실제 제품·주제명, 톤 태그 추가 (이미 사람이 단 태그는 유지)
+- 장르별 60초 데모릴 mp3 복사 (media/)
+- 캐시 버전 +1
+"""
+import json, re, shutil, sys
+from pathlib import Path
+here = Path(__file__).resolve().parent
+dist = Path(sys.argv[1]).resolve()
+ch = json.loads((here / 'changes.json').read_text(encoding='utf-8'))
+log = []
+
+# 1) 파일 복사
+shutil.copy2(here / 'sample-cards.css', dist / 'sample-cards.css')
+for sub in ('images/enhanced', 'media'):
+    (dist / sub).mkdir(parents=True, exist_ok=True)
+    for f in (here / sub).iterdir():
+        shutil.copy2(f, dist / sub / f.name)
+
+# 2) app.js: 그룹에 장르 표시 + samples.json 캐시 버전 +1
+app = dist / 'app.js'; s = app.read_text(encoding='utf-8')
+a = '<section class="sample-group" aria-label='
+if a in s and 'data-cat="${esc(c)}"' not in s:
+    s = s.replace(a, '<section class="sample-group" data-cat="${esc(c)}" aria-label=', 1); log.append('app.js data-cat 추가')
+s, n = re.subn(r"samples\.json\?v=(\d+)", lambda m: f"samples.json?v={int(m.group(1))+1}", s, count=1)
+app.write_text(s, encoding='utf-8')
+
+# 3) index.html: 카드 스타일 연결 + app.js 캐시 버전 +1
+ix = dist / 'index.html'; h = ix.read_text(encoding='utf-8')
+if 'sample-cards.css' not in h:
+    h = re.sub(r'(<link rel="stylesheet" href="style\.css\?v=\d+">)', r'\1<link rel="stylesheet" href="sample-cards.css?v=1">', h, count=1); log.append('index.html 카드 스타일 연결')
+h = re.sub(r'app\.js\?v=(\d+)', lambda m: f"app.js?v={int(m.group(1))+1}", h, count=1)
+ix.write_text(h, encoding='utf-8')
+
+# 4) samples.json
+sp = dist / 'samples.json'; d = json.loads(sp.read_text(encoding='utf-8'))
+nt = ng = ni = 0
+for x in d:
+    i = x.get('id')
+    if i in ch['titles'] and (re.search(r'샘플 · \d+$', x['title']) or x['title'] in ('https://golagola.co.kr/', '화면해설대한민국정부', 'etri', 'sk렌터카')):
+        x['title'] = ch['titles'][i]; nt += 1
+    own = [t for t in x.get('tags', []) if t not in ('Instagram', '캐릭터 연기')]
+    if i in ch['tags'] and not own:
+        x['tags'] = ch['tags'][i] + [t for t in x.get('tags', []) if t in ('Instagram', '캐릭터 연기')]; ng += 1
+    if i in ch['enhanced'] and '/instagram/' in (x.get('image') or ''):
+        x['image'] = ch['enhanced'][i]; ni += 1
+sp.write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+print(*log, f'제목 {nt}개 · 태그 {ng}개 · 썸네일 {ni}개 적용 (샘플 {len(d)}개)', sep='\n')
