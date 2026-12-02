@@ -48,5 +48,11 @@ for x in d:
         x['tags'] = ch['tags'][i] + [t for t in x.get('tags', []) if t in ('Instagram', '캐릭터 연기')]; ng += 1
     if i in ch['enhanced'] and '/instagram/' in (x.get('image') or ''):
         x['image'] = ch['enhanced'][i]; ni += 1
+no = 0
+for x in d:
+    o = ch.get('overrides', {}).get(x.get('id'))
+    if o and any(x.get(k) != v for k, v in o.items()):
+        x.update(o); no += 1
+if no: log.append(f'음원 교체 {no}개 (요넥스 등)')
 sp.write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print(*log, f'제목 {nt}개 · 태그 {ng}개 · 썸네일 {ni}개 적용 (샘플 {len(d)}개)', sep='\n')
