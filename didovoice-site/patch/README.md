@@ -29,3 +29,8 @@ python apply.py <사이트 dist 폴더> 를 실행하고, 결과를 미리보기
 - 섭외 페이지에 `모아 듣기에 담기` + 아래 공유 바(메모·메시지 복사·메일·미리보기) — `casting-pick.js`
 - 검토 전용 페이지 `/pick/?s=id,id&m=메모` (고른 샘플만, 이어 듣기, 견적 요청) — `pick/index.html`, `pick.js`
 - 홈 '목록 공유'도 `/pick/` 로
+
+## 2026-12-03 추가 (한 줄 오디션)
+- `/audition/` PD 모드(테이크 비교·선택·톤 메모·감독에게 보내기·그 톤으로 의뢰), 받는 사람 화면, 팬 모드 `?mode=fan`
+- 데이터 `auditions.json` (사이트에 있으면 없는 문장만 추가), 테이크 음성 `media/audition/`
+- 홈 의뢰 양식에 선택 테이크 자동 입력 `audition-booking.js` (`?audition=<문장>:<테이크>&note=`)

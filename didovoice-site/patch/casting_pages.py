@@ -270,6 +270,7 @@ def build(dist: Path):
             made.append(lang)
         urls.append(url)
 
+    urls.append(BASE + '/audition/')
     _home(dist, alt)
     _hub(dist)
     _sitemap(dist, urls)
@@ -305,6 +306,7 @@ def _home(dist, alt):
     nav = ('<nav class="genre-index casting-index" aria-label="섭외 목적별 성우 데모"><h2>섭외 목적별 데모</h2><ul>'
            + ''.join(f'<li><a href="/casting/{p["slug"]}/">{e(p["h1"])}</a></li>' for p in PAGES)
            + '<li><a href="/casting/game-dubbing/">게임·더빙 성우 섭외</a></li>'
+           + '<li><a href="/audition/">한 줄 오디션 · 같은 문장 다른 연기</a></li>'
            + '<li><a href="/en/" lang="en">Korean voice actor</a></li><li><a href="/ja/" lang="ja">韓国語ナレーター</a></li></ul></nav>')
     h = re.sub(r'<nav class="genre-index casting-index".*?</nav>', '', h, flags=re.S)
     if '<nav class="genre-index"' in h:
@@ -322,6 +324,7 @@ def _hub(dist):
     h = re.sub(r'<nav class="voice-related casting-more".*?</nav>', '', h, flags=re.S)
     nav = ('<nav class="voice-related casting-more" aria-label="목적별 성우 섭외"><h2>목적별 성우 섭외</h2><ul>'
            + ''.join(f'<li><a href="/casting/{p["slug"]}/">{e(p["title"].split(" – ")[0])}</a></li>' for p in PAGES)
+           + '<li><a href="/audition/">한 줄 오디션 · 같은 문장 다른 연기</a></li>'
            + '<li><a href="/en/" lang="en">Korean voice actor (English)</a></li><li><a href="/ja/" lang="ja">韓国語ナレーター・声優（日本語）</a></li></ul></nav>')
     h = h.replace('</main>', nav + '\n</main>', 1)
     hub.write_text(h, encoding='utf-8')

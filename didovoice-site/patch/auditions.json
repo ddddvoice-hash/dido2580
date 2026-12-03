@@ -1,0 +1,49 @@
+{
+ "weekly": "steel-fleet",
+ "lines": [
+  {
+   "id": "steel-fleet",
+   "status": "live",
+   "genre": "캐릭터",
+   "line": "아직 신에게는 열두 척의 배가 있사옵니다.",
+   "context": "사극 패러디 게임 광고 · 장수가 왕에게 올리는 보고",
+   "question": "어느 쪽이 더 비장하게 들렸나요?",
+   "pilot": "기존 광고 녹음 두 편에서 같은 문장을 잘라 낸 시범 테이크입니다. 세 번째 테이크는 녹음 예정.",
+   "takes": [
+    {"key": "a", "label": "비장하게 끌어올린 보고", "src": "media/audition/steel-a.mp3", "duration": 5.5,
+     "why": "첫 단어 '아직'을 1.6초 동안 끌어 위기를 먼저 깔고, 문장 전체를 5.5초에 걸쳐 올립니다.", "from": "ig-CVJwVevJy3g"},
+    {"key": "b", "label": "담담하고 빠른 보고", "src": "media/audition/steel-b.mp3", "duration": 3.5,
+     "why": "같은 문장을 3.4초 만에 끝냅니다. '아직'은 0.5초. 뒤에 오는 코믹 반전을 위해 힘을 아낀 테이크입니다.", "from": "local-steel-fleet-reversal"}
+   ],
+   "related": ["ig-CVJwVevJy3g", "local-steel-fleet-reversal"]
+  },
+  {
+   "id": "commander",
+   "status": "recording",
+   "genre": "게임 캐릭터",
+   "line": "전원 제자리. 내 신호 전까지는, 아무도 움직이지 않는다.",
+   "context": "게임 · 작전 직전의 지휘관",
+   "question": "어느 지휘관을 따라가고 싶나요?",
+   "takes": [
+    {"key": "a", "label": "침착한 지휘관", "src": "", "duration": 0, "why": ""},
+    {"key": "b", "label": "불안이 새는 지휘관", "src": "", "duration": 0, "why": ""},
+    {"key": "c", "label": "위압적인 지휘관", "src": "", "duration": 0, "why": ""}
+   ],
+   "related": ["trickster", "yt-hibiki"]
+  },
+  {
+   "id": "narration-street",
+   "status": "recording",
+   "genre": "내레이션",
+   "line": "매일 지나던 이 길에서, 그날 사람들은 처음으로 걸음을 멈췄습니다.",
+   "context": "다큐·공익 영상의 첫 문장",
+   "question": "어느 쪽이 다음 장면을 더 궁금하게 했나요?",
+   "takes": [
+    {"key": "a", "label": "담백한 다큐", "src": "", "duration": 0, "why": ""},
+    {"key": "b", "label": "따뜻한 회상", "src": "", "duration": 0, "why": ""},
+    {"key": "c", "label": "긴장감 있는 예고", "src": "", "duration": 0, "why": ""}
+   ],
+   "related": ["mbc", "ytn"]
+  }
+ ]
+}

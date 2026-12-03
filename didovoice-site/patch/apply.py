@@ -27,7 +27,8 @@ for f in ('casting-pick.js', 'pick.js'):
 for sub in ('images/enhanced', 'media'):
     (dist / sub).mkdir(parents=True, exist_ok=True)
     for f in (here / sub).iterdir():
-        shutil.copy2(f, dist / sub / f.name)
+        if f.is_dir(): shutil.copytree(f, dist / sub / f.name, dirs_exist_ok=True)
+        else: shutil.copy2(f, dist / sub / f.name)
 
 # 2) app.js: 그룹에 장르 표시 + samples.json 캐시 버전 +1
 app = dist / 'app.js'; s = app.read_text(encoding='utf-8')
@@ -104,4 +105,23 @@ a2 = a.replace(" const url=new URL('https://didovoice.com/');\n url.searchParams
 a2 = a2.replace(" url.hash='listening-list';\n if(navigator.share){", " if(navigator.share){", 1)
 if a2 != a: ap.write_text(a2, encoding='utf-8'); log.append("홈 '목록 공유' → /pick/ 검토 페이지")
 log.append('후보 담기·공유 페이지(/pick/)')
+# 한 줄 오디션: 페이지·스크립트, 데이터(auditions.json)는 사이트에 있으면 없는 줄만 추가
+for f in ('audition.js', 'audition-booking.js'):
+    shutil.copy2(here / f, dist / f)
+(dist / 'audition').mkdir(exist_ok=True); shutil.copy2(here / 'audition' / 'index.html', dist / 'audition' / 'index.html')
+mine = json.loads((here / 'auditions.json').read_text(encoding='utf-8'))
+aj = dist / 'auditions.json'
+try:
+    cur = json.loads(aj.read_text(encoding='utf-8')) if aj.exists() else None
+except ValueError:
+    cur = None   # 깨진 파일이면 새로 씀
+if cur:
+    have = {l['id'] for l in cur.get('lines', [])}
+    cur.setdefault('lines', []).extend(l for l in mine['lines'] if l['id'] not in have); cur.setdefault('weekly', mine['weekly'])
+else:
+    cur = mine
+aj.write_text(json.dumps(cur, ensure_ascii=False, indent=1), encoding='utf-8')
+h = re.sub(r'<script src="audition-booking\.js\?v=\d+" defer></script>', '', ix.read_text(encoding='utf-8'))
+ix.write_text(h.replace('</body>', '<script src="audition-booking.js?v=1" defer></script></body>', 1), encoding='utf-8')
+log.append('한 줄 오디션 /audition/ (공개 ' + str(sum(1 for l in cur['lines'] if l.get('status') == 'live')) + '줄)')
 print(*log, f'제목 {nt}개 · 태그 {ng}개 · 썸네일 {ni}개 적용 (샘플 {len(d)}개)', sep='\n')
