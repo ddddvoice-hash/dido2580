@@ -24,3 +24,8 @@ python apply.py <사이트 dist 폴더> 를 실행하고, 결과를 미리보기
 - 홈: 제목·섭외 링크 줄·hreflang·인물 구조화 데이터 보강 / `llms.txt`, `rss.xml`, sitemap 수정일
 - 카드 이미지 복구: app.js 가 `brandImage` 만 보던 것을 `brandImage || image` 로 (카드 186개가 제목만 나오던 문제)
 - `sample-cards.css` 는 더 이상 통째로 덮어쓰지 않음: 사이트에 있는 파일 끝의 `dido-patch` 구역만 `sample-cards-extra.css` 로 교체
+
+## 2026-12-03 추가 (샘플 골라 공유)
+- 섭외 페이지에 `모아 듣기에 담기` + 아래 공유 바(메모·메시지 복사·메일·미리보기) — `casting-pick.js`
+- 검토 전용 페이지 `/pick/?s=id,id&m=메모` (고른 샘플만, 이어 듣기, 견적 요청) — `pick/index.html`, `pick.js`
+- 홈 '목록 공유'도 `/pick/` 로

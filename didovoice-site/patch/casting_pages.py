@@ -181,7 +181,7 @@ def _demos(d, vmap, demos, lang):
         links = f'<a href="/?reference={e(sid)}#booking">{lab[0]}</a>' if lang == 'ko' else f'<a href="mailto:{EMAIL}?subject={e("Korean voice-over inquiry – " + s["title"])}">{lab[0]}</a>'
         if lang == 'ko' and vmap.get(sid):
             links += f'<a href="{vmap[sid]}">{lab[1]}</a>'
-        out.append(f'''  <section class="voice-related">
+        out.append(f'''  <section class="voice-related" data-sample-id="{e(sid)}">
    <h2>{e(label)}</h2>
    <p id="{hid}">{e(name)} <span class="casting-duration">{_fmt(s.get("duration"))}</span></p>
    <audio controls preload="none" src="{e(src)}" aria-labelledby="{hid}"></audio>

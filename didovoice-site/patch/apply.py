@@ -21,6 +21,9 @@ if not sc.exists():
 css = re.sub(r'\n?/\* dido-patch:start.*?dido-patch:end \*/\n?', '\n', sc.read_text(encoding='utf-8'), flags=re.S)
 sc.write_text(css.rstrip() + '\n\n' + (here / 'sample-cards-extra.css').read_text(encoding='utf-8'), encoding='utf-8')
 shutil.copy2(here / 'a11y.js', dist / 'a11y.js')
+for f in ('casting-pick.js', 'pick.js'):
+    shutil.copy2(here / f, dist / f)
+(dist / 'pick').mkdir(exist_ok=True); shutil.copy2(here / 'pick' / 'index.html', dist / 'pick' / 'index.html')
 for sub in ('images/enhanced', 'media'):
     (dist / sub).mkdir(parents=True, exist_ok=True)
     for f in (here / sub).iterdir():
@@ -91,4 +94,14 @@ made, nv = build(dist)
 log.append('장르별 페이지 ' + ', '.join(f'{t}({n})' for _, t, n in made) + f' · 작품별 페이지 {nv}개와 연결')
 from casting_pages import build as build_casting
 log.append('섭외 페이지 ' + ', '.join(build_casting(dist)) + ' · llms.txt · rss.xml · 홈 구조화 데이터')
+# 섭외 페이지에 후보 담기 + 홈 '목록 공유'가 검토용 페이지(/pick/)로 가게
+for f in list(dist.glob('casting/*/index.html')) + list(dist.glob('casting/index.html')) + [dist / 'en/index.html', dist / 'ja/index.html']:
+    if f.exists():
+        t = re.sub(r'<script src="/casting-pick\.js\?v=\d+" defer></script>', '', f.read_text(encoding='utf-8'))
+        f.write_text(t.replace('</body>', '<script src="/casting-pick.js?v=1" defer></script></body>', 1), encoding='utf-8')
+a = ap.read_text(encoding='utf-8')
+a2 = a.replace(" const url=new URL('https://didovoice.com/');\n url.searchParams.set('listen',listeningIds.join(','));", " const url=new URL('https://didovoice.com/pick/');\n url.searchParams.set('s',listeningIds.join(','));", 1)
+a2 = a2.replace(" url.hash='listening-list';\n if(navigator.share){", " if(navigator.share){", 1)
+if a2 != a: ap.write_text(a2, encoding='utf-8'); log.append("홈 '목록 공유' → /pick/ 검토 페이지")
+log.append('후보 담기·공유 페이지(/pick/)')
 print(*log, f'제목 {nt}개 · 태그 {ng}개 · 썸네일 {ni}개 적용 (샘플 {len(d)}개)', sep='\n')
