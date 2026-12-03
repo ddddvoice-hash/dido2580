@@ -24,7 +24,7 @@ shutil.copy2(here / 'a11y.js', dist / 'a11y.js')
 for f in ('casting-pick.js', 'pick.js'):
     shutil.copy2(here / f, dist / f)
 (dist / 'pick').mkdir(exist_ok=True); shutil.copy2(here / 'pick' / 'index.html', dist / 'pick' / 'index.html')
-for sub in ('images/enhanced', 'media'):
+for sub in ('images/enhanced', 'images/brand', 'media'):
     (dist / sub).mkdir(parents=True, exist_ok=True)
     for f in (here / sub).iterdir():
         if f.is_dir(): shutil.copytree(f, dist / sub / f.name, dirs_exist_ok=True)

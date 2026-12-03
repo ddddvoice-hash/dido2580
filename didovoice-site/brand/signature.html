@@ -1,0 +1,40 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>메일 서명</title>
+<style>body{margin:0;padding:24px 16px;background:#f3f3f0;font-family:system-ui,sans-serif;color:#222}
+.card{max-width:640px;margin:0 auto 20px;background:#fff;border-radius:12px;padding:20px}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:0 0 12px;color:#666;font-weight:600}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #151716;background:#151716;color:#fff;cursor:pointer;margin-top:12px}
+ol{padding-left:20px;line-height:1.7;font-size:14px}</style></head><body>
+<div class="card"><h1>김디도 메일 서명</h1><h2>아래 상자 안을 복사해서 메일 서명 설정에 붙여 넣으세요.</h2></div>
+
+<div class="card"><h2>영문 (해외 클라이언트용)</h2>
+<div id="en"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#151716">
+<tr><td style="padding:0 14px 0 0;vertical-align:top"><a href="https://didovoice.com/en/" style="text-decoration:none"><img src="https://didovoice.com/images/brand/email-mark.png" width="64" height="64" alt="Dido Kim" style="display:block;border:0;border-radius:14px"></a></td>
+<td style="border-left:3px solid #ff794f;padding:0 0 0 14px;vertical-align:top;font-size:13px;line-height:1.55">
+<div style="font-size:16px;font-weight:bold;color:#151716">Dido Kim <span style="font-weight:normal;color:#666">(Titus Kim)</span></div>
+<div style="color:#151716">Korean Voice Actor</div>
+<div style="color:#666">Daewon Broadcasting (2nd open recruitment) · Freelance since 2012</div>
+<div style="padding-top:4px"><a href="https://didovoice.com/en/" style="color:#d9531f;font-weight:bold;text-decoration:none">▶ Listen to demos — didovoice.com</a></div>
+<div style="color:#666"><a href="mailto:cjhunters@naver.com" style="color:#666;text-decoration:none">cjhunters@naver.com</a></div>
+</td></tr></table></div>
+<button data-copy="en">영문 서명 복사</button></div>
+
+<div class="card"><h2>국문 (국내 PD·에이전시용)</h2>
+<div id="ko"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:'Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;color:#151716">
+<tr><td style="padding:0 14px 0 0;vertical-align:top"><a href="https://didovoice.com/" style="text-decoration:none"><img src="https://didovoice.com/images/brand/email-mark.png" width="64" height="64" alt="김디도 성우" style="display:block;border:0;border-radius:14px"></a></td>
+<td style="border-left:3px solid #ff794f;padding:0 0 0 14px;vertical-align:top;font-size:13px;line-height:1.55">
+<div style="font-size:16px;font-weight:bold;color:#151716">김디도 <span style="font-weight:normal;color:#666">성우</span></div>
+<div style="color:#151716">광고 · 내레이션 · 게임 · 애니메이션</div>
+<div style="color:#666">대원방송 공채 2기 · 2012년부터 프리랜서</div>
+<div style="padding-top:4px"><a href="https://didovoice.com/" style="color:#d9531f;font-weight:bold;text-decoration:none">▶ 샘플 듣기 — didovoice.com</a></div>
+<div style="color:#666"><a href="mailto:cjhunters@naver.com" style="color:#666;text-decoration:none">cjhunters@naver.com</a></div>
+</td></tr></table></div>
+<button data-copy="ko">국문 서명 복사</button></div>
+
+<div class="card"><h2>설정 방법</h2><ol>
+<li><b>Gmail</b>: 설정(톱니) → 모든 설정 보기 → 기본설정 → 서명 → 새로 만들기 → 붙여 넣기 → 맨 아래 '변경사항 저장'</li>
+<li><b>네이버 메일</b>: 환경설정 → 서명/명함 → 서명 추가 → 붙여 넣기 → 저장</li>
+<li>로고가 안 보이면 서명 편집창의 이미지 버튼으로 email-mark.png 를 직접 올리세요.</li></ol></div>
+<script>document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const el=document.getElementById(b.dataset.copy);
+try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([el.innerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);b.textContent='복사했습니다';}
+catch{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');b.textContent='복사했습니다';}});</script>
+</body></html>
