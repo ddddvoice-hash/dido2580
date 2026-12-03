@@ -14,7 +14,12 @@ ch = json.loads((here / 'changes.json').read_text(encoding='utf-8'))
 log = []
 
 # 1) 파일 복사
-shutil.copy2(here / 'sample-cards.css', dist / 'sample-cards.css')
+# sample-cards.css: 사이트에 이미 있으면(다른 사람이 고쳤을 수 있음) 그대로 두고, 우리 구역만 교체
+sc = dist / 'sample-cards.css'
+if not sc.exists():
+    shutil.copy2(here / 'sample-cards.css', sc)
+css = re.sub(r'\n?/\* dido-patch:start.*?dido-patch:end \*/\n?', '\n', sc.read_text(encoding='utf-8'), flags=re.S)
+sc.write_text(css.rstrip() + '\n\n' + (here / 'sample-cards-extra.css').read_text(encoding='utf-8'), encoding='utf-8')
 shutil.copy2(here / 'a11y.js', dist / 'a11y.js')
 for sub in ('images/enhanced', 'media'):
     (dist / sub).mkdir(parents=True, exist_ok=True)
@@ -51,6 +56,14 @@ h = re.sub(r'<script src="a11y\.js\?v=\d+" defer></script>', '', h)
 h = h.replace('</body>', '<script src="a11y.js?v=2" defer></script></body>', 1)
 ix.write_text(h, encoding='utf-8')
 
+# 3-2) 광고·화면해설·내레이션 카드가 이미지 없이 제목만 나오는 문제: brandImage 가 없으면 원래 이미지(image)를 쓴다
+ap = dist / 'app.js'; a = ap.read_text(encoding='utf-8')
+a2 = re.sub(r"const art=character\?\(sample\.actingImage\|\|sample\.image\):sample\.brandImage;",
+            "const art=character?(sample.actingImage||sample.image):(sample.brandImage||sample.image);", a, count=1)
+a2 = a2.replace("${character?'':' sample-identity'}", "${character?'':(sample.brandImage?' sample-identity':' sample-photo')}", 1)
+if a2 != a:
+    ap.write_text(a2, encoding='utf-8'); log.append('카드 이미지 복구 (brandImage 없으면 원본 이미지)')
+
 # 4) samples.json
 sp = dist / 'samples.json'; d = json.loads(sp.read_text(encoding='utf-8'))
 nt = ng = ni = 0
@@ -76,4 +89,6 @@ sys.path.insert(0, str(here))
 from genre_pages import build
 made, nv = build(dist)
 log.append('장르별 페이지 ' + ', '.join(f'{t}({n})' for _, t, n in made) + f' · 작품별 페이지 {nv}개와 연결')
+from casting_pages import build as build_casting
+log.append('섭외 페이지 ' + ', '.join(build_casting(dist)) + ' · llms.txt · rss.xml · 홈 구조화 데이터')
 print(*log, f'제목 {nt}개 · 태그 {ng}개 · 썸네일 {ni}개 적용 (샘플 {len(d)}개)', sep='\n')

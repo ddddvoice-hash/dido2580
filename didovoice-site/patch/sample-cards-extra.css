@@ -1,0 +1,21 @@
+/* dido-patch:start — apply.py 가 이 구역만 교체합니다. 위쪽(공용 카드 스타일)은 건드리지 않습니다. */
+/* 화면해설: 로고는 위 흰 영역, 제목은 아래 남색 띠 → 로고가 밝아도 글자 대비 4.5:1 이상 */
+.sample-group[data-cat="화면해설"]{--band:92px}
+.sample-group[data-cat="화면해설"] .row-cover{background:linear-gradient(#fff 0 calc(100% - var(--band)),#0a1226 0)!important}
+.sample-group[data-cat="화면해설"] .row-cover>img{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--band));padding:14px 18px!important;box-sizing:border-box;object-fit:contain!important;background:#fff}
+.sample-group[data-cat="화면해설"] .row-cover::before{display:none}
+.sample-group[data-cat="화면해설"] .sample-wordmark{padding:24px 12px calc(var(--band) + 10px)!important;color:#0a1226;background:#fff}
+.sample-group[data-cat="화면해설"] :is(.row-title,.row-sub){background:#0a1226;text-shadow:none}
+/* 브랜드 로고가 없는 광고·내레이션은 원본 이미지를 꽉 채워 보여줌 */
+.sample-thumbnail.sample-photo{background:#1a1a1a}
+.sample-thumbnail.sample-photo>img{object-fit:cover}
+@media (max-width:540px){.sample-group[data-cat="화면해설"]{--band:78px}}
+
+/* 섭외 목적별 페이지 (/casting/<slug>/, /en/, /ja/) */
+.casting-landing ul{padding-left:20px;line-height:1.8}
+.casting-faq details{border-top:1px solid var(--line,#343934);padding:12px 0}
+.casting-faq summary{cursor:pointer;font-weight:700;min-height:24px}
+.casting-faq details p{margin:8px 0 0;color:var(--muted,#c9cec8);line-height:1.7}
+.casting-more ul,.casting-landing nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.casting-more a,.casting-landing nav a{display:inline-block;padding:8px 14px;border:1px solid var(--line,#343934);text-decoration:none;color:inherit;font-size:14px}
+/* dido-patch:end */

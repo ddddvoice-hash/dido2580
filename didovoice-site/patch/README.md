@@ -17,3 +17,10 @@ python apply.py <사이트 dist 폴더> 를 실행하고, 결과를 미리보기
 - 캐시 버전 +1
 
 두 번 실행해도 중복 적용되지 않습니다. v73 공개본으로 시험: 제목 48 · 태그 94 · 썸네일 130 적용, 화면 오류 없음.
+
+## 2026-12-03 추가 (섭외 검색)
+- 섭외 목적별 페이지 5개 `/casting/{commercial,audio-description,corporate-narration,infomercial,male-voice}/` + `/en/`, `/ja/` (`casting_pages.py`)
+  - Codex가 만든 페이지(`/casting/`, `game-dubbing`, `narration-accessibility`)는 덮어쓰지 않고, `/casting/` 에 링크만 추가
+- 홈: 제목·섭외 링크 줄·hreflang·인물 구조화 데이터 보강 / `llms.txt`, `rss.xml`, sitemap 수정일
+- 카드 이미지 복구: app.js 가 `brandImage` 만 보던 것을 `brandImage || image` 로 (카드 186개가 제목만 나오던 문제)
+- `sample-cards.css` 는 더 이상 통째로 덮어쓰지 않음: 사이트에 있는 파일 끝의 `dido-patch` 구역만 `sample-cards-extra.css` 로 교체
