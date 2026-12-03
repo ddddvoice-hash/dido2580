@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대본 길이 계산기 · 15초·30초 광고 몇 자? | 김디도 성우</title>
+<meta name="description" content="광고·내레이션·홈쇼핑 대본을 붙여 넣으면 김디도 성우의 실제 녹음 속도로 읽는 시간을 계산하고, 15·20·30·60초에 맞는지와 어울리는 음성 샘플을 알려 드립니다.">
+<link rel="canonical" href="https://didovoice.com/script/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/voice-pages.css?v=3">
+<link rel="stylesheet" href="/sample-cards.css?v=9">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="김디도 성우 · Titus Kim">
+<meta property="og:title" content="대본 길이 계산기 · 15초 광고는 몇 자?">
+<meta property="og:description" content="대본을 붙여 넣으면 읽는 시간과 어울리는 목소리를 바로 알려 드립니다.">
+<meta property="og:url" content="https://didovoice.com/script/">
+<meta property="og:image" content="https://didovoice.com/images/portrait.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"대본 길이 계산기","url":"https://didovoice.com/script/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"creator":{"@type":"Person","@id":"https://didovoice.com/#person","name":"김디도"}}</script>
+<script src="/visitor-stats.js" defer></script>
+<script src="/script-tool.js?v=1" defer></script>
+</head>
+<body>
+<header class="page-nav"><a href="/">김디도 성우 <span>Titus Kim</span></a><a href="/casting/">성우 섭외</a></header>
+<main class="voice-directory script-page">
+ <h1>대본 길이 계산기<span>읽는 시간 · 초수 맞춤 · 어울리는 목소리</span></h1>
+ <p>대본을 붙여 넣으세요. 김디도 성우의 실제 녹음에서 잰 말 속도로 읽는 시간을 계산하고, 대본 분위기에 맞는 음성 샘플을 골라 드립니다. 대본은 이 브라우저 안에서만 계산하고 어디에도 보내지 않습니다.</p>
+ <section class="voice-related">
+  <label for="st-text" class="st-label">대본</label>
+  <textarea id="st-text" rows="8" maxlength="6000" placeholder="예) 지금 바로 시작하세요. 하루 10분, 당신의 아침이 달라집니다." aria-describedby="st-count"></textarea>
+  <p id="st-count" class="st-count">0자</p>
+  <fieldset class="st-speed"><legend>읽는 속도</legend>
+   <label><input type="radio" name="speed" value="calm"> 차분하게 <small>다큐·화면해설</small></label>
+   <label><input type="radio" name="speed" value="normal" checked> 보통 <small>광고·기업 영상</small></label>
+   <label><input type="radio" name="speed" value="fast"> 빠르게 <small>홈쇼핑·고지</small></label>
+  </fieldset>
+ </section>
+ <section class="voice-related st-result" aria-live="polite" id="st-result" hidden>
+  <h2>예상 길이 <strong id="st-time">0:00</strong></h2>
+  <ul class="st-fit" id="st-fit"></ul>
+  <p id="st-tip" class="st-tip"></p>
+  <h2 id="st-genre-h">어울리는 목소리</h2>
+  <p id="st-genre"></p>
+  <div class="casting-demos" id="st-samples"></div>
+  <p class="voice-actions"><a class="action" id="st-book" href="/#booking">이 대본으로 견적 요청</a><button type="button" id="st-copy">계산 결과 복사</button></p>
+ </section>
+ <section class="voice-related st-how">
+  <h2>어떻게 계산하나요?</h2>
+  <p>김디도 성우의 광고·홈쇼핑·애니메이션·내레이션 녹음 70여 개를 받아쓰고, 실제로 말하는 구간만 재서 1초에 몇 음절을 읽는지 측정했습니다. 광고·홈쇼핑은 1초에 약 4.5음절, 애니메이션·내레이션은 말하는 구간에서 약 5음절입니다. 여기에 쉼표·문장 끝의 숨 쉬는 시간을 더했습니다.</p>
+  <p>실제 녹음 길이는 연출, 음악, 효과음에 따라 달라집니다. 견적 요청 시 정확한 초수를 알려 주세요.</p>
+ </section>
+ <p class="pick-live" role="status" aria-live="polite" id="st-live"></p>
+</main>
+<footer><a href="/visitor-privacy.html">방문 통계 설정</a></footer>
+</body>
+</html>

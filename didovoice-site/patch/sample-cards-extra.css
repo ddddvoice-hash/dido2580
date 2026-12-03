@@ -71,4 +71,51 @@ body.has-pick-bar{padding-bottom:150px}
 .au-links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .au-links a{display:inline-block;padding:8px 14px;border:1px solid var(--rule,#493e4b);text-decoration:none;color:inherit;font-size:14px}
 @media (max-width:540px){.au-take{grid-template-columns:48px 1fr;gap:10px}.au-play{width:48px;height:48px}.au-choose{grid-column:1/-1}}
+
+/* 대본 길이 계산기 (/script/) */
+.st-label{display:block;font-weight:800;margin-bottom:8px}
+.script-page textarea{width:100%;font:inherit;font-size:17px;line-height:1.7;padding:14px;background:#100f13;color:var(--text,#f5eee8);border:1px solid var(--rule,#493e4b)}
+.st-count{margin:6px 0 0;color:var(--muted,#d1c3cd);font-size:14px}
+.st-speed{border:0;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.st-speed legend{font-weight:800;margin-bottom:6px}
+.st-speed label{display:inline-flex;gap:6px;align-items:center;padding:8px 12px;border:1px solid var(--rule,#493e4b);cursor:pointer;min-height:44px}
+.st-speed label:has(input:checked){border-color:var(--accent,#ffa98c);background:#2a2530}
+.st-speed small{color:var(--muted,#d1c3cd)}
+.st-result h2 strong{color:var(--accent,#ffa98c);font-size:1.4em}
+.st-fit{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.st-fit li{padding:10px 12px;border:1px solid var(--rule,#493e4b);font-size:14px}
+.st-fit strong{display:block;font-size:18px}
+.st-fit .st-fit{border-color:#7fd34e;background:#1d2a17}.st-fit .st-over{border-color:#ff8f7a;background:#2c1a18}
+.st-tip{font-weight:700}
+.st-result button{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border:1px solid var(--rule,#493e4b);background:#2a2530;color:var(--text,#f5eee8);cursor:pointer}
+
+/* 캐스팅 시트 (/sheet/) — 화면과 A4 인쇄 */
+.sheet{width:min(100% - 36px,860px);margin:0 auto 40px}
+.sheet-tools{margin:18px 0}
+.sheet-tools button{font:inherit;cursor:pointer;min-height:44px}
+.sheet-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;padding:22px;background:#f7f3ec;color:#161418;border-top:8px solid #ff794f}
+.sheet-kicker{margin:0;font-size:12px;letter-spacing:.12em;font-weight:800;color:#6a5f58}
+.sheet-head h1{margin:2px 0 6px;font-size:40px;letter-spacing:-.03em}.sheet-head h1 span{font-size:18px;color:#6a5f58;font-weight:700;margin-left:6px;display:inline}
+.sheet-meta{margin:0;font-size:14px;line-height:1.6;color:#2b2628}
+.sheet-memo{margin:10px 0 0;padding:8px 12px;background:#fff;border-left:4px solid #ff794f;font-weight:700;color:#161418}
+.sheet-qr-main{margin:0;text-align:center;font-size:12px;color:#2b2628}.sheet-qr-main svg{width:112px;height:112px;display:block;margin:0 auto 4px;background:#fff;padding:6px}
+.sheet-list{list-style:none;padding:0;margin:0;background:#fff;color:#161418}
+.sheet-item{display:grid;grid-template-columns:96px 1fr 92px;gap:16px;align-items:center;padding:14px 22px;border-bottom:1px solid #e4ddd3;break-inside:avoid}
+.sheet-img{width:96px;height:72px;object-fit:cover;background:#eee;display:block}
+.sheet-txt h2{margin:0;font-size:19px;line-height:1.3;display:inline}
+.sheet-txt p{margin:3px 0 0;font-size:13px;color:#4a4246}
+.sheet-tags{color:#a2462b!important;font-weight:700}
+.sheet-url{font-family:ui-monospace,monospace;font-size:11px!important;color:#6a5f58!important;word-break:break-all}
+.sheet-no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#161418;color:#fff;font-size:13px;font-weight:800;margin-right:8px;vertical-align:2px}
+.sheet-qr svg{width:88px;height:88px;display:block}
+.sheet-empty{padding:22px}.sheet-empty a{color:#a2462b}
+.sheet-foot{padding:12px 22px;background:#161418;color:#f7f3ec;font-size:13px}
+@media (max-width:600px){.sheet-head{flex-direction:column}.sheet-item{grid-template-columns:64px 1fr 70px;gap:10px;padding:12px}.sheet-img{width:64px;height:48px}.sheet-qr svg{width:70px;height:70px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body.sheet-body{background:#fff!important;padding:0!important}
+ .sheet-noprint,footer,.pick-bar{display:none!important}
+ .sheet{width:100%;margin:0}
+ .sheet-head,.sheet-foot,.sheet-no{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 /* dido-patch:end */

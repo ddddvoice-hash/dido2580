@@ -106,9 +106,11 @@ a2 = a2.replace(" url.hash='listening-list';\n if(navigator.share){", " if(navig
 if a2 != a: ap.write_text(a2, encoding='utf-8'); log.append("홈 '목록 공유' → /pick/ 검토 페이지")
 log.append('후보 담기·공유 페이지(/pick/)')
 # 한 줄 오디션: 페이지·스크립트, 데이터(auditions.json)는 사이트에 있으면 없는 줄만 추가
-for f in ('audition.js', 'audition-booking.js'):
+for f in ('audition.js', 'audition-booking.js', 'script-tool.js', 'sheet.js'):
     shutil.copy2(here / f, dist / f)
-(dist / 'audition').mkdir(exist_ok=True); shutil.copy2(here / 'audition' / 'index.html', dist / 'audition' / 'index.html')
+for page in ('audition', 'script', 'sheet'):
+    (dist / page).mkdir(exist_ok=True); shutil.copy2(here / page / 'index.html', dist / page / 'index.html')
+log.append('대본 길이 계산기 /script/ · 캐스팅 시트 /sheet/')
 mine = json.loads((here / 'auditions.json').read_text(encoding='utf-8'))
 aj = dist / 'auditions.json'
 try:
@@ -122,6 +124,6 @@ else:
     cur = mine
 aj.write_text(json.dumps(cur, ensure_ascii=False, indent=1), encoding='utf-8')
 h = re.sub(r'<script src="audition-booking\.js\?v=\d+" defer></script>', '', ix.read_text(encoding='utf-8'))
-ix.write_text(h.replace('</body>', '<script src="audition-booking.js?v=1" defer></script></body>', 1), encoding='utf-8')
+ix.write_text(h.replace('</body>', '<script src="audition-booking.js?v=2" defer></script></body>', 1), encoding='utf-8')
 log.append('한 줄 오디션 /audition/ (공개 ' + str(sum(1 for l in cur['lines'] if l.get('status') == 'live')) + '줄)')
 print(*log, f'제목 {nt}개 · 태그 {ng}개 · 썸네일 {ni}개 적용 (샘플 {len(d)}개)', sep='\n')

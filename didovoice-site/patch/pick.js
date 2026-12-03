@@ -35,6 +35,10 @@
   $('pk-book').href = lang === 'ko' ? book.pathname + book.search + book.hash
     : `mailto:cjhunters@naver.com?subject=${encodeURIComponent('Korean voice-over inquiry')}&body=${encodeURIComponent(list.map((s, i) => `${i + 1}. ${s.title}${s.role ? ' · ' + s.role : ''}`).join('\n') + '\n' + location.href)}`;
 
+  const sh = document.createElement('a');
+  sh.href = '/sheet/?s=' + list.map(s => encodeURIComponent(s.id)).join(',') + (memo ? '&m=' + encodeURIComponent(memo) : '');
+  sh.textContent = lang === 'ko' ? '인쇄용 캐스팅 시트' : lang === 'ja' ? '印刷用キャスティングシート' : 'Printable casting sheet';
+  $('pk-book').after(sh);
   list.forEach((s, i) => {
     const li = document.createElement('li');
     li.className = 'voice-related pick-item';

@@ -34,3 +34,8 @@ python apply.py <사이트 dist 폴더> 를 실행하고, 결과를 미리보기
 - `/audition/` PD 모드(테이크 비교·선택·톤 메모·감독에게 보내기·그 톤으로 의뢰), 받는 사람 화면, 팬 모드 `?mode=fan`
 - 데이터 `auditions.json` (사이트에 있으면 없는 문장만 추가), 테이크 음성 `media/audition/`
 - 홈 의뢰 양식에 선택 테이크 자동 입력 `audition-booking.js` (`?audition=<문장>:<테이크>&note=`)
+
+## 2026-12-03 추가 (대본 계산기 · 캐스팅 시트)
+- `/script/` 대본 길이 계산기: 김디도 실제 녹음 70여 개에서 잰 말 속도로 읽는 시간, 15·20·30·60초 맞춤, 분야·분위기 추정, 어울리는 샘플 3개, "이 대본으로 견적 요청"(의뢰 양식에 계산 결과·대본 자동 입력). 대본은 서버로 보내지 않음
+- `/sheet/` 인쇄용 캐스팅 시트(A4): 고른 샘플마다 QR, 전체 듣기 QR, 메모. /pick/·섭외 페이지 공유 바에서 연결
+- `audition-booking.js` v2: 대본 계산 결과 입력, `brief=commercial|other` 작업 유형 선택(app.js 는 character·narration 만 처리)

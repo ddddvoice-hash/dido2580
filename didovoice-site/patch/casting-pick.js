@@ -5,10 +5,10 @@
   const sections = [...document.querySelectorAll('.casting-demos > section, .casting-demos section.voice-related')];
   if (!sections.length) return;
   const T = document.documentElement.lang === 'en'
-    ? { pick: 'Add to shortlist', picked: 'In shortlist ✓', bar: 'Shortlist', make: 'Share with director / client', memo: 'Note for the recipient (optional)', memoPh: 'e.g. 30s TV spot – options A/B', copyMsg: 'Copy message', copyLink: 'Copy link only', app: 'Send via app', mail: 'Email', preview: 'Preview', clear: 'Clear', copied: 'Copied', limit: 'Up to 5 samples.', head: 'Titus Kim · Korean voice samples', count: n => `Titus Kim · Korean voice shortlist (${n})`, close: 'Close' }
+    ? { pick: 'Add to shortlist', picked: 'In shortlist ✓', bar: 'Shortlist', make: 'Share with director / client', memo: 'Note for the recipient (optional)', memoPh: 'e.g. 30s TV spot – options A/B', copyMsg: 'Copy message', copyLink: 'Copy link only', app: 'Send via app', mail: 'Email', preview: 'Preview', sheet: 'Printable sheet', clear: 'Clear', copied: 'Copied', limit: 'Up to 5 samples.', head: 'Titus Kim · Korean voice samples', count: n => `Titus Kim · Korean voice shortlist (${n})`, close: 'Close' }
     : document.documentElement.lang === 'ja'
-    ? { pick: '候補に追加', picked: '候補に追加済み ✓', bar: '候補リスト', make: '監督・クライアントに共有', memo: '受け取る方へのメモ（任意）', memoPh: '例：30秒CM A/B案', copyMsg: 'メッセージをコピー', copyLink: 'リンクのみコピー', app: 'アプリで送る', mail: 'メール', preview: 'プレビュー', clear: '空にする', copied: 'コピーしました', limit: '最大5件まで追加できます。', head: 'キム・ディド（Titus Kim）音声サンプル', count: n => `キム・ディド 音声候補 ${n}件`, close: '閉じる' }
-    : { pick: '모아 듣기에 담기', picked: '담음 ✓', bar: '모아 듣기', make: '감독·클라이언트에게 공유', memo: '받는 분께 남길 메모 (선택)', memoPh: '예: 30초 TVCM 후보 A/B', copyMsg: '메시지 복사', copyLink: '링크만 복사', app: '앱으로 보내기', mail: '메일로 보내기', preview: '미리보기', clear: '비우기', copied: '복사했습니다', limit: '최대 5개까지 담을 수 있습니다.', head: '김디도 성우 캐스팅 후보', count: n => `김디도 성우 캐스팅 후보 ${n}개`, close: '닫기' };
+    ? { pick: '候補に追加', picked: '候補に追加済み ✓', bar: '候補リスト', make: '監督・クライアントに共有', memo: '受け取る方へのメモ（任意）', memoPh: '例：30秒CM A/B案', copyMsg: 'メッセージをコピー', copyLink: 'リンクのみコピー', app: 'アプリで送る', mail: 'メール', preview: 'プレビュー', sheet: '印刷用シート', clear: '空にする', copied: 'コピーしました', limit: '最大5件まで追加できます。', head: 'キム・ディド（Titus Kim）音声サンプル', count: n => `キム・ディド 音声候補 ${n}件`, close: '閉じる' }
+    : { pick: '모아 듣기에 담기', picked: '담음 ✓', bar: '모아 듣기', make: '감독·클라이언트에게 공유', memo: '받는 분께 남길 메모 (선택)', memoPh: '예: 30초 TVCM 후보 A/B', copyMsg: '메시지 복사', copyLink: '링크만 복사', app: '앱으로 보내기', mail: '메일로 보내기', preview: '미리보기', sheet: '인쇄용 시트', clear: '비우기', copied: '복사했습니다', limit: '최대 5개까지 담을 수 있습니다.', head: '김디도 성우 캐스팅 후보', count: n => `김디도 성우 캐스팅 후보 ${n}개`, close: '닫기' };
 
   const load = () => { try { return (localStorage.getItem(KEY) || '').split(',').filter(Boolean).slice(0, MAX); } catch { return []; } };
   const save = ids => { try { localStorage.setItem(KEY, ids.join(',')); } catch {} };
@@ -41,7 +41,7 @@
      <div class="pick-actions">
       <button type="button" data-act="msg">${T.copyMsg}</button><button type="button" data-act="link">${T.copyLink}</button>
       ${navigator.share ? `<button type="button" data-act="app">${T.app}</button>` : ''}
-      <a data-act="mail" href="#">${T.mail}</a><a data-act="preview" href="#" target="_blank" rel="noopener">${T.preview}</a>
+      <a data-act="mail" href="#">${T.mail}</a><a data-act="preview" href="#" target="_blank" rel="noopener">${T.preview}</a><a data-act="sheet" href="#" target="_blank" rel="noopener">${T.sheet}</a>
       <button type="button" data-act="clear" class="pick-clear">${T.clear}</button>
      </div></div>
     <p class="pick-live" role="status" aria-live="polite"></p>`;
@@ -82,6 +82,7 @@
     ids.forEach(id => { const li = document.createElement('li'); li.textContent = names[id] || '…'; $('.pick-names').append(li); });
     $('[data-act="mail"]').href = 'mailto:?subject=' + encodeURIComponent(`${T.head} ${ids.length}`) + '&body=' + encodeURIComponent(message());
     $('[data-act="preview"]').href = url();
+    $('[data-act="sheet"]').href = url().replace('/pick/', '/sheet/');
     fillNames();
   }
 
