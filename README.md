@@ -1,10 +1,34 @@
-# 사주팔자로 보는 공부 성향과 두뇌 직업 적성
+# 사주팔자 해석 엔진
 
-생년월일시를 넣으면 사주 여덟 글자를 세우고, 거기서 **공부 성향**과
-**머리 쓰는 직업의 적합도**를 뽑아 주는 파이썬 패키지입니다.
+생년월일시를 넣으면 사주 여덟 글자를 세우고, 거기서 **여덟 영역**의 해석과
+**만세력**을 뽑아 주는 파이썬 패키지입니다.
 
-운세를 점치지 않습니다. 재물운이나 결혼운도 다루지 않습니다.
-오직 "어떻게 배우는 사람인가"와 "어떤 종류의 지적 노동과 맞는가" 두 가지만 봅니다.
+| 영역 | 보는 것 |
+|---|---|
+| 공부운 | 학습 스타일, 능력 11축 |
+| 진학운 | 인성·관성, 관인상생, 재극인, 문창·학당 |
+| 두뇌 직업 | 20개 지식 직업과의 어울림 |
+| 직업운·관운 | 관성 감당력, 출세의 통로, 상관견관 |
+| 재물운 | 신왕재왕/재다신약, 식상생재, 비겁탈재, 재고 |
+| 애정운 | 도화·홍염, 배우자궁의 결, 고신·과숙 |
+| 결혼운 | 배우자성·배우자궁, **외국인과의 결혼**, **재혼 구조** |
+| 자식운 | 자식성, 시주, 도식(효신탈식) |
+
+여기에 **운세**(대운·세운·월운과 결혼·이혼·재혼·연애·자식·진학·재물·출세의
+시기), **음양오행**, **합충형해파원진과 합화(合化)**, **신살**, **궁위**,
+**용신**, **방위**, **만세력**(일진·24절기·납음·공망·택일)을 함께 봅니다.
+
+**점치지 않습니다.** 시기 분석은 사건을 맞히는 것이 아니라 "그 사건과 맞물리는
+구간"을 찾을 뿐이고, 그래서 점수 대신 신호의 세기로 말합니다. 전통 명리의
+규칙을 코드로 옮긴 것이며, 모든 결론에는 근거가 함께 나옵니다.
+
+**풍수는 터를 봅니다.** 생년월일시만으로는 집·땅의 길흉을 판단할 수 없습니다.
+이 패키지가 내놓는 방위·색·지형은 용신에서 나온 *사람 쪽 친화성*이며, 터를
+보려면 무엇이 더 필요한지는 리포트에 항상 함께 적힙니다. → [아키텍처 §8](docs/ARCHITECTURE.md#8-할-수-없는-것)
+
+구조 설명은 **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** 에 있습니다 —
+11계층 의존 관계, 영역 플러그인, 시간축 엔진, 그리고 측정으로 찾아 고친
+결함 12건의 목록.
 
 ```
 $ python -m saju 1990-05-15 10:30 --male
@@ -73,6 +97,18 @@ python -m saju 1988-11-03 04:20 --female --place 부산 --basis true
 # 출생 시각을 모를 때
 python -m saju 2001-02-03 --male --no-hour
 
+# 여덟 영역 전체 (운세·방위 포함)
+python -m saju 1988-11-03 04:20 --female --full
+
+# 영역을 골라서
+python -m saju 1988-11-03 04:20 --female --only 결혼 자식
+
+# 시기 분석 기간 바꾸기
+python -m saju 1988-11-03 04:20 --female --full --from-year 2030 --years 30
+
+# 만세력 — 생년월일 없이 달력만
+python -m saju --almanac 2026-02
+
 # 다른 프로그램에 넘길 JSON
 python -m saju 1990-05-15 10:30 --male --json > result.json
 ```
@@ -85,6 +121,10 @@ python -m saju 1990-05-15 10:30 --male --json > result.json
 | `--no-hour` | 출생 시각을 모를 때. 시주를 비웁니다 |
 | `--yajasi` | 야자시설 적용 (23시 이후에도 일주를 넘기지 않음) |
 | `--careers` | 표시할 직업 개수 (기본 6) |
+| `--full` | 여덟 영역 전체 + 운세 + 방위 |
+| `--only` | 영역 선택 — 공부, 진학, 두뇌직업, 직업, 재물, 애정, 결혼, 자식 |
+| `--from-year` / `--years` | 시기 분석의 시작 연도와 기간 (기본: 올해부터 20년) |
+| `--almanac YYYY-MM` | 만세력 한 달치 (생년월일 인자 불필요) |
 | `--json` | JSON 출력 |
 
 ### 라이브러리
@@ -121,6 +161,48 @@ print(result.elements.strength_label)     # 신강/신약
 print(result.gods.group_percent)          # 십성 그룹 분포
 print(result.best_study_years(3))         # 학업에 유리한 대운
 print(text_report(result))
+```
+
+여덟 영역과 시기·방위는 `Reading` 에서 바로 꺼냅니다.
+
+```python
+reading = read(datetime(1988, 11, 3, 4, 20), is_male=False)
+
+print(reading.full)                         # 여덟 영역 전체 리포트
+
+for d in reading.domains:
+    print(f"{d.domain:12} {d.score:5.1f} ({d.grade})  {d.headline}")
+    for finding in d.findings:
+        print("   ", finding)               # [+강] 관인상생 — 관성이 인성을 ...
+
+marriage = reading.domain("결혼")
+print(marriage.extras["foreign_score"])     # 외국인 결혼 소지 (0~7)
+print(marriage.extras["remarry_score"])     # 재혼 구조 (0~9)
+
+for hit in reading.timing("결혼", 2026, 2046):
+    print(hit.year, hit.year_label, hit.grade, hit.reasons)
+
+geo = reading.geomancy
+print(geo.headline)                         # '북쪽 · 흑·남색 · 수의 기운'
+for line in geo.limits:                     # 풍수로 터를 못 보는 이유
+    print(line)
+```
+
+만세력은 사주와 무관하게 씁니다.
+
+```python
+from datetime import date
+from saju import day_ganzhi, month_table, nayin, year_terms
+
+print(day_ganzhi(date(2026, 2, 19)))        # '갑자'
+print(nayin("갑자"))                         # ('해중금', '금')
+print(month_table(2026, 2).render())        # 한 달치 일진 달력
+for term in year_terms(2026):               # 24절기
+    print(term.name, term.moment_in(KST))
+
+from saju.almanac import find_days, void_of
+print(find_days("갑자", date(2026, 1, 1), date(2027, 1, 1)))   # 택일
+print(void_of("갑술"))                       # ('신', '유')
 ```
 
 ---
@@ -200,6 +282,9 @@ print(text_report(result))
 | 절기 시각 | `ephem`, 1930~2060년 324개 절 | ephem 백엔드 **평균 0.0분**<br>내장 급수 평균 4.6분 / 최대 12.6분 |
 | 입춘 시각 | 한국천문연구원 발표값 | 2024년·1984년 모두 **2분 이내** |
 | 균시차 | 알려진 범위 (-14.2 ~ +16.4분) | -14.1 ~ +16.5분 |
+| 만세력 일진 | `sxtwl`, 1900~2050년 무작위 3,000일 | **불일치 0건** |
+| 납음오행 | 전승 표 10개 + 구조 검사 | 30종 각 1회, 짝 전부 일치 |
+| 공망 | 육순(六旬) 60간지 전수 | 전부 일치 |
 
 `sxtwl` 과 달랐던 85건은 모두 **절입 당일** 사례였습니다. `sxtwl` 은 월주를
 날짜 단위로 매기지만 이 패키지는 절입 시각까지 비교하므로, 절입 **전** 에 태어난
@@ -224,36 +309,55 @@ print(text_report(result))
 - 일주는 23시에 넘깁니다 (정자시설). `--yajasi` 로 바꿀 수 있습니다.
 - 시각은 지방평균태양시를 기본으로 씁니다. `--basis` 로 바꿀 수 있습니다.
 - 지지는 지장간 비율로 나눠 세력을 잽니다. 표면 글자만 세는 유파도 있습니다.
-- 신살은 학업 관련 9종만 봅니다.
+- 신살은 8개 영역 19종을 봅니다.
+- 용신은 억부와 조후를 함께 보고, 둘이 충돌하면 판단 근거를 그대로 적습니다.
+  유파에 따라 결론이 갈리는 지점이라 숨기지 않았습니다.
+- 반합은 왕지(자·오·묘·유)가 있어야 인정합니다.
+- 합화(合化)는 월령과 화신의 세력이 받쳐 줘야 성립하는 것으로 봅니다.
 
-진로를 좁히는 근거가 아니라, 자신을 다른 각도에서 살펴보는 재료로 쓰시기 바랍니다.
-점수가 낮은 직업이라도 "못 한다"가 아니라 "같은 결과를 내는 데 더 많은 의식적
-노력이 든다" 쪽으로 읽는 편이 맞습니다.
+진로를 좁히거나 관계를 정리하는 근거가 아니라, 자신을 다른 각도에서 살펴보는
+재료로 쓰시기 바랍니다. 점수가 낮은 영역이라도 "안 된다"가 아니라 "같은 결과를
+내는 데 더 많은 의식적 노력이 든다" 쪽으로 읽는 편이 맞습니다.
+
+**시기 분석은 특히 그렇습니다.** "2036년 이혼 신호 뚜렷"은 그 해에 이혼한다는
+뜻이 아니라, 전통 규칙이 그 해를 관계가 흔들리기 쉬운 구간으로 분류한다는
+뜻입니다. 그래서 점수를 숨기고 신호의 세기로만 말합니다. 같은 구조를 가진
+사람이 평온한 결혼을 지켜 내는 경우가 흔합니다.
 
 ---
 
 ## 개발
 
 ```bash
-pip install pytest ephem
-python -m pytest tests/ -q          # 133개 테스트
+pip install pytest ephem sxtwl pyflakes
+python -m pytest tests/ -q          # 193개 테스트
 python tools/calibrate.py 3000      # 축 기준선 다시 뽑기
 ```
 
 가중치나 신살 보정을 손댔다면 `tools/calibrate.py` 로 `AXIS_OFFSET` 을 다시
-뽑아 `saju/analysis.py` 에 반영하세요. 그러지 않으면 축 사이의 비교가 어긋납니다.
+뽑아 `saju/features.py` 에 반영하세요. 그러지 않으면 축 사이의 비교가 어긋납니다.
 
 ### 모듈 구성
+
+의존성은 11계층이고 순환이 없습니다. 자세한 설명은
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 를 보세요.
 
 | 파일 | 하는 일 |
 |---|---|
 | `constants.py` | 천간·지지·오행·지장간·십성 정의 |
+| `korean.py` | 받침에 맞춘 조사 선택 |
 | `solar_terms.py` | 태양 황경으로 24절기 시각 계산 |
 | `timeutil.py` | 표준시·서머타임·경도·균시차 보정 |
+| `relations.py` | 합·충·형·해·파·원진과 합화 판정 |
+| `shinsal.py` | 신살 19종, 8개 영역 태그 |
 | `pillars.py` | 사주 네 기둥과 대운 산출 |
 | `tenstars.py` | 십성·십이운성·오행 세력 |
-| `shinsal.py` | 학업 관련 신살 판정 |
-| `analysis.py` | 능력 축 환산, 학습 스타일, 직업 적합도 |
+| `almanac.py` | 만세력 — 일진·24절기·납음·공망·택일 |
+| **`features.py`** | **공용 지표 — 모든 영역의 단일 입력** |
+| `domains/` | 여덟 영역 플러그인 (`base.py` + 8개 모듈) |
+| `fortune.py` | 시간축 — 대운·세운·월운 × 사건 8종 |
+| `yongsin.py` | 용신 — 억부와 조후 |
+| `geomancy.py` | 방위·색·지형, 그리고 풍수의 한계 |
+| `analysis.py` | 공부·직업 조립 (하위 호환) |
 | `report.py` | 텍스트 리포트와 JSON 출력 |
-| `korean.py` | 받침에 맞춘 조사 선택 |
 | `cli.py` | 명령줄 인터페이스 |

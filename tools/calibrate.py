@@ -1,11 +1,11 @@
 """축 점수 기준선을 다시 뽑는 도구.
 
-`analysis.AXIS_OFFSET` 는 무작위 사주 표본에서 각 축의 중앙값이 50이 되도록
+`features.AXIS_OFFSET` 는 무작위 사주 표본에서 각 축의 중앙값이 50이 되도록
 맞춘 평행이동 값이다. 가중치나 신살 보정을 손대면 이 값도 다시 뽑아야 한다.
 
     python tools/calibrate.py [표본수]
 
-출력된 딕셔너리를 `saju/analysis.py` 의 `AXIS_OFFSET` 에 붙여 넣으면 된다.
+출력된 딕셔너리를 `saju/features.py` 의 `AXIS_OFFSET` 에 붙여 넣으면 된다.
 """
 
 from __future__ import annotations
@@ -15,8 +15,8 @@ import statistics
 import sys
 from datetime import datetime, timedelta
 
-from saju import analysis
-from saju.analysis import AXES, analyze
+from saju import features
+from saju.features import AXES, build_features
 from saju.pillars import build_saju
 
 
@@ -30,8 +30,8 @@ def sample_axis_scores(n: int, seed: int = 20240101) -> dict[str, list[float]]:
         birth = start + timedelta(
             days=rng.randint(0, span_days), minutes=rng.randint(0, 1439)
         )
-        result = analyze(build_saju(birth, rng.random() < 0.5))
-        for axis, value in result.axes.scores.items():
+        f = build_features(build_saju(birth, rng.random() < 0.5))
+        for axis, value in f.axes.scores.items():
             out[axis].append(value)
     return out
 
@@ -40,8 +40,8 @@ def main() -> None:
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
 
     # 이미 적용된 보정을 걷어내고 순수 분포를 본다
-    applied = dict(analysis.AXIS_OFFSET)
-    analysis.AXIS_OFFSET = {axis: 0.0 for axis in AXES}
+    applied = dict(features.AXIS_OFFSET)
+    features.AXIS_OFFSET = {axis: 0.0 for axis in AXES}
 
     samples = sample_axis_scores(n)
 
@@ -58,7 +58,7 @@ def main() -> None:
 
     print("\n기존 값:")
     print(f"AXIS_OFFSET = {applied}")
-    print("\n새 값 — saju/analysis.py 의 AXIS_OFFSET 에 붙여 넣으세요:")
+    print("\n새 값 — saju/features.py 의 AXIS_OFFSET 에 붙여 넣으세요:")
     print(f"AXIS_OFFSET = {offsets}")
 
 

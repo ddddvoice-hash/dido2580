@@ -26,6 +26,7 @@ from datetime import datetime, timedelta, timezone
 __all__ = [
     "JIEQI_NAMES",
     "MONTH_JIE",
+    "MONTH_JUNG",
     "SolarTerm",
     "apparent_solar_longitude",
     "delta_t",
@@ -35,6 +36,9 @@ __all__ = [
     "solar_longitude_at",
     "solar_term_at",
     "month_jie_boundaries",
+    "jung_at",
+    "all_terms",
+    "is_jie",
     "previous_jie",
     "next_jie",
 ]
@@ -65,6 +69,25 @@ MONTH_JIE: list[tuple[str, float, str, int, int]] = [
     ("대설", 255.0, "자", 12, 7),
     ("소한", 285.0, "축", 1, 6),
 ]
+
+# 월을 바꾸지 않는 12중기(中氣): (중기명, 태양황경, 속한 월지, 근사 양력 월/일)
+# 사주를 세우는 데는 쓰이지 않지만 만세력에는 24절기가 모두 실려야 한다.
+# 각 중기는 바로 앞 절이 연 달의 한가운데에 온다.
+MONTH_JUNG: list[tuple[str, float, str, int, int]] = [
+    ("우수", 330.0, "인", 2, 19),
+    ("춘분", 0.0, "묘", 3, 21),
+    ("곡우", 30.0, "진", 4, 20),
+    ("소만", 60.0, "사", 5, 21),
+    ("하지", 90.0, "오", 6, 21),
+    ("대서", 120.0, "미", 7, 23),
+    ("처서", 150.0, "신", 8, 23),
+    ("추분", 180.0, "유", 9, 23),
+    ("상강", 210.0, "술", 10, 23),
+    ("소설", 240.0, "해", 11, 22),
+    ("동지", 270.0, "자", 12, 22),
+    ("대한", 300.0, "축", 1, 20),
+]
+
 
 
 # --------------------------------------------------------------------------
@@ -306,6 +329,29 @@ def month_jie_boundaries(year: int) -> list[SolarTerm]:
     """`year` 의 12절을 시각 순으로 반환. 소한은 1월이라 자연히 맨 앞에 온다."""
     terms = [solar_term_at(year, i) for i in range(len(MONTH_JIE))]
     return sorted(terms, key=lambda t: t.moment_utc)
+
+
+def jung_at(year: int, index: int) -> SolarTerm:
+    """`year` 년의 `index` 번째 중기(MONTH_JUNG 순서)의 입기 시각."""
+    name, lon, branch, mm, dd = MONTH_JUNG[index]
+    guess = datetime(year, mm, dd, tzinfo=UTC)
+    return SolarTerm(name, lon, branch, _solve_longitude(lon, guess))
+
+
+def all_terms(year: int) -> list[SolarTerm]:
+    """`year` 의 24절기 전체를 시각 순으로 반환한다.
+
+    절(節) 12개와 중기(中氣) 12개를 합친 것이다. 사주의 월주는 절만으로
+    정해지지만, 만세력은 둘을 모두 싣는 것이 관례다.
+    """
+    terms = [solar_term_at(year, i) for i in range(len(MONTH_JIE))]
+    terms += [jung_at(year, i) for i in range(len(MONTH_JUNG))]
+    return sorted(terms, key=lambda t: t.moment_utc)
+
+
+def is_jie(name: str) -> bool:
+    """절기 이름이 월을 바꾸는 절(節)인지 — 아니면 중기(中氣)인지."""
+    return any(n == name for n, *_ in MONTH_JIE)
 
 
 def _window(moment_utc: datetime) -> list[SolarTerm]:

@@ -1,4 +1,4 @@
-"""사주팔자로 공부 성향과 두뇌 직업 적성을 분석하는 패키지.
+"""사주팔자 해석 패키지 — 여덟 영역과 만세력.
 
 가장 짧은 사용법::
 
@@ -6,71 +6,161 @@
     from saju import read
 
     result = read(datetime(1990, 5, 15, 10, 30), is_male=True)
-    print(result.report)
-    print(result.analysis.top_careers(3))
+    print(result.report)              # 공부·두뇌직업 리포트
+    print(result.full)                # 여덟 영역 전체 + 운세 + 방위
 
-단계별로 쓰고 싶다면::
+영역을 하나씩 꺼내 쓰려면::
 
-    from saju import build_saju, analyze, text_report
+    for reading in result.domains:
+        print(reading.domain, reading.score, reading.headline)
 
-    chart = build_saju(datetime(1990, 5, 15, 10, 30), is_male=True, place="부산")
-    analysis = analyze(chart)
-    print(text_report(analysis))
+    marriage = result.domain("결혼")
+    print(marriage.extras["foreign_score"])     # 외국인 결혼 소지
+
+사건의 시기만 보려면::
+
+    from saju import event_timing
+    for hit in event_timing(result.features, "결혼", 2026, 2046):
+        print(hit.year, hit.grade, hit.reasons)
+
+만세력은 사주와 무관하게 쓸 수 있다::
+
+    from saju import month_table, day_ganzhi
+    print(day_ganzhi(date(2026, 2, 19)))        # '갑자'
+    print(month_table(2026, 2).render())
+
+다루는 영역 — 공부, 진학, 두뇌직업, 직업운·관운, 재물운, 애정운,
+결혼운(외국인 결혼·재혼 포함), 자식운. 여기에 운세(대운·세운·월운과 사건
+시기), 음양오행, 합충형해파와 합화, 신살, 궁위, 용신, 방위까지 함께 본다.
+
+**풍수에 관한 경계.** 풍수는 터를 보는 학문이라 생년월일시만으로는 집·땅의
+길흉을 판단할 수 없다. 이 패키지가 내놓는 방위·색·지형은 용신에서 나온
+'사람 쪽 친화성'이며, 터를 보려면 무엇이 더 필요한지는
+`geomancy.site_limits()` 에 적어 두었다.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 
+from .almanac import day_ganzhi, month_table, nayin, year_terms
 from .analysis import AXES, CAREERS, Analysis, Career, CareerFit, analyze
+from .domains import DomainReading, all_domains, read_all
+from .features import Features, build_features
+from .fortune import SIGNALS, TimingHit, event_timing, luck_periods
+from .geomancy import GeomancyReading, read_geomancy, site_limits
 from .pillars import FourPillars, Pillar, build_saju
-from .report import as_dict, text_report
+from .relations import find_relations
+from .report import as_dict, full_dict, full_report, text_report
 from .shinsal import find_shinsal
-from .solar_terms import BACKEND, solar_term_at
+from .solar_terms import BACKEND, all_terms, solar_term_at
 from .tenstars import Weights, element_profile, ten_god_of, ten_god_profile
 from .timeutil import PLACES, Place, TimeBasis
+from .yongsin import determine_yongsin
 
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 
 __all__ = [
     "AXES",
     "BACKEND",
     "CAREERS",
+    "SIGNALS",
     "Analysis",
     "Career",
     "CareerFit",
+    "DomainReading",
+    "Features",
     "FourPillars",
+    "GeomancyReading",
     "Pillar",
     "Place",
     "PLACES",
     "Reading",
     "TimeBasis",
+    "TimingHit",
     "Weights",
+    "all_domains",
+    "all_terms",
     "analyze",
     "as_dict",
+    "build_features",
     "build_saju",
+    "day_ganzhi",
+    "determine_yongsin",
     "element_profile",
+    "event_timing",
+    "find_relations",
     "find_shinsal",
+    "full_dict",
+    "full_report",
+    "luck_periods",
+    "month_table",
+    "nayin",
     "read",
+    "read_all",
+    "read_geomancy",
+    "site_limits",
     "solar_term_at",
     "ten_god_of",
     "ten_god_profile",
     "text_report",
+    "year_terms",
     "__version__",
 ]
 
 
 @dataclass
 class Reading:
-    """사주 · 분석 · 리포트를 한 번에 담은 결과."""
+    """사주 · 지표 · 영역별 해석 · 리포트를 한 번에 담은 결과.
+
+    `analysis` 와 `report` 는 공부·두뇌직업에 한정된 기존 결과이고,
+    `features` 와 `domains` 가 여덟 영역 전체의 입구다. 둘 다 들고 있는 이유는
+    기존 코드를 깨지 않기 위해서다.
+    """
 
     saju: FourPillars
+    features: Features
     analysis: Analysis
     report: str
+    _domains: list[DomainReading] | None = field(default=None, repr=False)
+
+    @property
+    def domains(self) -> list[DomainReading]:
+        """여덟 영역의 해석. 호출할 때마다 다시 계산하지 않도록 한 번만 만든다."""
+        if self._domains is None:
+            self._domains = read_all(self.features)
+        return self._domains
+
+    def domain(self, key: str) -> DomainReading:
+        """영역 하나를 이름으로 꺼낸다. 예: `reading.domain("결혼")`."""
+        only = read_all(self.features, only=[key])
+        return only[0]
+
+    @property
+    def full(self) -> str:
+        """여덟 영역 전체 리포트."""
+        return full_report(self.features)
+
+    @property
+    def geomancy(self) -> GeomancyReading:
+        """용신 기준 방위 친화성. 터를 보는 풍수가 아니다."""
+        return read_geomancy(self.features)
+
+    def timing(self, event: str, from_year: int, to_year: int) -> list[TimingHit]:
+        """사건 하나의 시기. 가능한 이름은 `SIGNALS` 에 있다."""
+        if event not in SIGNALS:
+            raise KeyError(
+                f"모르는 사건입니다: {event!r}. "
+                f"가능한 값: {', '.join(SIGNALS)}"
+            )
+        return event_timing(self.features, event, from_year, to_year)
 
     def to_dict(self) -> dict:
         return as_dict(self.analysis)
+
+    def to_full_dict(self) -> dict:
+        return full_dict(self.features)
 
 
 def read(
@@ -95,5 +185,11 @@ def read(
         birth, is_male=is_male, place=place, basis=basis,
         hour_known=hour_known, **kwargs,
     )
+    features = build_features(chart)
     result = analyze(chart)
-    return Reading(saju=chart, analysis=result, report=text_report(result))
+    return Reading(
+        saju=chart,
+        features=features,
+        analysis=result,
+        report=text_report(result),
+    )
