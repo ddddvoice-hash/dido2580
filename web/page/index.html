@@ -7,13 +7,16 @@
 /* 배치: 목판본을 펼친 모양 — 사주쌍변 테두리 안에 판심(어미)을 두고,
    명식은 네 기둥을 세로로 세워 시·일·월·연 순으로 오른쪽에서 왼쪽으로 읽는다. */
 :root {
-  --paper:      #e7dcc2;   /* 한지 */
-  --paper-in:   #efe7d3;   /* 판면 */
-  --paper-sunk: #ddd0b2;   /* 음각 */
-  --ink:        #241e17;   /* 먹 */
+  --page:       #0d2039;   /* 밤하늘 — 판 바깥 */
+  --paper:      #f6efdd;   /* 한지 — 판면 */
+  --paper-in:   #fffdf5;   /* 적어 넣는 자리 */
+  --paper-sunk: #ece1c6;   /* 음각 */
+  --ink:        #2b241b;   /* 먹 */
   --ink-soft:   #5c5143;   /* 묽은 먹 */
   --ink-faint:  #8d8068;
-  --rule:       #6f6450;   /* 계선 */
+  --rule:       #c9b88f;   /* 계선 */
+  --gold:       #d6b27a;   /* 금니 */
+  --green:      #1f4d3f;   /* 고른 자리 */
   --cinnabar:   #9c2b1f;   /* 주사 */
   --o-목:       #2d6a5c;   /* 청 */
   --o-화:       #a8372b;   /* 적 */
@@ -28,9 +31,9 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #171512; --paper-in: #1e1b17; --paper-sunk: #262219;
-    --ink: #e8dec5; --ink-soft: #b3a68c; --ink-faint: #857a66;
-    --rule: #6b6150; --cinnabar: #cf5f4b;
+    --page: #070e18; --paper: #16202e; --paper-in: #1d2938; --paper-sunk: #111a26;
+    --ink: #e7dec8; --ink-soft: #ab9f88; --ink-faint: #7e7463;
+    --rule: #3c4b60; --gold: #c9a56f; --green: #2d6a57; --cinnabar: #d8705c;
     --o-목: #5fae9b; --o-화: #d9705f; --o-토: #d0a444;
     --o-금: #b3ae95; --o-수: #7d93b5;
     --good: #5fae9b; --bad: #d9705f;
@@ -38,9 +41,9 @@
   }
 }
 :root[data-theme="dark"] {
-  --paper: #171512; --paper-in: #1e1b17; --paper-sunk: #262219;
-  --ink: #e8dec5; --ink-soft: #b3a68c; --ink-faint: #857a66;
-  --rule: #6b6150; --cinnabar: #cf5f4b;
+  --page: #070e18; --paper: #16202e; --paper-in: #1d2938; --paper-sunk: #111a26;
+  --ink: #e7dec8; --ink-soft: #ab9f88; --ink-faint: #7e7463;
+  --rule: #3c4b60; --gold: #c9a56f; --green: #2d6a57; --cinnabar: #d8705c;
   --o-목: #5fae9b; --o-화: #d9705f; --o-토: #d0a444;
   --o-금: #b3ae95; --o-수: #7d93b5;
   --good: #5fae9b; --bad: #d9705f;
@@ -49,13 +52,12 @@
 
 * { box-sizing: border-box; }
 body {
-  margin: 0; background: var(--paper); color: var(--ink);
+  margin: 0; background: var(--page); color: var(--ink);
   font-family: var(--f-body); font-weight: 400; font-size: 15px; line-height: 1.75;
   background-image:
-    repeating-linear-gradient(94deg, rgba(120,100,70,.035) 0 1px, transparent 1px 7px),
-    repeating-linear-gradient(176deg, rgba(120,100,70,.03) 0 1px, transparent 1px 11px),
-    radial-gradient(130% 80% at 15% 0%, rgba(160,135,95,.10), transparent 60%),
-    radial-gradient(120% 70% at 85% 100%, rgba(120,95,60,.08), transparent 60%);
+    repeating-linear-gradient(45deg, rgba(214,178,122,.045) 0 1px, transparent 1px 13px),
+    repeating-linear-gradient(-45deg, rgba(214,178,122,.045) 0 1px, transparent 1px 13px),
+    radial-gradient(120% 70% at 50% 0%, rgba(50,96,150,.26), transparent 62%);
   -webkit-text-size-adjust: 100%;
 }
 .wrap {
@@ -64,9 +66,18 @@ body {
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 1.6rem 3rem;
 }
-.book { border: 2px solid var(--rule); padding: 5px; }
-.leaf { border: 1px solid var(--rule); background: var(--paper-in); padding: 1.4rem 1.1rem 2rem; }
-@media (min-width: 40rem) { .leaf { padding: 2rem 2.2rem 2.6rem; } }
+.book, .leaf { border: 0; background: none; padding: 0; }
+
+/* 절마다 제 카드를 갖는다 — 종이 한 장을 펼친 것이 아니라, 포갠 낱장이다. */
+.leaf > section, #out > section {
+  background: var(--paper); border-radius: 16px; margin: 0 0 1.05rem;
+  padding: 1.35rem 1.15rem 1.6rem;
+  box-shadow: 0 2px 12px rgba(6,16,32,.26), 0 0 0 1px rgba(255,255,255,.05) inset;
+}
+@media (min-width: 40rem) { .leaf > section, #out > section { padding: 1.7rem 1.9rem 2rem; } }
+.leaf > section > h2, #out > section > h2 {
+  padding-bottom: .72rem; border-bottom: 1px solid var(--rule); margin-bottom: .95rem;
+}
 
 .plate { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
 .plate svg { display: block; width: 118px; height: auto; color: var(--rule); }
@@ -74,55 +85,53 @@ body {
 /* 머리그림 — 달빛 누각과 도사. 도사는 왼쪽 남색 판에 서 있으므로, 글씨는
    그 오른쪽 어두운 자리에 앉힌다. 좁은 화면에서는 글씨를 그림 밑으로 내린다 —
    겹쳐 두면 도사와 글씨가 서로를 가린다. */
-.banner { position: relative; margin: -1px -1px 0; overflow: hidden;
-  border-radius: 3px 3px 0 0; background: #0e2038; }
-.banner img { display: block; width: 100%; height: clamp(150px, 23vw, 244px);
+.banner { position: relative; border-radius: 16px; overflow: hidden; background: #0b1b30;
+  margin: 0 0 1.05rem; box-shadow: 0 3px 16px rgba(6,16,32,.4); }
+.banner img { display: block; width: 100%; height: clamp(196px, 27vw, 310px);
   object-fit: cover; object-position: 100% 50%; }
-.banner .cap { padding: 1rem clamp(1rem, 4vw, 2rem);
-  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
-  gap: .3rem; text-align: left; }
-.banner .cap .eyebrow { margin: 0; color: rgba(214,178,122,.95); font-size: .72rem;
-  letter-spacing: .34em; font-weight: 700; }
-.banner .cap h1 { margin: 0; color: #f4ecda; letter-spacing: .18em;
-  text-shadow: 0 2px 14px rgba(0,0,0,.6); }
-.banner .cap .sub { margin: 0; color: rgba(236,224,200,.8); letter-spacing: .26em;
-  font-size: .78rem; text-shadow: 0 1px 10px rgba(0,0,0,.55); }
-@media (min-width: 620px) {
-  .banner .cap { position: absolute; inset: 0; padding-left: 31%;
-    background: linear-gradient(100deg, rgba(8,18,33,0) 26%, rgba(8,18,33,.46) 34%,
-                                rgba(8,18,33,.5) 52%, rgba(8,18,33,0) 74%); }
+/* 금니 두 겹 — 사주쌍변을 둥근 테로 옮긴 것이다. */
+.banner::after { content: ""; position: absolute; inset: 9px; z-index: 2; pointer-events: none;
+  border: 1px solid rgba(214,178,122,.55); border-radius: 9px; }
+.banner::before { content: ""; position: absolute; inset: 13px; z-index: 2; pointer-events: none;
+  border: 1px solid rgba(214,178,122,.2); border-radius: 6px; }
+.banner .cap { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column;
+  justify-content: center; padding: 0 clamp(1.5rem, 4.6vw, 3rem); color: #f4ecd8;
+  background: linear-gradient(100deg, #0b1b30 0 20%, rgba(11,27,48,.88) 42%, rgba(11,27,48,0) 72%); }
+.banner .eyebrow { display: flex; align-items: center; gap: .7rem; margin: 0 0 .55rem;
+  font-size: clamp(.68rem, 1.9vw, .78rem); letter-spacing: .4em; color: var(--gold); }
+.banner .eyebrow i { flex: none; width: clamp(26px, 6vw, 70px); height: 1px;
+  background: var(--gold); opacity: .65; }
+.banner h1 { display: flex; align-items: center; gap: .75rem; margin: 0;
+  font-family: var(--f-display); font-weight: 700; letter-spacing: .06em; line-height: 1.08;
+  font-size: clamp(1.95rem, 6.6vw, 3.1rem); text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+.banner h1 em { flex: none; font-style: normal; font-weight: 700; color: #fff;
+  font-size: .25em; line-height: 1.2; letter-spacing: .06em; text-align: center;
+  background: var(--cinnabar); border-radius: 5px; padding: .4em .45em;
+  text-shadow: none; box-shadow: 0 1px 5px rgba(0,0,0,.4); }
+.banner .sub { margin: .8rem 0 0; line-height: 1.75; color: rgba(244,236,216,.92);
+  font-size: clamp(.87rem, 2.5vw, 1.02rem); text-shadow: 0 1px 7px rgba(0,0,0,.55); }
+@media (max-width: 560px) {
+  .banner img { object-position: 76% 50%; }
+  .banner .cap { background: linear-gradient(104deg, rgba(10,24,42,.96) 0 44%, rgba(10,24,42,.3) 88%); }
 }
-@media (max-width: 619px) {
-  .banner img { object-position: 24% 50%; }
-  .banner .cap { align-items: center; text-align: center; padding-bottom: 1.1rem; }
-  .banner .cap .eyebrow { letter-spacing: .26em; font-size: .66rem; }
-  .banner .cap .sub { letter-spacing: .2em; font-size: .72rem; }
-}
-}
-}
-h1 {
-  font-family: var(--f-display); font-weight: 700; margin: 0;
-  font-size: clamp(2rem, 9vw, 3.1rem); letter-spacing: .34em; text-indent: .34em;
-  line-height: 1.1; text-wrap: balance; text-align: center;
-}
-.sub { margin: 0; color: var(--ink-soft); font-size: .86rem; letter-spacing: .16em; text-align: center; }
-.rule-d { border: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); height: 3px; margin: 1.3rem 0 1.6rem; }
 
-section { margin-top: 2.2rem; }
+section { margin-top: 0; }
 h2 {
   font-family: var(--f-display); font-weight: 700; margin: 0 0 .2rem;
   font-size: 1.22rem; letter-spacing: .1em;
   display: flex; align-items: baseline; gap: .55rem; flex-wrap: wrap;
 }
-h2 .hj { font-size: .78em; color: var(--ink-faint); font-weight: 400; letter-spacing: .22em; }
-h2::before { content: ""; width: 7px; height: 7px; flex: none; align-self: center;
-  background: var(--cinnabar); transform: rotate(45deg); }
+h2 .hj { font-size: .74em; color: #a08a5e; font-weight: 400; letter-spacing: .22em; }
+h2::before { content: ""; width: 20px; height: 13px; flex: none; align-self: center;
+  border-radius: 50%; background: var(--cinnabar);
+  box-shadow: inset 0 0 0 2px var(--cinnabar), inset 0 0 0 4px var(--paper); }
 .lede { margin: 0 0 1rem; color: var(--ink-soft); font-size: .9rem; max-width: 62ch; }
 
 /* ── 쉽게 말하면 ────────────────────────────────────────────── */
 .plain {
   border-left: 3px solid var(--cinnabar); background: var(--paper-sunk);
-  padding: .6rem .8rem; margin: 0 0 1rem; font-size: .88rem; max-width: 66ch;
+  border-radius: 0 10px 10px 0; padding: .7rem .9rem; margin: 0 0 1rem;
+  font-size: .88rem; max-width: 66ch;
 }
 .plain b { font-family: var(--f-display); font-weight: 700; letter-spacing: .06em; }
 .plain .eg { display: block; margin-top: .3rem; color: var(--ink-soft); }
@@ -152,32 +161,32 @@ button.term:hover { background: color-mix(in srgb, var(--cinnabar) 12%, transpar
   padding: .15rem .5rem; cursor: pointer; border-radius: 0;
 }
 
-.form { background: var(--paper-sunk); border: 1px solid var(--rule); padding: 1.1rem; }
+.form { background: none; border: 0; padding: 0; }
 .grid { display: grid; gap: .85rem 1.1rem; grid-template-columns: 1fr; }
 @media (min-width: 34rem) { .grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 48rem) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
 .fld { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
-.fld > span { font-size: .78rem; letter-spacing: .12em; color: var(--ink-soft); }
+.fld > span { font-size: .83rem; letter-spacing: .02em; color: var(--ink); font-weight: 700; }
 input, select {
   font: inherit; font-size: .95rem; color: var(--ink); background: var(--paper-in);
-  border: 1px solid var(--rule); border-radius: 0; padding: .5rem .55rem; width: 100%;
+  border: 1px solid var(--rule); border-radius: 9px; padding: .62rem .7rem; width: 100%;
   font-variant-numeric: tabular-nums;
 }
 input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible {
   outline: 2px solid var(--cinnabar); outline-offset: 2px;
 }
-.radio { display: flex; border: 1px solid var(--rule); background: var(--paper-in); }
-.radio label { flex: 1; text-align: center; padding: .5rem .2rem; cursor: pointer; font-size: .95rem;
-  border-right: 1px solid var(--rule); }
-.radio label:last-child { border-right: 0; }
+.radio { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--rule);
+  border-radius: 11px; background: var(--paper-sunk); }
+.radio label { flex: 1; text-align: center; padding: .52rem .2rem; cursor: pointer;
+  font-size: .93rem; font-weight: 700; border-radius: 8px; }
 .radio input { position: absolute; opacity: 0; pointer-events: none; }
-.radio input:checked + span { color: var(--paper-in); }
-.radio label:has(input:checked) { background: var(--ink); }
+.radio input:checked + span { color: #f6efdd; }
+.radio label:has(input:checked) { background: var(--green); box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 .radio label:has(input:focus-visible) { outline: 2px solid var(--cinnabar); outline-offset: -2px; }
 .go { margin-top: 1.1rem; width: 100%; font-family: var(--f-display); font-weight: 700;
   font-size: 1.05rem; letter-spacing: .3em; text-indent: .3em; padding: .75rem 1rem;
-  color: var(--paper-in); background: var(--cinnabar); border: 1px solid var(--cinnabar);
-  border-radius: 0; cursor: pointer; }
+  color: #fdf8ec; background: var(--cinnabar); border: 1px solid var(--cinnabar);
+  border-radius: 11px; cursor: pointer; box-shadow: 0 2px 7px rgba(130,30,20,.3); }
 .go:hover { filter: brightness(1.08); }
 .go[disabled] { background: var(--ink-faint); border-color: var(--ink-faint); cursor: progress; }
 .note { margin: .7rem 0 0; font-size: .8rem; color: var(--ink-faint); }
@@ -185,7 +194,8 @@ input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-v
 .switch input { width: auto; accent-color: var(--cinnabar); }
 
 .mingsik { overflow-x: auto; }
-.cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--rule); min-width: 17rem; }
+.cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--rule);
+  border-radius: 10px; overflow: hidden; min-width: 17rem; }
 .cols.three { grid-template-columns: repeat(3, minmax(0, 1fr)); min-width: 13rem; }
 @media (min-width: 34rem) { .cols { min-width: 22rem; } .cols.three { min-width: 17rem; } }
 .col { border-right: 1px solid var(--rule); text-align: center; background: var(--paper-in); }
@@ -325,39 +335,54 @@ details.dom > summary::-webkit-details-marker { display: none; }
   gap: .55rem; align-items: end; margin-bottom: .7rem; }
 .pf .go { margin: 0; }
 
-/* 상담으로 이어가기 — 명식을 들고 다른 대화로 넘어가는 칸 */
+/* 상담 — 도사와 주고받는 자리. 묻는 쪽은 종이, 답하는 쪽은 남색 판이다. */
+.ask .sanshin { display: flex; gap: 1rem; align-items: center; background: #11243f;
+  color: #f0e7d4; border-radius: 14px; padding: 1.1rem 1.2rem; margin: .2rem 0 1.1rem; }
+.ask .sanshin img { width: 86px; height: 86px; border-radius: 50%; object-fit: cover;
+  object-position: 50% 26%; flex: none; box-shadow: 0 0 0 2px rgba(214,178,122,.45); }
+.ask .sanshin b { display: block; font-size: .74rem; letter-spacing: .28em;
+  color: rgba(214,178,122,.95); margin-bottom: .35rem; }
+.ask .sanshin p { margin: 0; font-size: .92rem; line-height: 1.8; }
 .ask .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .1rem 0 .7rem; }
 .ask .chips button { font: inherit; font-size: .84rem; color: var(--ink);
-  background: var(--paper-in); border: 1px solid var(--rule); border-radius: 2px;
-  padding: .35rem .7rem; cursor: pointer; }
-.ask .chips button:hover { background: var(--paper); border-color: var(--seal); }
+  background: var(--paper-in); border: 1px solid var(--rule); border-radius: 999px;
+  padding: .4rem .85rem; cursor: pointer; }
+.ask .chips button:hover { background: var(--paper); border-color: var(--cinnabar); }
 .ask textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: .92rem;
   line-height: 1.7; color: var(--ink); background: var(--paper-in);
-  border: 1px solid var(--rule); border-radius: 2px; padding: .6rem .7rem; resize: vertical; }
+  border: 1px solid var(--rule); border-radius: 10px; padding: .65rem .75rem; resize: vertical; }
 .ask #askq { min-height: 4.6rem; }
 .ask #askout { min-height: 12rem; font-size: .84rem; color: var(--ink-soft); }
-.ask .row { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem;
-  margin: .7rem 0 .5rem; }
-.ask .row label { display: flex; align-items: center; gap: .4rem; font-size: .88rem; }
-.ask .go { margin: 0; width: auto; font: inherit; font-weight: 700; color: var(--paper);
-  background: var(--seal); border: 0; border-radius: 2px; padding: .5rem 1.1rem;
-  cursor: pointer; margin-left: auto; }
-.ask .done { font-size: .86rem; color: var(--seal); font-weight: 700; }
-.ask .go.ghost { color: var(--ink); background: transparent; border: 1px solid var(--rule); }
-.ask .go[disabled] { opacity: .5; cursor: default; }
+.ask .row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .7rem 0 .2rem; }
 .ask .row .spacer { margin-left: auto; }
-#asklog { margin: 1rem 0 0; display: flex; flex-direction: column; gap: .9rem; }
-#asklog .turn { padding: .7rem .85rem; border-radius: 2px; font-size: .94rem; line-height: 1.85; }
-#asklog .turn.me { background: var(--paper-in); border: 1px solid var(--rule); }
-#asklog .turn.sin { background: #11243f; color: #f0e7d4; }
-#asklog .turn.sin p { margin: 0 0 .6rem; }
-#asklog .turn.sin p:last-child { margin: 0; }
-#asklog .who { display: block; font-size: .74rem; letter-spacing: .2em;
-  opacity: .62; margin-bottom: .35rem; font-weight: 700; }
-#asklog .turn.err { background: transparent; border: 1px dashed var(--seal); color: var(--seal); }
-.ask details { margin-top: 1rem; }
+.ask .go { margin: 0; width: auto; font: inherit; font-weight: 700; color: var(--paper);
+  background: var(--cinnabar); border: 0; border-radius: 10px; padding: .58rem 1.25rem;
+  cursor: pointer; letter-spacing: .12em; }
+.ask .go.ghost { color: var(--ink); background: transparent; border: 1px solid var(--rule); }
+.ask .go[disabled] { opacity: .55; cursor: progress; }
+.ask .done { font-size: .86rem; color: var(--cinnabar); font-weight: 700; }
+#asklog { margin: 1.2rem 0 0; display: flex; flex-direction: column; gap: 1rem; }
+#asklog .turn { font-size: .94rem; line-height: 1.85; }
+#asklog .turn.me { background: var(--paper-in); border: 1px solid var(--rule);
+  border-radius: 12px; padding: .75rem .9rem; margin-left: 2.6rem; }
+#asklog .turn.sin { display: flex; gap: .75rem; align-items: flex-start; }
+#asklog .face { width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
+  object-position: 50% 26%; flex: none; }
+#asklog .bub { flex: 1; min-width: 0; background: #11243f; color: #f0e7d4;
+  border-radius: 12px; padding: .8rem .95rem; }
+#asklog .bub p { margin: 0 0 .65rem; }
+#asklog .bub p:last-child { margin: 0; }
+#asklog .turn.err .bub { background: transparent; color: var(--cinnabar);
+  border: 1px dashed var(--cinnabar); }
+.ask details { margin-top: 1.2rem; }
 .ask summary { cursor: pointer; font-size: .88rem; color: var(--ink-soft); }
-@media (max-width: 460px) { .ask .go { margin-left: 0; width: 100%; } .ask .row .spacer { margin-left: 0; } }
+@media (max-width: 460px) {
+  .ask .sanshin { gap: .8rem; padding: .85rem; }
+  .ask .sanshin img { width: 66px; height: 66px; }
+  .ask .go { flex: 1; }
+  .ask .row .spacer { display: none; }
+  #asklog .turn.me { margin-left: 1.4rem; }
+}
 
 /* ── 말풀이 모음 ────────────────────────────────────────────── */
 .gloss { display: grid; gap: .1rem; }
@@ -389,12 +414,11 @@ details.dom > summary::-webkit-details-marker { display: none; }
   <header class="banner">
     <img src="banner.jpg" alt="달빛 아래 연못가 누각 — 소나무와 등롱, 날아가는 두루미" loading="eager" decoding="async">
     <div class="cap">
-      <p class="eyebrow">萬 歲 曆</p>
-      <h1>사주명식</h1>
-      <p class="sub">四 柱 命 式</p>
+      <p class="eyebrow"><span>만 세 력</span><i></i></p>
+      <h1>사주명식<em>四柱<br>命式</em></h1>
+      <p class="sub">태어난 날과 시각에 담긴<br>나의 네 기둥을 펼쳐봅니다.</p>
     </div>
   </header>
-  <hr class="rule-d">
 
   <section id="sec-form" style="margin-top:0">
     <h2>생년월일시 <span class="hj">生年月日時</span></h2>
@@ -1145,13 +1169,15 @@ details.dom > summary::-webkit-details-marker { display: none; }
 
     html.push('<section id="sec-ask" class="ask">' + h2("\uc0c1\ub2f4\uc73c\ub85c \uc774\uc5b4\uac00\uae30", "\u76f8\u8ac7")
       + plain("\uc0c1\ub2f4")
-      + '<p class="lede">\uc704\uae4c\uc9c0\uac00 \uc148\uc785\ub2c8\ub2e4. \uadf8\ub2e4\uc74c\uc740 \uc0ac\ub78c\uc758 \ubaab\uc774\ub77c, \uc5ec\uae30\uc5d0 \ubb3b\uace0 \uc2f6\uc740 \uac83\uc744 \uc801\uc73c\uc2dc\uba74 \uba85\uc2dd\uc744 \uacc1\uc5d0 \ub450\uace0 \ub2f5\ud569\ub2c8\ub2e4. \ub2f5\ud558\ub294 \uc790\ub9ac\uac00 \uc5f4\ub9ac\uc9c0 \uc54a\ub294 \uace3\uc5d0\uc11c\ub294 \uc544\ub798\uc5d0\uc11c \ubcf5\uc0ac\ud574 \ub2e4\ub978 \ub300\ud654\ucc3d\uc5d0 \ubd99\uc5ec\ub123\uc73c\uc2dc\uba74 \ub429\ub2c8\ub2e4. \uc801\uc740 \uae00\uc740 \ub2e4\ub978 \uacf3\uc5d0 \uc800\uc7a5\ub418\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.</p>'
+      + '<div class="sanshin"><img src="dosa.jpg" alt="\uc0b0\uc2e0\ub839" width="86" height="86">'
+      + '<div><b>\u5c71\u795e\u9748</b><p>\uadf8\uc800 \ub4e4\uc5b4\uc92c\uc73c\uba74 \ud558\ub294 \ub0a0\ub3c4 \uc788\uc9c0\uc694. '
+      + '\uba85\uc2dd\uc740 \uacc1\uc5d0 \ub450\uc5c8\uc73c\ub2c8, \ub9c8\uc74c\uc5d0 \ub0a8\uc740 \ud55c \uc7a5\uba74\ubd80\ud130 \ub4e4\ub824\uc8fc\uc2ed\uc2dc\uc624.</p></div></div>'
       + '<div class="chips">'
       + ["\uba85\uc2dd\uc744 \uc26c\uc6b4 \ub9d0\ub85c \ud480\uc5b4 \uc8fc\uc138\uc694", "\uace0\ub974\uae30 \uc5b4\ub824\uc6b4 \uc77c\uc774 \uc788\uc2b5\ub2c8\ub2e4",
          "\uadf8\ub0e5 \ub4e4\uc5b4\uc8fc\uc168\uc73c\uba74 \ud569\ub2c8\ub2e4", "\uc62c\ud574 \ubb34\uc5c7\ubd80\ud130 \uc190\ub300\uba74 \uc88b\uc744\uae4c\uc694"]
          .map(function (t) { return '<button type="button" data-q="' + esc(t) + '">' + esc(t) + "</button>"; }).join("")
       + "</div>"
-      + '<textarea id="askq" placeholder="\ubb3b\uace0 \uc2f6\uc740 \uac83\uc744 \uc801\uc73c\uc2ed\uc2dc\uc624."></textarea>'
+      + '<textarea id="askq" placeholder="\ub9c8\uc74c\uc5d0 \ub0a8\uc740 \uc77c\uc744 \uc801\uc73c\uc2ed\uc2dc\uc624."></textarea>'
       + '<div class="row"><span class="done" id="askdone" hidden>\ubcf5\uc0ac\ud588\uc2b5\ub2c8\ub2e4</span>'
       + '<span class="spacer"></span>'
       + '<button class="go ghost" id="askgo" type="button">\ubcf5\uc0ac\ud558\uae30</button>'
@@ -1270,14 +1296,21 @@ details.dom > summary::-webkit-details-marker { display: none; }
       legacy();
     });
 
-    function turn(cls, who) {
+    function turn(cls) {
       var d = document.createElement("div");
       d.className = "turn " + cls;
-      var h = document.createElement("span");
-      h.className = "who"; h.textContent = who;
-      d.appendChild(h);
-      var body = document.createElement("div");
-      d.appendChild(body);
+      var body;
+      if (cls === "me") {
+        body = d;
+      } else {
+        var face = document.createElement("img");
+        face.className = "face"; face.src = "dosa.jpg"; face.alt = "산신령";
+        face.width = 42; face.height = 42;
+        d.appendChild(face);
+        body = document.createElement("div");
+        body.className = "bub";
+        d.appendChild(body);
+      }
       log.appendChild(d);
       d.scrollIntoView({ block: "nearest" });
       return body;
@@ -1303,10 +1336,10 @@ details.dom > summary::-webkit-details-marker { display: none; }
       var text = q.value.trim();
       if (!text || !SAMPLE || askBtn.disabled) return;
       q.value = ""; build();
-      turn("me", "나").textContent = text;
+      turn("me").textContent = text;
       turns.push({ role: "user",
         content: (turns.length ? "" : ASK_HEAD + "\n\n" + summary + "\n\n") + text });
-      var body = turn("sin", "산신령");
+      var body = turn("sin");
       body.textContent = "…";
       askBtn.disabled = true; askBtn.textContent = "듣는 중";
       SAMPLE(turns.slice(), {
@@ -1316,7 +1349,7 @@ details.dom > summary::-webkit-details-marker { display: none; }
         paras(body, res.text);
         turns.push({ role: "assistant", content: res.text });
       }, function (err) {
-        body.parentNode.className = "turn err";
+        body.parentNode.className = "turn sin err";
         body.textContent = (err && err.code === "not_granted")
           ? "이 자리에서는 물어볼 수 없습니다. 아래 '붙여넣을 내용 보기'에서 복사해 다른 대화창에 넣어 보십시오."
           : "답을 받지 못했습니다" + (err && err.message ? " — " + err.message : "") + ".";
