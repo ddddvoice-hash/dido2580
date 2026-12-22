@@ -46,10 +46,23 @@ from datetime import datetime
 
 from .almanac import day_ganzhi, month_table, nayin, year_terms
 from .analysis import AXES, CAREERS, Analysis, Career, CareerFit, analyze
+from .compat import COUNTRIES, Country, CountryFit, PairCompat, country_fits, pair
 from .domains import DomainReading, all_domains, read_all
 from .features import Features, build_features
 from .fortune import SIGNALS, TimingHit, event_timing, luck_periods
 from .geomancy import GeomancyReading, read_geomancy, site_limits
+from .lunar import LunarDate, from_lunar, to_lunar
+from .narrative import (
+    Affinities,
+    Affinity,
+    EraReading,
+    Verdict,
+    YearReading,
+    affinities,
+    new_year,
+    overall,
+    read_eras,
+)
 from .pillars import FourPillars, Pillar, build_saju
 from .relations import find_relations
 from .report import as_dict, full_dict, full_report, text_report
@@ -57,54 +70,75 @@ from .shinsal import find_shinsal
 from .solar_terms import BACKEND, all_terms, solar_term_at
 from .tenstars import Weights, element_profile, ten_god_of, ten_god_profile
 from .timeutil import PLACES, Place, TimeBasis
+from .tojeong import Hexa, tojeong
 from .yongsin import determine_yongsin
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 
 __all__ = [
     "AXES",
+    "Affinities",
+    "Affinity",
+    "Analysis",
     "BACKEND",
     "CAREERS",
-    "SIGNALS",
-    "Analysis",
+    "COUNTRIES",
     "Career",
     "CareerFit",
+    "Country",
+    "CountryFit",
     "DomainReading",
+    "EraReading",
     "Features",
     "FourPillars",
     "GeomancyReading",
+    "Hexa",
+    "LunarDate",
+    "PLACES",
+    "PairCompat",
     "Pillar",
     "Place",
-    "PLACES",
     "Reading",
+    "SIGNALS",
     "TimeBasis",
     "TimingHit",
+    "Verdict",
     "Weights",
+    "YearReading",
+    "affinities",
     "all_domains",
     "all_terms",
     "analyze",
     "as_dict",
     "build_features",
     "build_saju",
+    "country_fits",
     "day_ganzhi",
     "determine_yongsin",
     "element_profile",
     "event_timing",
     "find_relations",
     "find_shinsal",
+    "from_lunar",
     "full_dict",
     "full_report",
     "luck_periods",
     "month_table",
     "nayin",
+    "new_year",
+    "overall",
+    "pair",
     "read",
     "read_all",
+    "read_eras",
     "read_geomancy",
     "site_limits",
     "solar_term_at",
     "ten_god_of",
     "ten_god_profile",
     "text_report",
+    "to_lunar",
+    "tojeong",
     "year_terms",
     "__version__",
 ]
@@ -155,6 +189,40 @@ class Reading:
                 f"가능한 값: {', '.join(SIGNALS)}"
             )
         return event_timing(self.features, event, from_year, to_year)
+
+    @property
+    def verdict(self) -> Verdict:
+        """총평 — 여덟 영역을 가로질러 한 번에 적은 것."""
+        return overall(self.features, domains=self.domains)
+
+    @property
+    def eras(self) -> list[EraReading]:
+        """지나온 대운을 한 칸씩. 풀이가 맞는지 과거로 검증하는 자리다."""
+        return read_eras(self.features)
+
+    def year(self, year: int) -> YearReading:
+        """한 해의 운세. 열두 달까지 함께 나온다."""
+        return new_year(self.features, year)
+
+    @property
+    def affinities(self) -> Affinities:
+        """가까이할 것과 멀리할 것."""
+        return affinities(self.features)
+
+    def tojeong(self, year: int) -> Hexa:
+        """그 해의 토정비결 괘. 사주와는 다른 책이고 음력 생일로 뽑는다."""
+        wall = self.saju.time_info.wall
+        return tojeong(wall.date(), year)
+
+    @property
+    def countries(self) -> list[CountryFit]:
+        """나라별로 기운이 맞는 정도. 그 나라 사람의 사주를 본 것은 아니다."""
+        return country_fits(self.features)
+
+    def compat(self, other: "Reading | Features") -> PairCompat:
+        """다른 사람과의 궁합. `Reading` 이나 `Features` 어느 쪽이든 받는다."""
+        them = other.features if isinstance(other, Reading) else other
+        return pair(self.features, them)
 
     def to_dict(self) -> dict:
         return as_dict(self.analysis)

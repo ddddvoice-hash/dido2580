@@ -55,4 +55,16 @@ def josa(word: str, particle: str) -> str:
     if particle not in _PAIRS:
         return word + particle
     with_final, without_final = _PAIRS[particle]
-    return word + (with_final if has_final(word) else without_final)
+    final = has_final(word)
+    # '으로/로'만 예외다. 받침이 ㄹ이면 '서울으로'가 아니라 '서울로'로 적는다.
+    if final and particle in ("으로", "로") and word and _final_is_rieul(word[-1]):
+        final = False
+    return word + (with_final if final else without_final)
+
+
+def _final_is_rieul(ch: str) -> bool:
+    """마지막 글자의 받침이 ㄹ인가."""
+    code = ord(ch)
+    if not _HANGUL_START <= code <= _HANGUL_END:
+        return False
+    return (code - _HANGUL_START) % 28 == 8          # 종성 ㄹ

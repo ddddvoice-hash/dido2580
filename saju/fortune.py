@@ -42,6 +42,7 @@ from .tenstars import ten_god_of
 __all__ = [
     "RELATION_HANJA",
     "relation_label",
+    "branch_relation",
     "Period",
     "EventSignal",
     "TimingHit",
@@ -77,8 +78,12 @@ def relation_label(relation: str | None) -> str:
     return RELATION_HANJA.get(relation, relation)
 
 
-def _branch_relation(a: str, b: str) -> str | None:
-    """두 지지 사이의 관계를 한 단어로. 가장 센 것 하나만 돌려준다."""
+def branch_relation(a: str, b: str) -> str | None:
+    """두 지지 사이의 관계를 한 단어로. 가장 센 것 하나만 돌려준다.
+
+    여럿이 겹치면 센 것 하나만 쓴다. 충과 합이 동시에 걸리는 자리를 둘 다
+    적으면 읽는 쪽이 판단할 수 없기 때문이다.
+    """
     pair = frozenset((a, b))
     if a == b and a in SELF_PUNISH:
         return "형"
@@ -153,8 +158,8 @@ def _make_period(
         pillar=pillar,
         stem_god=ten_god_of(dm, pillar.stem),
         branch_god=ten_god_of(dm, main_hidden),
-        day_branch_relation=_branch_relation(pillar.branch, saju.day.branch),
-        month_branch_relation=_branch_relation(pillar.branch, saju.month.branch),
+        day_branch_relation=branch_relation(pillar.branch, saju.day.branch),
+        month_branch_relation=branch_relation(pillar.branch, saju.month.branch),
         is_dohwa=dohwa,
         is_yeokma=yeokma,
         start_age=start_age,
