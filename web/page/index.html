@@ -175,11 +175,12 @@ input, select {
 input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible {
   outline: 2px solid var(--cinnabar); outline-offset: 2px;
 }
-.radio { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--rule);
-  border-radius: 11px; background: var(--paper-sunk); }
+.radio { position: relative; display: flex; gap: 3px; padding: 3px;
+  border: 1px solid var(--rule); border-radius: 11px; background: var(--paper-sunk); }
 .radio label { flex: 1; text-align: center; padding: .52rem .2rem; cursor: pointer;
   font-size: .93rem; font-weight: 700; border-radius: 8px; }
-.radio input { position: absolute; opacity: 0; pointer-events: none; }
+.radio input { position: absolute; width: 1px; height: 1px; margin: 0;
+  opacity: 0; pointer-events: none; }
 .radio input:checked + span { color: #f6efdd; }
 .radio label:has(input:checked) { background: var(--green); box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 .radio label:has(input:focus-visible) { outline: 2px solid var(--cinnabar); outline-offset: -2px; }
