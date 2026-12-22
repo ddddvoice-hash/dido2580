@@ -7,18 +7,22 @@
 from __future__ import annotations
 
 from typing import Any
+from unicodedata import east_asian_width
 
 from datetime import datetime
 
 from . import constants as K
 from .analysis import AXES, Analysis
+from .compat import country_fits, pair
 from .domains import DomainReading, read_all
 from .features import ELEMENT_BASELINE, Features
 from .fortune import SIGNALS, event_timing, luck_periods, relation_label
 from .geomancy import read_geomancy
+from .narrative import affinities, new_year, overall, read_eras
 from .pillars import FourPillars
+from .tojeong import tojeong
 
-__all__ = ["text_report", "as_dict", "full_report", "full_dict"]
+__all__ = ["text_report", "as_dict", "full_report", "full_dict", "life_report"]
 
 _RULE = "─" * 64
 
@@ -402,13 +406,30 @@ def _domain_section(reading: DomainReading) -> list[str]:
     return out
 
 
+def _columns(text: str) -> int:
+    """터미널에서 차지하는 칸 수. 한글과 한자는 두 칸을 먹는다."""
+    return sum(2 if east_asian_width(ch) in ("W", "F") else 1 for ch in text)
+
+
 def _wrap(text: str, width: int) -> list[str]:
-    """한글 기준으로 적당히 접는다. 공백에서만 끊는다."""
-    words = text.split(" ")
+    """`width` 칸에 맞추어 접는다. 글자 수가 아니라 칸 수로 센다.
+
+    한글 한 글자는 두 칸이라, 글자 수로 세면 접은 줄이 괘선을 넘어간다.
+    띄어쓰기에서 끊되, 한 낱말이 그 자체로 폭을 넘으면 글자에서 끊는다.
+    """
     lines: list[str] = []
     current = ""
-    for word in words:
-        if current and len(current) + 1 + len(word) > width:
+    for word in text.split(" "):
+        while _columns(word) > width:                # 끊을 데 없이 긴 낱말
+            cut = len(word)
+            while cut > 1 and _columns(word[:cut]) > width:
+                cut -= 1
+            if current:
+                lines.append(current)
+                current = ""
+            lines.append(word[:cut])
+            word = word[cut:]
+        if current and _columns(current) + 1 + _columns(word) > width:
             lines.append(current)
             current = word
         else:
@@ -608,3 +629,214 @@ def full_dict(
                 "geomancy.site_limits() 를 참고하십시오.",
     }
     return out
+
+
+# --------------------------------------------------------------------------
+# 총평 · 지나온 대운 · 신년운세 · 가까이할 것 · 토정비결 · 국가별 궁합
+# --------------------------------------------------------------------------
+
+def _verdict_section(f: Features) -> list[str]:
+    """총평 — 여덟 영역을 가로질러 한 번에 적은 것."""
+    v = overall(f)
+    out = [_header("■ 총평")]
+    out.append(f"  {v.headline}")
+    out.append("")
+    out += [f"  {line}" for line in _wrap(v.summary, 62)]
+    out.append("")
+    for line in v.nature:
+        out += [f"  · {s}" if i == 0 else f"    {s}"
+                for i, s in enumerate(_wrap(line, 60))]
+    out.append("")
+    out.append("  [받쳐 주는 쪽]")
+    for item in v.strengths:
+        out += [f"    · {s}" if i == 0 else f"      {s}"
+                for i, s in enumerate(_wrap(f"{item.label} — {item.text}", 56))]
+    if v.cautions:
+        out.append("  [조심할 쪽]")
+        for item in v.cautions:
+            out += [f"    · {s}" if i == 0 else f"      {s}"
+                    for i, s in enumerate(_wrap(f"{item.label} — {item.text}", 56))]
+    out.append("")
+    out += [f"  {s}" for s in _wrap(v.arc, 62)]
+    out.append("")
+    out += [f"  {s}" for s in _wrap(v.closing, 62)]
+    return out
+
+
+def _eras_section(f: Features) -> list[str]:
+    """지나온 대운 — 풀이가 맞는지 과거로 맞대어 보는 자리."""
+    out = [_header("■ 지나온 대운")]
+    out.append("  앞일보다 지난 일로 먼저 맞대어 보십시오. 지나온 칸이 실제와")
+    out.append("  맞지 않으면 앞 칸도 그만큼 덜 믿을 것입니다.")
+    for era in read_eras(f):
+        out.append("")
+        out.append(f"  [{era.when}] {era.start_age:.0f}세 {era.period.ganzhi}  "
+                   f"{era.from_year}~{era.to_year}  "
+                   f"{era.tag} · {era.score:.0f} ({era.grade})")
+        out += [f"    {s}" for s in _wrap(era.text, 58)]
+        if era.marks:
+            out.append(f"    표식: {', '.join(era.marks)}")
+        if era.hits:
+            # 접으면 '결혼 / 2020년' 처럼 한 신호가 두 줄로 갈라진다. 한 줄에 하나씩.
+            out.append("    가장 센 신호")
+            for event, year, grade in era.hits:
+                out.append(f"      {event} {year}년 ({grade})")
+    return out
+
+
+def _affinity_section(f: Features) -> list[str]:
+    """가까이할 것과 멀리할 것."""
+    a = affinities(f)
+    out = [_header("■ 가까이할 것")]
+    for item in a.near:
+        out += [f"  [{item.kind}] {s}" if i == 0 else f"       {s}"
+                for i, s in enumerate(_wrap(f"{item.item} — {item.why}", 52))]
+    out.append(_header("■ 멀리할 것"))
+    for item in a.far:
+        out += [f"  [{item.kind}] {s}" if i == 0 else f"       {s}"
+                for i, s in enumerate(_wrap(f"{item.item} — {item.why}", 52))]
+    out.append("")
+    out += [f"  {s}" for s in _wrap(a.note, 62)]
+    return out
+
+
+def _year_section(f: Features, year: int) -> list[str]:
+    """한 해의 운세와 열두 달."""
+    y = new_year(f, year)
+    out = [_header(f"■ {year}년 운세 — {y.ganzhi}({y.zodiac})")]
+    out.append(f"  {y.headline}")
+    out.append("")
+    out += [f"  {s}" for s in _wrap(y.body, 62)]
+    out.append("")
+    out.append("  [달별 흐름]  절기로 나눈 달입니다. 양력 달과 다릅니다.")
+    for month in y.months:
+        out.append(f"    {month.label:<18} {month.ganzhi}  "
+                   f"{month.score:5.1f} {month.grade}")
+    out.append("")
+    out.append("    좋은 달: " + ", ".join(m.label for m in y.best_months))
+    out.append("    고된 달: " + ", ".join(m.label for m in y.hard_months))
+    if y.events:
+        out.append("")
+        out.append("  [사건 신호]")
+        for event, hit_year, grade, reasons in y.events:
+            line = (f"{event} {hit_year}년 ({grade})"
+                    + (f" — {', '.join(reasons[:2])}" if reasons else ""))
+            out += [f"    {s}" if i == 0 else f"      {s}"
+                    for i, s in enumerate(_wrap(line, 56))]
+    out.append("")
+    out.append("  [할 것]")
+    for line in y.do:
+        out += [f"    · {s}" if i == 0 else f"      {s}"
+                for i, s in enumerate(_wrap(line, 56))]
+    out.append("  [덜 할 것]")
+    for line in y.dont:
+        out += [f"    · {s}" if i == 0 else f"      {s}"
+                for i, s in enumerate(_wrap(line, 56))]
+    return out
+
+
+def _tojeong_section(birth: datetime, year: int) -> list[str]:
+    """토정비결 — 사주와는 다른 책이고 음력 생일로 뽑는다."""
+    h = tojeong(birth.date(), year)
+    out = [_header(f"■ {year}년 토정비결 — 제{h.number}괘 {h.trigram}")]
+    out.append(f"  음력 {h.birth_lunar.month}월 "
+               f"{'(윤달) ' if h.birth_lunar.is_leap else ''}{h.birth_lunar.day}일생, "
+               f"세는나이 {h.korean_age}세")
+    out.append("")
+    for line in h.verse:
+        out += [f"  · {s}" if i == 0 else f"    {s}"
+                for i, s in enumerate(_wrap(line, 60))]
+    out.append("")
+    out.append("  [괘를 뽑은 셈]")
+    for line in h.workings:
+        out += [f"    {s}" if i == 0 else f"      {s}"
+                for i, s in enumerate(_wrap(line, 56))]
+    out.append("")
+    out += [f"  {s}" for s in _wrap(h.note, 62)]
+    return out
+
+
+def _country_section(f: Features, top: int = 8) -> list[str]:
+    """국가별 외국 인연."""
+    fits = country_fits(f)
+    out = [_header("■ 국가별 외국 인연")]
+    out.append("  나라마다 붙인 오행은 서울에서 본 방위와 풍토를 옮긴 것입니다.")
+    out.append("  그 나라 사람의 사주를 본 것이 아닙니다 — 궁합의 본체는 늘")
+    out.append("  두 사람의 명식이고, 이 표는 땅의 기운을 가늠하는 눈금입니다.")
+    out.append("")
+    out.append("  [잘 맞는 쪽]")
+    for fit in fits[:top]:
+        out.append(f"    {fit.score:5.1f} {fit.grade:<5} {fit.country.name}  "
+                   f"({fit.country.direction}·{'·'.join(fit.country.elements)})")
+        out += [f"           {s}" for s in _wrap(fit.reasons[0], 50)]
+    out.append("")
+    out.append("  [덜 맞는 쪽]")
+    for fit in reversed(fits[-4:]):
+        out.append(f"    {fit.score:5.1f} {fit.grade:<5} {fit.country.name}  "
+                   f"({fit.country.direction}·{'·'.join(fit.country.elements)})")
+        out += [f"           {s}" for s in _wrap(fit.reasons[0], 50)]
+    splits = [c for c in fits if c.country.split]
+    if splits:
+        out.append("")
+        out.append("  [보는 눈이 갈리는 나라]")
+        for fit in splits:
+            out += [f"    {fit.country.name}: {s}" if i == 0 else f"      {s}"
+                    for i, s in enumerate(_wrap(fit.country.split, 52))]
+    return out
+
+
+def _pair_section(one: Features, two: Features) -> list[str]:
+    """두 사람의 궁합."""
+    result = pair(one, two)
+    out = [_header("■ 두 사람의 궁합")]
+    out.append(f"  {result.headline}")
+    out.append("")
+    for finding in result.findings:
+        out += [f"  {finding.mark} {s}" if i == 0 else f"    {s}"
+                for i, s in enumerate(_wrap(f"{finding.label} — {finding.text}", 56))]
+    out.append("")
+    for line in result.advice:
+        out += [f"  → {s}" if i == 0 else f"    {s}"
+                for i, s in enumerate(_wrap(line, 58))]
+    return out
+
+
+def life_report(
+    f: Features,
+    year: int | None = None,
+    sections: list[str] | None = None,
+    other: Features | None = None,
+) -> str:
+    """총평부터 토정비결까지 — 영역별 리포트 바깥의 층을 한데 모은 글.
+
+    Args:
+        f: `build_features` 가 만든 공용 지표.
+        year: 신년운세와 토정비결을 볼 해. 기본값은 내년.
+        sections: 볼 꼭지만 고를 때. 총평·대운·가까이·신년·토정·국가·궁합.
+        other: 궁합을 볼 상대의 지표.
+    """
+    year = year or datetime.now().year + 1
+    want = set(sections or ["총평", "대운", "가까이", "신년", "토정", "국가"])
+    out: list[str] = ["사주팔자 총평과 한 해", "=" * 64]
+    if "총평" in want:
+        out += _verdict_section(f)
+    if "대운" in want:
+        out += _eras_section(f)
+    if "가까이" in want:
+        out += _affinity_section(f)
+    if "신년" in want:
+        out += _year_section(f, year)
+    if "토정" in want:
+        out += _tojeong_section(f.saju.time_info.wall, year)
+    if "국가" in want:
+        out += _country_section(f)
+    if other is not None:
+        out += _pair_section(f, other)
+    out.append("")
+    out.append(_RULE)
+    if "토정" in want:
+        out.append("  토정비결은 사주와 다른 책입니다. 한쪽이 좋다 하고 다른 쪽이")
+        out.append("  나쁘다 해도 모순이 아니라, 서로 다른 자를 댄 것입니다.")
+    else:
+        out.append("  성향과 압력을 읽은 것이지 일어날 일을 정한 것이 아닙니다.")
+    return "\n".join(out)

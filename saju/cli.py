@@ -19,8 +19,8 @@ from .almanac import month_table
 from .analysis import analyze
 from .domains import all_domains
 from .features import build_features
-from .pillars import build_saju
-from .report import as_dict, full_dict, full_report, text_report
+from .pillars import FourPillars, build_saju
+from .report import as_dict, full_dict, full_report, life_report, text_report
 from .solar_terms import BACKEND
 from .timeutil import PLACES, TimeBasis
 
@@ -45,6 +45,23 @@ def _parse_birth(date_str: str, time_str: str | None) -> datetime:
         except ValueError:
             continue
     raise SystemExit(f"시각 형식이 잘못됐습니다: {time_str!r} (예: 10:30)")
+
+
+def _parse_pair(spec: str) -> FourPillars:
+    """궁합 상대의 명식을 만든다. "1992-11-03 21:10 여" 꼴을 받는다."""
+    parts = spec.replace(",", " ").split()
+    if not parts:
+        raise SystemExit("--pair 에 상대의 생년월일을 적어 주십시오")
+    sex = "남"
+    if parts[-1] in ("남", "여", "m", "f", "M", "F"):
+        sex = "여" if parts[-1] in ("여", "f", "F") else "남"
+        parts = parts[:-1]
+    date_str, time_str = parts[0], (parts[1] if len(parts) > 1 else None)
+    return build_saju(
+        _parse_birth(date_str, time_str),
+        is_male=sex == "남",
+        hour_known=time_str is not None,
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -95,6 +112,24 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--almanac", metavar="YYYY-MM",
         help="만세력 한 달치를 찍고 끝냅니다 (생년월일 인자 불필요)",
+    )
+    p.add_argument(
+        "--life", "-L", action="store_true",
+        help="총평 · 지나온 대운 · 가까이할 것과 멀리할 것 · 신년운세 · "
+             "토정비결 · 국가별 외국 인연",
+    )
+    p.add_argument(
+        "--sections", nargs="+", metavar="꼭지",
+        choices=["총평", "대운", "가까이", "신년", "토정", "국가"],
+        help="--life 에서 볼 꼭지만 고릅니다",
+    )
+    p.add_argument(
+        "--year", type=int, default=None,
+        help="신년운세와 토정비결을 볼 해 (기본: 내년)",
+    )
+    p.add_argument(
+        "--pair", metavar="상대",
+        help="두 사람 궁합 — \"1992-11-03 21:10 여\" 꼴로 상대의 생년월일시와 성별",
     )
     p.add_argument("--json", action="store_true", help="JSON 으로 출력")
     p.add_argument("--version", action="version", version="saju 1.0")
@@ -170,6 +205,18 @@ def main(argv: list[str] | None = None) -> int:
         json.dump(payload, sys.stdout, ensure_ascii=False, indent=2)
         sys.stdout.write("\n")
         return 0
+
+    if args.life or args.sections or args.pair:
+        other = None
+        if args.pair:
+            other = build_features(_parse_pair(args.pair))
+        print(life_report(
+            build_features(saju), year=args.year,
+            sections=args.sections, other=other,
+        ))
+        if not (args.full or args.only):
+            return 0
+        print()
 
     if full:
         print(full_report(

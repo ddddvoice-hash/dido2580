@@ -82,8 +82,10 @@ def test_full_report_contains_every_section():
         "지리 · 방위", "풍수를 보려면",
     ):
         assert section in text, f"'{section}' 절이 빠졌다"
-    # 풍수를 사주로 본다고 오독되지 않도록 경고가 반드시 들어간다
-    assert "사주만으로는 특정 집·땅" in text
+    # 풍수를 사주로 본다고 오독되지 않도록 경고가 반드시 들어간다.
+    # 줄을 접는 폭에 따라 문구가 두 줄로 갈릴 수 있으니 공백을 걷고 본다.
+    flat = " ".join(text.split())
+    assert "사주만으로는 특정 집·땅" in flat
 
 
 def test_full_report_with_only_skips_timing_and_direction():

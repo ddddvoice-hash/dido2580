@@ -221,3 +221,48 @@ def test_빠진_오행은_가까이할_일로_올라온다():
     for element in chart.elements.missing:
         assert any(element in x.why for x in a.near if x.kind == "일"), \
             f"빠진 오행 {element}이 권유에 없습니다"
+
+
+# --------------------------------------------------------------------------
+# 글로 찍었을 때
+# --------------------------------------------------------------------------
+
+def test_리포트가_괘선_안에_들어온다(chart):
+    """`_wrap` 이 글자 수로 접으면 한글 줄이 괘선을 두 배로 넘어간다."""
+    from unicodedata import east_asian_width
+
+    from saju.report import life_report
+
+    def columns(text: str) -> int:
+        return sum(2 if east_asian_width(ch) in ("W", "F") else 1 for ch in text)
+
+    over = [line for line in life_report(chart, 2027).splitlines() if columns(line) > 70]
+    assert not over, f"70칸을 넘는 줄: {over[:3]}"
+
+
+def test_리포트의_꼭지를_골라_볼_수_있다(chart):
+    from saju.report import life_report
+
+    only = life_report(chart, 2027, sections=["토정"])
+    assert "■ 2027년 토정비결" in only
+    assert "■ 총평" not in only          # 글머리 제목에도 '총평'이 들어가므로 절 표시로 본다
+    assert "■ 국가별 외국 인연" not in only
+
+
+def test_궁합을_붙이면_함께_찍힌다():
+    from saju.report import life_report
+
+    one, two = features_of(*CHARTS[0]), features_of(*CHARTS[1])
+    out = life_report(one, 2027, sections=["총평"], other=two)
+    assert "두 사람의 궁합" in out
+    assert one.saju.day_master in out and two.saju.day_master in out
+
+
+def test_리포트에_빈_자리가_남지_않는다(chart):
+    from saju.report import life_report
+
+    out = life_report(chart, 2027)
+    assert "None" not in out
+    for marker in ("■ 총평", "■ 지나온 대운", "■ 가까이할 것", "■ 멀리할 것",
+                   "■ 2027년 운세", "■ 2027년 토정비결", "■ 국가별 외국 인연"):
+        assert marker in out, f"{marker} 꼭지가 없습니다"

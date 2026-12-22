@@ -237,24 +237,26 @@ def pair(one: Features, two: Features) -> PairCompat:
                                 "비슷해 편하지만 새로울 것이 적습니다.", "약", None))
 
     # ③ 용신을 서로 들고 있는가
-    for me, you, my_y, label in ((one, two, y1, "앞사람"), (two, one, y2, "뒷사람")):
+    # '앞사람/뒷사람'보다 일간으로 부르는 쪽이 누구 이야기인지 분명하다.
+    for _me, you, my_y, label in ((one, two, y1, f"{dm1} 일간 쪽"),
+                                 (two, one, y2, f"{dm2} 일간 쪽")):
         have = you.elements.percent.get(my_y.primary, 0.0)
         if have >= 25:
             raw += 0.6
-            findings.append(Finding(f"{label}의 용신을 상대가 가짐",
-                                    f"{label}에게 필요한 {my_y.primary} 기운을 상대가 "
+            findings.append(Finding(f"{label} 용신을 상대가 가짐",
+                                    f"{label}에 필요한 {my_y.primary} 기운을 상대가 "
                                     f"{have:.0f}% 들고 있습니다. 곁에 있는 것만으로 "
                                     "채워지는 쪽입니다.", "강", True))
         elif have <= 5:
             raw -= 0.2
-            findings.append(Finding(f"{label}의 용신이 상대에게 없음",
-                                    f"{label}에게 필요한 {my_y.primary} 기운이 상대에게 "
+            findings.append(Finding(f"{label} 용신이 상대에게 없음",
+                                    f"{label}에 필요한 {my_y.primary} 기운이 상대에게 "
                                     f"{have:.0f}%뿐입니다. 서로 채워 주기보다 각자 "
                                     "채워야 하는 사이입니다.", "약", False))
         for bad in my_y.avoid:
             if you.elements.percent.get(bad, 0.0) >= 35:
                 raw -= 0.5
-                findings.append(Finding(f"{label}의 기신이 상대에게 두터움",
+                findings.append(Finding(f"{label} 기신이 상대에게 두터움",
                                         f"{label}이 피해야 할 {bad} 기운을 상대가 "
                                         f"{you.elements.percent[bad]:.0f}%로 많이 "
                                         "들고 있습니다. 오래 붙어 있으면 피로해지기 쉽습니다.",

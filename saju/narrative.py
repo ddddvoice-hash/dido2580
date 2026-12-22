@@ -288,9 +288,6 @@ def read_eras(
             marks.append("도화가 동함 — 사람이 모이고 눈에 띄는 결")
         if period.is_yeokma:
             marks.append("역마가 동함 — 옮기고 떠나는 결")
-        if hits:
-            marks.append("가장 센 신호: "
-                         + " · ".join(f"{e} {y}년({g})" for e, y, g in hits))
 
         out.append(EraReading(
             period=period, when=when, start_age=start, from_year=y0, to_year=y1,
