@@ -1179,8 +1179,8 @@ details.dom > summary::-webkit-details-marker { display: none; }
       + '<textarea id="askq" placeholder="\ub9c8\uc74c\uc5d0 \ub0a8\uc740 \uc77c\uc744 \uc801\uc73c\uc2ed\uc2dc\uc624."></textarea>'
       + '<div class="row"><span class="done" id="askdone" hidden>\ubcf5\uc0ac\ud588\uc2b5\ub2c8\ub2e4</span>'
       + '<span class="spacer"></span>'
-      + '<button class="go ghost" id="askgo" type="button">\ubcf5\uc0ac\ud558\uae30</button>'
-      + '<button class="go" id="askask" type="button" hidden>\ubb3c\uc5b4\ubcf4\uae30</button></div>'
+      + '<button class="go" id="askask" type="button" disabled>\uc5ec\ucabc\ubcf4\uae30</button></div>'
+      + '<p class="note" id="asknote" hidden></p>'
       + '<details><summary>\ubd99\uc5ec\ub123\uc744 \ub0b4\uc6a9 \ubcf4\uae30 \u2014 \ub2e4\ub978 \ub300\ud654\ucc3d\uc73c\ub85c \uac00\uc838\uac08 \ub54c</summary>'
       + '<div class="row"><label><input type="checkbox" id="askinc" checked> \uba85\uc2dd \uc694\uc57d \ud568\uaed8 \ubcf5\uc0ac</label></div>'
       + '<textarea id="askout" readonly aria-label="\ubcf5\uc0ac\ub420 \ub0b4\uc6a9"></textarea></details></section>');
@@ -1269,7 +1269,7 @@ details.dom > summary::-webkit-details-marker { display: none; }
     }
     q.addEventListener("input", build);
     q.addEventListener("keydown", function (e) {
-      if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && !askBtn.hidden) {
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && CAN_ASK) {
         e.preventDefault(); askBtn.click();
       }
     });
@@ -1295,7 +1295,7 @@ details.dom > summary::-webkit-details-marker { display: none; }
     }
     setChips(CHIPS_FIRST);
 
-    $("askgo").addEventListener("click", function () {
+    function copyOut() {
       build();
       if (!outBox.value) { q.focus(); return; }
       var shown = function () { done.hidden = false; };
@@ -1312,7 +1312,7 @@ details.dom > summary::-webkit-details-marker { display: none; }
         }
       } catch (e) { /* 아래로 */ }
       legacy();
-    });
+    }
 
     function turn(cls) {
       var d = document.createElement("div");
@@ -1344,15 +1344,28 @@ details.dom > summary::-webkit-details-marker { display: none; }
       if (!el.childNodes.length) el.textContent = text;
     }
 
-    function enable() {
-      if (!SAMPLE) return;
-      askBtn.hidden = false;
+    /* 단추는 하나다. 여쭐 수 있는 자리에서는 「여쭤보기」, 그 자리가 열리지
+       않는 곳에서는 「복사하기」가 된다. 어느 쪽이든 길이 막히지는 않는다. */
+    var CAN_ASK = false;
+    function settle() {
+      CAN_ASK = !!SAMPLE;
+      askBtn.disabled = false;
+      askBtn.textContent = CAN_ASK ? "여쭤보기" : "복사하기";
+      if (!CAN_ASK) {
+        var n = $("asknote");
+        n.textContent = "이 자리에서는 바로 여쭙지 못합니다. 복사해 다른 대화창에 붙여넣으십시오.";
+        n.hidden = false;
+      }
     }
-    if (SAMPLE) enable(); else SAMPLE_WAIT.push(enable);
+    if (typeof claude === "undefined" || !claude || typeof claude.use !== "function") settle();
+    else if (SAMPLE) settle();
+    else SAMPLE_WAIT.push(settle);
 
     askBtn.addEventListener("click", function () {
+      if (askBtn.disabled) return;
+      if (!CAN_ASK) { copyOut(); return; }
       var text = q.value.trim();
-      if (!text || !SAMPLE || askBtn.disabled) return;
+      if (!text) { q.focus(); return; }
       q.value = ""; build();
       turn("me").textContent = text;
       turns.push({ role: "user", content: text });
@@ -1382,7 +1395,7 @@ details.dom > summary::-webkit-details-marker { display: none; }
           : "답을 받지 못했습니다" + (err && err.message ? " — " + err.message : "") + ".";
         turns.pop();
       }).then(function () {
-        askBtn.disabled = false; askBtn.textContent = "물어보기";
+        askBtn.disabled = false; askBtn.textContent = "여쭤보기";
         q.focus({ preventScroll: true });
       });
     });
