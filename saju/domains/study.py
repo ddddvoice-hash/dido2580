@@ -267,7 +267,7 @@ def read_study(f: Features) -> DomainReading:
         tips.append(
             f"뚜렷하게 치우친 구조가 없습니다. {josa(best, '이')} 가장 높고 "
             f"{josa(worst, '이')} 가장 낮으니, 공부법을 고를 때 "
-            f"{best}을(를) 쓰는 방식을 먼저 시도하고 {worst}에 기대는 "
+            f"{josa(best, '을')} 쓰는 방식을 먼저 시도하고 {worst}에 기대는 "
             "방식은 뒤로 미루십시오."
         )
         tips.append(

@@ -406,16 +406,19 @@ def overall(
             strength="중", favourable=False))
     for element in el.missing:
         cautions.append(Finding(
-            label=f"{element} 없음",
+            label=f"{element} 거의 없음 ({el.percent[element]:.1f}%)",
             text=f"{element} 기운이 거의 없어 {TERRAIN[element]} 쪽 일과 "
                  f"{DIRECTION[element]} 방위가 낯설게 느껴지기 쉽습니다. "
                  "없다고 못 쓰는 것은 아니고, 저절로 되지 않으니 일부러 들여야 한다는 뜻입니다.",
             strength="약", favourable=False))
+    # 영역마다 가장 센 것 하나씩만 가져온다. 다 담으면 첫 영역(공부운)이
+    # 여섯 자리를 혼자 차지해, 총평이 한 영역의 상세로 쪼그라든다.
     for d in domains:
-        for f in d.unfavourable():
-            if f.strength == "강":
-                cautions.append(Finding(label=f"{d.domain} — {f.label}",
-                                        text=f.text, strength="강", favourable=False))
+        strong = [f for f in d.unfavourable() if f.strength == "강"]
+        if strong:
+            f = strong[0]
+            cautions.append(Finding(label=f"{d.domain} — {f.label}",
+                                    text=f.text, strength="강", favourable=False))
     cautions = cautions[:6]
 
     eras = read_eras(features, yongsin=yongsin, today_year=today_year, ahead=3)
@@ -511,7 +514,10 @@ class YearReading:
     zodiac: str
     stem_god: str
     branch_god: str
-    score: float
+    score: float          # 대운과 세운을 반씩 본 그 해의 점수
+    annual_score: float   # 세운 하나만 본 점수
+    luck_score: float     # 그 해가 걸쳐 있는 대운의 점수
+    luck_ganzhi: str      # 그 대운의 간지
     headline: str
     body: str
     months: list[MonthLuck] = field(default_factory=list)
@@ -551,10 +557,28 @@ def new_year(
     year: int,
     yongsin: YongsinResult | None = None,
 ) -> YearReading:
-    """한 해의 운세 — 세운 하나를 열두 달까지 풀어 적는다."""
+    """한 해의 운세 — 세운 하나를 열두 달까지 풀어 적는다.
+
+    점수는 세운만 보지 않는다. 그 해는 대운 위에서 지나가므로, 「시기」가
+    대운과 세운을 반씩 보는 것과 같은 잣대로 둘을 반씩 본다. 세운만 보면
+    대운이 순풍인 해가 통째로 역풍으로 뒤집혀 읽힌다.
+    """
     yongsin = yongsin or determine_yongsin(features)
     annual = annual_periods(features, year, 1)[0]
-    score = fortune_score(features, annual, yongsin)
+    annual_score = fortune_score(features, annual, yongsin)
+
+    # 어느 대운에 걸친 해인지는 「시기」의 luck_for 와 똑같이 센다. 다른 잣대를
+    # 쓰면 같은 절 안에서 점수는 을유, 신호의 근거는 갑신이라고 적히게 된다.
+    birth_year = features.saju.time_info.wall.year
+    age_in_year = year - birth_year
+    luck = None
+    for period in luck_periods(features):
+        if period.start_age is not None and period.start_age <= age_in_year < period.start_age + 10:
+            luck = period
+            break
+    luck_score = fortune_score(features, luck, yongsin) if luck else annual_score
+    luck_ganzhi = luck.ganzhi if luck else ""
+    score = (luck_score + annual_score) / 2
 
     headline = (
         f"{year}년 {annual.ganzhi}년 — 천간 {annual.stem_god}, "
@@ -637,7 +661,9 @@ def new_year(
         year=year, ganzhi=annual.ganzhi,
         zodiac=K.ZODIAC[K.BRANCHES.index(annual.pillar.branch)],
         stem_god=annual.stem_god, branch_god=annual.branch_god,
-        score=score, headline=headline, body=" ".join(body_parts),
+        score=score, annual_score=annual_score,
+        luck_score=luck_score, luck_ganzhi=luck_ganzhi,
+        headline=headline, body=" ".join(body_parts),
         months=months, events=events, do=do, dont=dont,
     )
 
@@ -719,7 +745,7 @@ def affinities(
         Affinity("때", _SEASON_TIME[primary], f"{primary} 기운이 선 시기와 시간대입니다. 중요한 일을 이때로 미십시오."),
         Affinity("터", TERRAIN[primary], f"{primary}에 맞는 지형입니다."),
         Affinity("일", _WORK[primary], f"용신 {primary}의 성질에 맞는 분야입니다."),
-        Affinity("음식", _FOOD[primary], f"{primary}를 북돋우는 맛입니다. 약이 아니라 기울기를 맞추는 정도로 봅니다."),
+        Affinity("음식", _FOOD[primary], f"{josa(primary, '을')} 북돋우는 맛입니다. 약이 아니라 기울기를 맞추는 정도로 봅니다."),
         Affinity("사람", _PEOPLE[primary], f"내게 없는 {primary} 기운을 끌고 오는 사람입니다."),
     ]
     if second:

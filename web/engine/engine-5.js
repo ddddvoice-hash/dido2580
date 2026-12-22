@@ -145,7 +145,7 @@ function readStudy(f) {
     const best = axisKeys.reduce((a, b) => f.axes[a] >= f.axes[b] ? a : b);
     const worst = axisKeys.reduce((a, b) => f.axes[a] <= f.axes[b] ? a : b);
     tips.push(`뚜렷하게 치우친 구조가 없습니다. ${josa(best, "이")} 가장 높고 `
-      + `${josa(worst, "이")} 가장 낮으니, 공부법을 고를 때 ${best}을(를) 쓰는 방식을 `
+      + `${josa(worst, "이")} 가장 낮으니, 공부법을 고를 때 ${josa(best, "을")} 쓰는 방식을 `
       + `먼저 시도하고 ${worst}에 기대는 방식은 뒤로 미루십시오.`);
     tips.push("치우침이 없다는 것은 어느 공부법이든 적당히 통한다는 뜻이기도 합니다. 방법을 고르는 데 시간을 쓰기보다 하나를 정해 분량을 채우는 쪽이 이 유형에는 효율이 높습니다.");
   }

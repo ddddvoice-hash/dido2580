@@ -22,6 +22,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from . import constants as K
+from .korean import josa
 from .features import Features
 
 __all__ = ["YongsinResult", "DIRECTION", "COLOR", "SEASON_NEED", "determine_yongsin"]
@@ -122,18 +123,18 @@ def determine_yongsin(features: Features) -> YongsinResult:
         pool = sorted(drains, key=lambda e: -ep.percent[e])
         eokbu = pool[0]
         reasons.append(
-            f"일간 {dm_el}이(가) {ep.strength_label}({ep.strength_ratio:.0%})이라 "
+            f"일간 {josa(dm_el, '이')} {ep.strength_label}({ep.strength_ratio:.0%})이라 "
             f"기운을 빼주는 쪽이 필요합니다. 설기·극제하는 "
-            f"{'·'.join(drains)} 중 세력이 남아 있는 {eokbu}을(를) 억부용신으로 봅니다."
+            f"{'·'.join(drains)} 중 세력이 남아 있는 {josa(eokbu, '을')} 억부용신으로 봅니다."
         )
         eokbu_avoid = supports[:]
     else:
         pool = sorted(supports, key=lambda e: -ep.percent[e])
         eokbu = pool[0]
         reasons.append(
-            f"일간 {dm_el}이(가) {ep.strength_label}({ep.strength_ratio:.0%})이라 "
+            f"일간 {josa(dm_el, '이')} {ep.strength_label}({ep.strength_ratio:.0%})이라 "
             f"받쳐 주는 쪽이 필요합니다. 생조하는 "
-            f"{'·'.join(supports)} 중 {eokbu}을(를) 억부용신으로 봅니다."
+            f"{'·'.join(supports)} 중 {josa(eokbu, '을')} 억부용신으로 봅니다."
         )
         eokbu_avoid = drains[:]
 
@@ -142,7 +143,7 @@ def determine_yongsin(features: Features) -> YongsinResult:
     if johu:
         season = "겨울" if month_branch in ("해", "자", "축") else "여름"
         reasons.append(
-            f"{month_branch}월({season}) 생이라 조후로는 {johu}이(가) 필요합니다."
+            f"{month_branch}월({season}) 생이라 조후로는 {josa(johu, '이')} 필요합니다."
         )
 
     # --- 둘을 조정 ---
@@ -156,15 +157,15 @@ def determine_yongsin(features: Features) -> YongsinResult:
         if ep.percent[johu] < 12.0:
             primary, method = johu, "조후"
             reasons.append(
-                f"억부는 {eokbu}을(를) 가리키지만 조후에 필요한 {johu}이(가) "
-                f"{ep.percent[johu]:.1f}%로 거의 없어, 조후를 앞세워 {johu}을(를) "
+                f"억부는 {josa(eokbu, '을')} 가리키지만 조후에 필요한 {josa(johu, '이')} "
+                f"{ep.percent[johu]:.1f}%로 거의 없어, 조후를 앞세워 {josa(johu, '을')} "
                 "용신으로 잡았습니다. 유파에 따라 결론이 갈리는 지점입니다."
             )
         else:
             primary, method = eokbu, "억부"
             reasons.append(
-                f"조후로는 {johu}이(가) 필요하나 이미 {ep.percent[johu]:.1f}% 있어, "
-                f"억부를 따라 {eokbu}을(를) 용신으로 잡았습니다."
+                f"조후로는 {josa(johu, '이')} 필요하나 이미 {ep.percent[johu]:.1f}% 있어, "
+                f"억부를 따라 {josa(eokbu, '을')} 용신으로 잡았습니다."
             )
 
     avoid = [e for e in (eokbu_avoid if method != "조후" else [K.ke_from(primary)])

@@ -116,7 +116,7 @@ function judgeTransformation(saju, becomes) {
     }
     if (rooted) break;
   }
-  if (!rooted) reasons.push(`${target}이(가) 원국에 뿌리내리지 못함`);
+  if (!rooted) reasons.push(`${josa(target, "이")} 원국에 뿌리내리지 못함`);
 
   return [gotMonth && rooted,
     (gotMonth && rooted) ? "월령과 뿌리를 모두 얻어 화(化)함"

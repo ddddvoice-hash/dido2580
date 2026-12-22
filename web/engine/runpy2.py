@@ -49,6 +49,8 @@ def one(case, partner=None):
         "year": {"year": yr.year, "ganzhi": yr.ganzhi, "zodiac": yr.zodiac,
                  "stemGod": yr.stem_god, "branchGod": yr.branch_god,
                  "score": pf(yr.score), "grade": yr.grade,
+                 "annualScore": pf(yr.annual_score), "luckScore": pf(yr.luck_score),
+                 "luckGanzhi": yr.luck_ganzhi,
                  "headline": yr.headline, "body": yr.body,
                  "months": [[m.order, m.branch, m.ganzhi, m.label, pf(m.score),
                              m.grade, m.note, m.start.isoformat(), m.end.isoformat()]

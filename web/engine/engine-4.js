@@ -28,23 +28,23 @@ function determineYongsin(f) {
   if (ep.isStrong) {
     const pool = drains.slice().sort((a, b) => (-ep.percent[a]) - (-ep.percent[b]));
     eokbu = pool[0];
-    reasons.push(`일간 ${dmEl}이(가) ${ep.strengthLabel}(${pct0(ep.strengthRatio)})이라 `
+    reasons.push(`일간 ${josa(dmEl, "이")} ${ep.strengthLabel}(${pct0(ep.strengthRatio)})이라 `
       + `기운을 빼주는 쪽이 필요합니다. 설기·극제하는 ${drains.join("·")} 중 `
-      + `세력이 남아 있는 ${eokbu}을(를) 억부용신으로 봅니다.`);
+      + `세력이 남아 있는 ${josa(eokbu, "을")} 억부용신으로 봅니다.`);
     eokbuAvoid = supports.slice();
   } else {
     const pool = supports.slice().sort((a, b) => (-ep.percent[a]) - (-ep.percent[b]));
     eokbu = pool[0];
-    reasons.push(`일간 ${dmEl}이(가) ${ep.strengthLabel}(${pct0(ep.strengthRatio)})이라 `
+    reasons.push(`일간 ${josa(dmEl, "이")} ${ep.strengthLabel}(${pct0(ep.strengthRatio)})이라 `
       + `받쳐 주는 쪽이 필요합니다. 생조하는 ${supports.join("·")} 중 `
-      + `${eokbu}을(를) 억부용신으로 봅니다.`);
+      + `${josa(eokbu, "을")} 억부용신으로 봅니다.`);
     eokbuAvoid = drains.slice();
   }
 
   const johu = T.SEASON_NEED[monthBranch];
   if (johu) {
     const season = ["해", "자", "축"].includes(monthBranch) ? "겨울" : "여름";
-    reasons.push(`${monthBranch}월(${season}) 생이라 조후로는 ${johu}이(가) 필요합니다.`);
+    reasons.push(`${monthBranch}월(${season}) 생이라 조후로는 ${josa(johu, "이")} 필요합니다.`);
   }
 
   let primary, method;
@@ -54,13 +54,13 @@ function determineYongsin(f) {
     reasons.push("억부와 조후가 같은 오행을 가리켜 용신이 뚜렷합니다.");
   } else if (ep.percent[johu] < 12.0) {
     primary = johu; method = "조후";
-    reasons.push(`억부는 ${eokbu}을(를) 가리키지만 조후에 필요한 ${johu}이(가) `
-      + `${fmt(ep.percent[johu], 1)}%로 거의 없어, 조후를 앞세워 ${johu}을(를) `
+    reasons.push(`억부는 ${josa(eokbu, "을")} 가리키지만 조후에 필요한 ${josa(johu, "이")} `
+      + `${fmt(ep.percent[johu], 1)}%로 거의 없어, 조후를 앞세워 ${josa(johu, "을")} `
       + "용신으로 잡았습니다. 유파에 따라 결론이 갈리는 지점입니다.");
   } else {
     primary = eokbu; method = "억부";
-    reasons.push(`조후로는 ${johu}이(가) 필요하나 이미 ${fmt(ep.percent[johu], 1)}% 있어, `
-      + `억부를 따라 ${eokbu}을(를) 용신으로 잡았습니다.`);
+    reasons.push(`조후로는 ${josa(johu, "이")} 필요하나 이미 ${fmt(ep.percent[johu], 1)}% 있어, `
+      + `억부를 따라 ${josa(eokbu, "을")} 용신으로 잡았습니다.`);
   }
 
   const avoidSrc = method !== "조후" ? eokbuAvoid : [keFrom(primary)];

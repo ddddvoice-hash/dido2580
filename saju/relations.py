@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from itertools import combinations
 
 from . import constants as K
+from .korean import josa
 
 __all__ = [
     "Relation",
@@ -369,7 +370,7 @@ def judge_transformation(saju, relation: Relation) -> tuple[bool, str]:
         if rooted:
             break
     if not rooted:
-        reasons.append(f"{target}이(가) 원국에 뿌리내리지 못함")
+        reasons.append(f"{josa(target, '이')} 원국에 뿌리내리지 못함")
 
     # 3. 방해 — 합을 맺은 자리가 충을 맞고 있는가
     return (got_month and rooted,

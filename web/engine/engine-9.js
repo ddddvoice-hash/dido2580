@@ -225,16 +225,18 @@ function overall(f, y, domains, todayYear) {
             `${T.AXES[name] || name} 쪽이 ${fmt(score, 0)}점으로 얇습니다. `
             + "타고나 메우기보다 방법과 습관으로 대신하는 편이 빠릅니다.", "중", false));
   for (const element of el.missing) {
-    cautions.push(Finding(`${element} 없음`,
+    cautions.push(Finding(`${element} 거의 없음 (${fmt(el.percent[element], 1)}%)`,
       `${element} 기운이 거의 없어 ${T.TERRAIN[element]} 쪽 일과 `
       + `${T.DIRECTION[element]} 방위가 낯설게 느껴지기 쉽습니다. `
       + "없다고 못 쓰는 것은 아니고, 저절로 되지 않으니 일부러 들여야 한다는 뜻입니다.",
       "약", false));
   }
-  for (const d of domains)
-    for (const fd of d.findings)
-      if (fd.favourable === false && fd.strength === "강")
-        cautions.push(Finding(`${d.domain} — ${fd.label}`, fd.text, "강", false));
+  // 영역마다 가장 센 것 하나씩만. 다 담으면 첫 영역이 여섯 자리를 혼자 차지한다.
+  for (const d of domains) {
+    const strong = d.findings.filter((fd) => fd.favourable === false && fd.strength === "강");
+    if (strong.length)
+      cautions.push(Finding(`${d.domain} — ${strong[0].label}`, strong[0].text, "강", false));
+  }
   cautions = cautions.slice(0, 6);
 
   const eras = readEras(f, y, todayYear, 3);
@@ -280,7 +282,18 @@ const monthLabel = (m) => {
 function newYear(f, year, y) {
   y = y || determineYongsin(f);
   const annual = annualPeriods(f, year, 1)[0];
-  const score = fortuneScore(f, annual, y);
+  const annualScore = fortuneScore(f, annual, y);
+
+  // 그 해는 대운 위에서 지나간다. 「시기」와 같은 잣대로 둘을 반씩 본다.
+  const ageInYear = year - f.saju.timeInfo.wall.y;
+  let luckNY = null;
+  for (const period of luckPeriods(f)) {
+    if (period.startAge !== null && period.startAge <= ageInYear
+        && ageInYear < period.startAge + 10) { luckNY = period; break; }
+  }
+  const luckScore = luckNY ? fortuneScore(f, luckNY, y) : annualScore;
+  const luckGanzhi = luckNY ? luckNY.ganzhi : "";
+  const score = (luckScore + annualScore) / 2;
 
   const headline = `${year}년 ${annual.ganzhi}년 — 천간 ${annual.stemGod}, `
     + `지지 ${annual.branchGod}. ${fortuneGrade(score)}입니다.`;
@@ -354,7 +367,8 @@ function newYear(f, year, y) {
     year, ganzhi: annual.ganzhi,
     zodiac: T.ZODIAC[T.BRANCHES.indexOf(annual.pillar.branch)],
     stemGod: annual.stemGod, branchGod: annual.branchGod,
-    score, grade: fortuneGrade(score), headline, body: body.join(" "),
+    score, annualScore, luckScore, luckGanzhi,
+    grade: fortuneGrade(score), headline, body: body.join(" "),
     months, events, do: do_, dont, bestMonths: best, hardMonths: hard,
   };
 }
@@ -375,7 +389,7 @@ function affinities(f, y) {
     Affinity("때", T.SEASON_TIME[primary], `${primary} 기운이 선 시기와 시간대입니다. 중요한 일을 이때로 미십시오.`),
     Affinity("터", T.TERRAIN[primary], `${primary}에 맞는 지형입니다.`),
     Affinity("일", T.WORK[primary], `용신 ${primary}의 성질에 맞는 분야입니다.`),
-    Affinity("음식", T.FOOD[primary], `${primary}를 북돋우는 맛입니다. 약이 아니라 기울기를 맞추는 정도로 봅니다.`),
+    Affinity("음식", T.FOOD[primary], `${josa(primary, "을")} 북돋우는 맛입니다. 약이 아니라 기울기를 맞추는 정도로 봅니다.`),
     Affinity("사람", T.PEOPLE[primary], `내게 없는 ${primary} 기운을 끌고 오는 사람입니다.`),
   ];
   if (second) {

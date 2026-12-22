@@ -266,3 +266,21 @@ def test_리포트에_빈_자리가_남지_않는다(chart):
     for marker in ("■ 총평", "■ 지나온 대운", "■ 가까이할 것", "■ 멀리할 것",
                    "■ 2027년 운세", "■ 2027년 토정비결", "■ 국가별 외국 인연"):
         assert marker in out, f"{marker} 꼭지가 없습니다"
+
+
+def test_신년_점수는_대운과_세운을_반씩_본다(chart):
+    """세운만 보면 대운이 순풍인 해가 통째로 역풍으로 뒤집혀 읽힌다."""
+    year = new_year(chart, 2027)
+    assert year.score == pytest.approx((year.luck_score + year.annual_score) / 2)
+    lo, hi = sorted((year.luck_score, year.annual_score))
+    assert lo <= year.score <= hi
+    assert year.luck_ganzhi, "그 해가 걸친 대운의 간지가 비어 있습니다"
+    assert year.grade == fortune_grade(year.score)
+
+
+def test_총평의_살펴볼_자리는_한_영역이_독차지하지_않는다(chart):
+    """영역마다 하나씩만 가져온다. 다 담으면 첫 영역이 여섯 자리를 혼자 먹는다."""
+    verdict = overall(chart)
+    from_domain = [c.label for c in verdict.cautions if " — " in c.label]
+    names = [label.split(" — ")[0] for label in from_domain]
+    assert len(names) == len(set(names)), f"같은 영역이 여러 번 들어왔습니다: {names}"

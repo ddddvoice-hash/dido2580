@@ -43,6 +43,7 @@ function one(c, partner) {
       cautions: v.cautions.map((x) => [x.label, x.text, x.strength, fb(x.favourable)]) },
     year: { year: yr.year, ganzhi: yr.ganzhi, zodiac: yr.zodiac,
       stemGod: yr.stemGod, branchGod: yr.branchGod, score: pf(yr.score), grade: yr.grade,
+      annualScore: pf(yr.annualScore), luckScore: pf(yr.luckScore), luckGanzhi: yr.luckGanzhi,
       headline: yr.headline, body: yr.body,
       months: yr.months.map((m) => [m.order, m.branch, m.ganzhi, m.label, pf(m.score),
         m.grade, m.note, API.dayIso(m.start), API.dayIso(m.end)]),
