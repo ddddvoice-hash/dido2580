@@ -188,6 +188,9 @@ def tojeong(
     stems = stem_numbers or STEM_NUMBER
     branches = branch_numbers or BRANCH_NUMBER
 
+    if year < birth.year:
+        raise ValueError(f"{year}년은 태어나기 전입니다 (출생 {birth.year}년)")
+
     birth_lunar = to_lunar(birth)
     korean_age = year - birth.year + 1
 

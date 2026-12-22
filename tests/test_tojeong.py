@@ -111,7 +111,9 @@ def test_괘가_고르게_퍼진다():
     assert {n % 10 for n in seen} == set(range(1, 4))
     assert len({n // 10 % 10 for n in seen}) >= 5
 
-    across = {tojeong(date(1950 + i, 1 + i % 12, 1 + i % 27), 2020 + i % 9).middle
+    # 묻는 해는 늘 태어난 해 이후여야 한다. 중괘는 월건과 그 달 날수에서만
+    # 나오므로, 해를 생년에 붙여 움직여도 보려는 것은 그대로 본다.
+    across = {tojeong(date(1950 + i, 1 + i % 12, 1 + i % 27), 1950 + i + i % 9).middle
               for i in range(96)}
     assert across == set(range(1, 7)), f"여러 해에 걸쳐도 중괘가 {sorted(across)}뿐입니다"
 
@@ -142,3 +144,12 @@ def test_원문이_아님을_밝힌다():
     assert str(h.number) in h.note
     assert len(h.verse) == 4
     assert all(v.strip() for v in h.verse)
+
+
+def test_태어나기_전_해는_거절한다():
+    """한국 나이가 0 이하가 되면 괘가 음수로 떨어진다. 아예 막는다."""
+    born = date(1990, 5, 15)
+    with pytest.raises(ValueError, match="태어나기 전"):
+        tojeong(born, 1989)
+    # 태어난 해는 한국 나이 1세로 셈이 선다.
+    assert tojeong(born, 1990).number > 0
