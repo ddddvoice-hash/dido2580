@@ -1179,7 +1179,7 @@ details.dom > summary::-webkit-details-marker { display: none; }
       + '<textarea id="askq" placeholder="\ub9c8\uc74c\uc5d0 \ub0a8\uc740 \uc77c\uc744 \uc801\uc73c\uc2ed\uc2dc\uc624."></textarea>'
       + '<div class="row"><span class="done" id="askdone" hidden>\ubcf5\uc0ac\ud588\uc2b5\ub2c8\ub2e4</span>'
       + '<span class="spacer"></span>'
-      + '<button class="go" id="askask" type="button" disabled>\uc5ec\ucabc\ubcf4\uae30</button></div>'
+      + '<button class="go" id="askask" type="button">여쭈어보기</button></div>'
       + '<p class="note" id="asknote" hidden></p>'
       + '<details><summary>\ubd99\uc5ec\ub123\uc744 \ub0b4\uc6a9 \ubcf4\uae30 \u2014 \ub2e4\ub978 \ub300\ud654\ucc3d\uc73c\ub85c \uac00\uc838\uac08 \ub54c</summary>'
       + '<div class="row"><label><input type="checkbox" id="askinc" checked> \uba85\uc2dd \uc694\uc57d \ud568\uaed8 \ubcf5\uc0ac</label></div>'
@@ -1238,14 +1238,21 @@ details.dom > summary::-webkit-details-marker { display: none; }
      숨겨 두었다가 답이 오면 그때 보인다. 어느 쪽이든 붙여넣기용 복사는 늘 된다.
 
      답글은 Claude 가 쓴 글이다. 마크업으로 보지 않고 textContent 로만 넣는다. */
-  var SAMPLE = null, SAMPLE_WAIT = [];
+  /* claude.use 는 늦게 답하고, 여쭐 자리가 없으면 1분이 넘도록 답이 없을
+     수도 있다. 그동안 단추를 죽여 두면 눌러도 아무 일이 없는 것처럼 보인다.
+     단추는 늘 살려 두고, 아직 모르는 채로 누르면 그때 기다린다. */
+  var SAMPLE = null, SAMPLE_WAIT = [], SAMPLE_DONE = true;
   var SAVER = null, SAVER_WAIT = [];
   (function () {
     if (typeof claude === "undefined" || !claude || typeof claude.use !== "function") return;
+    SAMPLE_DONE = false;
     claude.use("sample").then(function (s) {
-      SAMPLE = s || null;
+      SAMPLE = s || null; SAMPLE_DONE = true;
       SAMPLE_WAIT.splice(0).forEach(function (fn) { fn(); });
-    }, function () { SAMPLE = null; });
+    }, function () {
+      SAMPLE = null; SAMPLE_DONE = true;
+      SAMPLE_WAIT.splice(0).forEach(function (fn) { fn(); });
+    });
     claude.use("downloads").then(function (d) {
       SAVER = d || null;
       SAVER_WAIT.splice(0).forEach(function (fn) { fn(); });
@@ -1483,7 +1490,7 @@ details.dom > summary::-webkit-details-marker { display: none; }
     }
     q.addEventListener("input", build);
     q.addEventListener("keydown", function (e) {
-      if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && CAN_ASK) {
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
         e.preventDefault(); askBtn.click();
       }
     });
@@ -1558,26 +1565,25 @@ details.dom > summary::-webkit-details-marker { display: none; }
       if (!el.childNodes.length) el.textContent = text;
     }
 
-    /* 단추는 하나다. 여쭐 수 있는 자리에서는 「여쭤보기」, 그 자리가 열리지
+    /* 단추는 하나다. 여쭐 수 있는 자리에서는 「여쭈어보기」, 그 자리가 열리지
        않는 곳에서는 「복사하기」가 된다. 어느 쪽이든 길이 막히지는 않는다. */
-    var CAN_ASK = false;
     function settle() {
-      CAN_ASK = !!SAMPLE;
-      askBtn.disabled = false;
-      askBtn.textContent = CAN_ASK ? "여쭤보기" : "복사하기";
-      if (!CAN_ASK) {
-        var n = $("asknote");
-        n.textContent = "이 자리에서는 바로 여쭙지 못합니다. 복사해 다른 대화창에 붙여넣으십시오.";
-        n.hidden = false;
-      }
+      if (SAMPLE) { askBtn.textContent = "여쭈어보기"; return; }
+      askBtn.textContent = "복사하기";
+      var n = $("asknote");
+      n.textContent = "이 자리에서는 바로 여쭙지 못합니다. 복사해 다른 대화창에 붙여넣으십시오.";
+      n.hidden = false;
     }
-    if (typeof claude === "undefined" || !claude || typeof claude.use !== "function") settle();
-    else if (SAMPLE) settle();
-    else SAMPLE_WAIT.push(settle);
+    if (SAMPLE_DONE) settle(); else SAMPLE_WAIT.push(settle);
 
-    askBtn.addEventListener("click", function () {
+    function onAsk() {
       if (askBtn.disabled) return;
-      if (!CAN_ASK) { copyOut(); return; }
+      if (!SAMPLE_DONE) {              /* 아직 모른다 — 알게 되면 그때 간다 */
+        askBtn.disabled = true; askBtn.textContent = "잠시만요";
+        SAMPLE_WAIT.push(function () { askBtn.disabled = false; settle(); onAsk(); });
+        return;
+      }
+      if (!SAMPLE) { copyOut(); return; }
       var text = q.value.trim();
       if (!text) { q.focus(); return; }
       q.value = ""; build();
@@ -1609,10 +1615,11 @@ details.dom > summary::-webkit-details-marker { display: none; }
           : "답을 받지 못했습니다" + (err && err.message ? " — " + err.message : "") + ".";
         turns.pop();
       }).then(function () {
-        askBtn.disabled = false; askBtn.textContent = "여쭤보기";
+        askBtn.disabled = false; askBtn.textContent = "여쭈어보기";
         q.focus({ preventScroll: true });
       });
-    });
+    }
+    askBtn.addEventListener("click", onAsk);
 
     build();
   }
