@@ -1215,10 +1215,18 @@ details.dom > summary::-webkit-details-marker { display: none; }
             + '<span class="eg"><b>예</b>' + esc(G[k][2]) + "</span></div></details>";
         }).join("") + "</div></section>");
 
+    html.push('<section id="sec-save">' + h2("\uc801\uc5b4 \ub450\uae30", "\u6301\u53c2")
+      + '<p class="lede">\uc704\uc5d0 \ud478\ub978 \uac83\uc744 \uccab \uc904\ubd80\ud130 \ub05d\uae4c\uc9c0 \ud558\ub098\ub85c \ubb36\uc5b4 \ub0b4\ub824\ubc1b\uc2b5\ub2c8\ub2e4. '
+      + '\uc0b0\uc2e0\ub839\uacfc \ub098\ub208 \uc774\uc57c\uae30\ub3c4 \ud568\uaed8 \ub4e4\uc5b4\uac11\ub2c8\ub2e4. '
+      + '\uae00\ub9cc \ub0a8\uc73c\ubbc0\ub85c \uc5b4\ub290 \ud3b8\uc9d1\uae30\ub85c\ub098 \uc5f4\ub9bd\ub2c8\ub2e4.</p>'
+      + '<div class="row"><span class="spacer"></span>'
+      + '<button class="go" id="savemd" type="button">.md \ub85c \uc800\uc7a5</button></div></section>');
+
     out.innerHTML = html.join("");
     if (easy.checked) markTerms(out);
     wirePair(f);
     wireAsk(SUM);
+    wireSave(f);
   }
 
   /* ── 두 사람의 궁합 ─────────────────────────────────────────── */
@@ -1231,12 +1239,17 @@ details.dom > summary::-webkit-details-marker { display: none; }
 
      답글은 Claude 가 쓴 글이다. 마크업으로 보지 않고 textContent 로만 넣는다. */
   var SAMPLE = null, SAMPLE_WAIT = [];
+  var SAVER = null, SAVER_WAIT = [];
   (function () {
     if (typeof claude === "undefined" || !claude || typeof claude.use !== "function") return;
     claude.use("sample").then(function (s) {
       SAMPLE = s || null;
       SAMPLE_WAIT.splice(0).forEach(function (fn) { fn(); });
     }, function () { SAMPLE = null; });
+    claude.use("downloads").then(function (d) {
+      SAVER = d || null;
+      SAVER_WAIT.splice(0).forEach(function (fn) { fn(); });
+    }, function () { SAVER = null; });
   })();
 
   var ASK_HEAD = [
@@ -1255,6 +1268,207 @@ details.dom > summary::-webkit-details-marker { display: none; }
     "  그냥 들어달라는 말에는 되묻지 않습니다.",
     "- 목록이나 표를 쓰지 말고, 두세 문단의 보통 글로 적습니다.",
   ].join("\n");
+
+  /* 읽은 것을 통째로 글로 옮긴다.
+
+     쪽을 그대로 걷는다 — 따로 적어 둔 사본이 아니라 눈에 보이는 그것이다.
+     그래야 한 군데를 고쳐도 저장본이 어긋나지 않는다. 누르는 것(폼·꼬리표·
+     적는 칸·단추)은 글로 옮길 것이 없으니 뺀다. */
+  var MD_SKIP = /^(?: |.*\s)(?:chips|row|pf|sanshin|note-skip)(?:\s|$)/;
+
+  function mdText(n) {
+    /* textContent 는 글마디를 그냥 잇는다. 「자식·말년」과 「46세~」 사이에
+       아무것도 없어 붙어 버리므로, 글마디마다 사이를 둔다. */
+    if (!n) return "";
+    if (n.nodeType === 3) return (n.nodeValue || "").replace(/\s+/g, " ");
+    if (n.nodeType !== 1) return "";
+    var o = "";
+    Array.prototype.forEach.call(n.childNodes, function (c) {
+      if (c.nodeType === 3) { o += (c.nodeValue || "").replace(/\s+/g, " "); return; }
+      if (c.nodeType !== 1) return;
+      if (c.tagName === "BR") { o += " "; return; }
+      var d = "";
+      try { d = getComputedStyle(c).display; } catch (e) { d = "block"; }
+      if (d === "none") return;
+      /* 줄 안에 흐르는 것(굵은 글씨, 말풀이 단추)은 붙여 두고, 줄을 가르는
+         것만 사이를 둔다. 둘을 가리지 않으면 「일주이며」가 「일주 이며」가
+         되거나 「자식·말년46세~」가 붙어 버린다. */
+      var flow = d === "inline" || /^(?:B|I|EM|STRONG|A|SMALL|CODE|BUTTON)$/.test(c.tagName);
+      o += (flow ? "" : " ") + mdText(c) + (flow ? "" : " ");
+    });
+    return o.replace(/\s+/g, " ").trim();
+  }
+
+  function mdCell(el) {
+    /* 한 칸의 여러 줄을 가운뎃점으로 잇는다. 첫 줄은 이름이니 굵게. */
+    var parts = [];
+    each(el.children, function (c) { var t = mdText(c); if (t) parts.push(t); });
+    var whole = mdText(el);
+    if (!parts.length) return whole ? "- " + whole : "";
+    if (parts.join("").length < whole.replace(/[\s·—]/g, "").length * 0.6) return "- " + whole;
+    if (parts.length === 1) return "- " + parts[0];
+    return "- **" + parts[0] + "** — " + parts.slice(1).join(" · ");
+  }
+
+  function each(list, fn) { Array.prototype.forEach.call(list || [], fn); }
+
+  function mdWalk(el, L) {
+    var tag = el.tagName, cls = " " + (el.className || "") + " ";
+    if (el.hidden || tag === "BUTTON" || tag === "TEXTAREA" || tag === "INPUT"
+        || tag === "SELECT" || tag === "FORM" || tag === "LABEL" || tag === "IMG") return;
+    if (MD_SKIP.test(cls)) return;
+    if (el.id === "asknote" || / hint /.test(cls)) return;
+    if (tag === "DETAILS") {
+      var sm = el.querySelector("summary");
+      if (sm && mdText(sm).indexOf("붙여넣을 내용") === 0) return;
+    }
+
+    if (tag === "H2") {
+      var hj = el.querySelector(".hj");
+      var ttl = el.firstChild ? mdText(el.firstChild) : mdText(el);
+      L.push("", ("## " + ttl + (hj ? " (" + mdText(hj) + ")" : "")).replace(/\s+/g, " "), "");
+      return;
+    }
+    if (tag === "H3" || tag === "SUMMARY") { var t = mdText(el); if (t) L.push("", "### " + t, ""); return; }
+    if (/ plain /.test(cls)) {
+      /* 본문은 <b>쉽게 말하면</b> 과 맨글이 섞여 있고, 예시만 .eg 에 따로 있다.
+         아이만 훑으면 본문을 통째로 놓친다. */
+      var eg = el.querySelector(".eg"), egT = eg ? mdText(eg) : "";
+      var body = mdText(el);
+      if (egT && body.slice(-egT.length) === egT) body = body.slice(0, -egT.length).trim();
+      if (body) L.push("> " + body);
+      if (egT) L.push(">", "> " + egT);
+      L.push(""); return;
+    }
+    if (tag === "P") { var t3 = mdText(el); if (t3) L.push(t3, ""); return; }
+    if (tag === "UL" || tag === "OL") {
+      each(el.children, function (li) { var t4 = mdText(li); if (t4) L.push("- " + t4); });
+      L.push(""); return;
+    }
+    if (tag === "TABLE") {
+      var rows = el.querySelectorAll("tr"), first = true;
+      each(rows, function (tr) {
+        var c = [];
+        each(tr.children, function (td) { c.push(mdText(td).replace(/\|/g, "\\|")); });
+        if (!c.length) return;
+        L.push("| " + c.join(" | ") + " |");
+        if (first) { L.push("|" + c.map(function () { return " --- "; }).join("|") + "|"); first = false; }
+      });
+      L.push(""); return;
+    }
+    if (/ cols /.test(cls)) {           /* 네 기둥 — 한 기둥을 한 줄로 */
+      each(el.children, function (col) { var line = mdCell(col); if (line) L.push(line); });
+      L.push(""); return;
+    }
+    if (/ gloss /.test(cls)) {
+      each(el.children, function (d) {
+        var sum = d.querySelector("summary"), bod = d.querySelector(".g-body");
+        if (!sum) return;
+        var hj = sum.querySelector(".hj"), hjT = hj ? mdText(hj) : "";
+        var term = mdText(sum);
+        if (hjT && term.slice(-hjT.length) === hjT) term = term.slice(0, -hjT.length).trim();
+        var eg = bod ? bod.querySelector(".eg") : null, egT = eg ? mdText(eg) : "";
+        var def = bod ? mdText(bod) : "";
+        if (egT && def.slice(-egT.length) === egT) def = def.slice(0, -egT.length).trim();
+        egT = egT.replace(/^예\s*/, "");
+        L.push("- **" + term + "**" + (hjT ? " " + hjT : "") + (def ? " — " + def : "")
+          + (egT ? " (예: " + egT + ")" : ""));
+      });
+      L.push(""); return;
+    }
+    if (el.id === "asklog") {
+      if (!el.children.length) return;
+      L.push("", "### 산신령과 나눈 이야기", "");
+      each(el.children, function (turn) {
+        var who = / me /.test(" " + turn.className + " ") ? "나" : "산신령";
+        var body = turn.querySelector(".bub") || turn;
+        var said = [];
+        if (body.children.length) each(body.children, function (c) { var t5 = mdText(c); if (t5) said.push(t5); });
+        if (!said.length) said = [mdText(body)];
+        L.push("**" + who + "** " + said.join("\n\n"), "");
+      });
+      return;
+    }
+
+    /* 그 밖의 묶음: 안에 제목·글월·표·접은 자리가 있으면 더 내려가고,
+       낱칸만 늘어서 있으면 한 칸을 한 줄로 적는다. */
+    var deeper = el.querySelector("h2, h3, p, table, summary, ul, .cols, .plain");
+    if (deeper) { each(el.children, function (c) { mdWalk(c, L); }); return; }
+    each(el.children, function (c) { var line = mdCell(c); if (line) L.push(line); });
+    if (!el.children.length) { var t6 = mdText(el); if (t6) L.push(t6); }
+    L.push("");
+  }
+
+  function hourKnown() {
+    var r = document.querySelector('input[name="hk"]:checked');
+    return !r || r.value === "1";
+  }
+
+  function toMarkdown(f) {
+    var w = f.saju.timeInfo.wall;
+    var two = function (n) { return (n < 10 ? "0" : "") + n; };
+    var born = w.y + "-" + two(w.mo) + "-" + two(w.d)
+      + (hourKnown() ? " " + two(w.h) + ":" + two(w.mi) : " (시각 모름)");
+    var L = ["# 사주명식", "",
+      "- 생년월일시 — " + born,
+      "- 성별 — " + (f.saju.isMale ? "남" : "여"),
+      "- 태어난 곳 — " + (place.options[place.selectedIndex] || {}).text,
+      "- 시각 기준 — " + (basis.options[basis.selectedIndex] || {}).text,
+      "- 자시 학설 — " + (zi.options[zi.selectedIndex] || {}).text,
+      "- 뽑은 날 — " + new Date().toISOString().slice(0, 10), "",
+      "사주팔자 엔진으로 세운 명식과 풀이 전문입니다. 절기 시각은 천문 계산으로 구했고, "
+      + "1908년 이전 지방시와 1948~1988년 서머타임까지 표준시 이력을 따릅니다.", ""];
+    each(out.querySelectorAll("#out > section"), function (sec) {
+      if (sec.id === "sec-save") return;
+      if (sec.id === "sec-ask") {
+        var lg = sec.querySelector("#asklog");
+        if (!lg || !lg.children.length) return;   /* 나눈 이야기가 없으면 절째로 뺀다 */
+        mdWalk(sec.querySelector("h2"), L);
+        mdWalk(lg, L);
+        return;
+      }
+      each(sec.children, function (c) { mdWalk(c, L); });
+    });
+    /* 빈 줄이 세 줄 넘게 이어지지 않도록 */
+    return L.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+  }
+
+  function wireSave(f) {
+    var btn = $("savemd");
+    if (!btn) return;
+    var say = function (t, back) {
+      btn.textContent = t;
+      setTimeout(function () { btn.textContent = back || ".md 로 저장"; }, 2400);
+    };
+    btn.addEventListener("click", function () {
+      var w = f.saju.timeInfo.wall;
+      var two = function (n) { return (n < 10 ? "0" : "") + n; };
+      var name = "사주명식-" + w.y + "-" + two(w.mo) + "-" + two(w.d) + ".md";
+      var text = toMarkdown(f);
+
+      /* 아티팩트 안에서는 보통의 내려받기 고리가 아무 일도 하지 않는다.
+         쪽이 파일을 건네는 길은 이것 하나뿐이고, 보는 사람이 승낙해야
+         저장된다. 그 밖(이 파일을 그냥 열었을 때)에서는 고리로 내린다. */
+      if (SAVER) {
+        btn.disabled = true;
+        SAVER.save({ filename: name, data: text }).then(function () {
+          btn.disabled = false; say("저장했습니다");
+        }, function (err) {
+          btn.disabled = false;
+          var c = err && err.code;
+          say(c === "declined" ? "그만두었습니다" : "저장하지 못했습니다");
+        });
+        return;
+      }
+      var blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 4000);
+      say("내려받았습니다");
+    });
+  }
 
   function wireAsk(summary) {
     var q = $("askq"), inc = $("askinc"), outBox = $("askout"), done = $("askdone");
