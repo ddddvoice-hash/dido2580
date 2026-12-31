@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@300;400;600;900&display=swap">
+<style>
+  :root{
+    --page:#0d2039; --paper:#f6efdd; --paper-in:#fffdf5; --paper-sunk:#ece1c6;
+    --ink:#2b241b; --ink-soft:#5c5143; --ink-faint:#8d8068;
+    --rule:#c9b88f; --gold:#d6b27a; --green:#1f4d3f; --cinnabar:#9c2b1f;
+    --fd:"Gowun Batang","Noto Serif KR",serif; --fb:"Noto Serif KR","Gowun Batang",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:var(--fb)}
+  .s{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--page);color:var(--paper);
+     background-image:
+       repeating-linear-gradient(45deg,rgba(214,178,122,.05) 0 2px,transparent 2px 26px),
+       repeating-linear-gradient(-45deg,rgba(214,178,122,.05) 0 2px,transparent 2px 26px),
+       radial-gradient(120% 70% at 50% 0%,rgba(50,96,150,.3),transparent 62%);
+     margin-bottom:24px}
+  /* 금박 두 겹 테 — 아티팩트의 머리그림과 같은 짜임 */
+  .s::after{content:"";position:absolute;inset:26px;border:2px solid rgba(214,178,122,.55);border-radius:10px;pointer-events:none;z-index:9}
+  .s::before{content:"";position:absolute;inset:38px;border:1px solid rgba(214,178,122,.22);border-radius:5px;pointer-events:none;z-index:9}
+  .pad{position:relative;z-index:3;height:100%;padding:92px 86px;display:flex;flex-direction:column}
+  .eyebrow{display:flex;align-items:center;gap:22px;font-size:25px;letter-spacing:.42em;color:var(--gold);margin-bottom:26px}
+  .eyebrow i{flex:none;width:92px;height:1px;background:var(--gold);opacity:.7}
+  h1{font-family:var(--fd);font-weight:700;letter-spacing:.06em;line-height:1.04;font-size:132px;
+     display:flex;align-items:center;gap:26px;text-shadow:0 3px 18px rgba(0,0,0,.5)}
+  h1 em{flex:none;font-style:normal;font-weight:700;color:#fff;font-size:.2em;line-height:1.18;letter-spacing:.06em;
+        text-align:center;background:var(--cinnabar);border-radius:9px;padding:.42em .46em;text-shadow:none;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+  h2{font-family:var(--fd);font-weight:700;font-size:62px;letter-spacing:.07em;line-height:1.3;
+     display:flex;align-items:center;gap:20px}
+  h2::before{content:"";width:34px;height:22px;flex:none;border-radius:50%;background:var(--cinnabar);
+     box-shadow:inset 0 0 0 4px var(--cinnabar),inset 0 0 0 7px var(--page)}
+  .hj{font-size:.42em;color:var(--gold);font-weight:400;letter-spacing:.24em}
+  .sub{margin-top:34px;font-size:34px;line-height:1.85;color:rgba(244,236,216,.9)}
+  .foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .foot p{font-size:25px;letter-spacing:.06em;color:rgba(214,178,122,.9);line-height:1.7}
+  .seal{flex:none;width:112px;height:112px;border:4px solid var(--cinnabar);color:var(--cinnabar);
+        display:grid;grid-template-columns:1fr 1fr;align-content:center;justify-items:center;
+        font-family:var(--fb);font-weight:900;font-size:36px;line-height:1.05;padding:6px}
+
+  /* 1 — 표지 */
+  #s1 .art{position:absolute;left:0;right:0;top:0;height:64%;z-index:1}
+  #s1 .art img{width:100%;height:100%;object-fit:cover;object-position:64% 34%}
+  #s1 .art::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(11,27,48,.2) 0 42%,rgba(11,27,48,.72) 74%,#0d2039 100%)}
+  #s1 .blk{margin-top:auto}
+  #s1 .foot{margin-top:62px}
+  #s4 .foot{margin-top:40px}
+
+  /* 2 — 무엇이 나오나 */
+  .grid{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+  .it{background:rgba(246,239,221,.055);border:1px solid rgba(201,184,143,.32);border-radius:11px;
+      padding:16px 20px;display:flex;align-items:baseline;gap:12px}
+  .it b{font-family:var(--fd);font-weight:700;font-size:29px;letter-spacing:.04em}
+  .it span{font-size:21px;color:rgba(244,236,216,.62);letter-spacing:.16em}
+  #s2 .foot{margin-top:44px}
+
+  /* 3 — 산신령 */
+  .talk{margin-top:44px;display:flex;flex-direction:column;gap:22px}
+  .me{align-self:flex-end;max-width:72%;background:var(--paper-in);color:var(--ink);
+      border-radius:18px;padding:22px 26px;font-size:29px;line-height:1.7}
+  .sin{display:flex;gap:22px;align-items:flex-start}
+  .sin img{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 26%;flex:none;
+           box-shadow:0 0 0 3px rgba(214,178,122,.5)}
+  .bub{flex:1;background:#11243f;border:1px solid rgba(214,178,122,.25);border-radius:18px;
+       padding:26px 30px;font-size:29px;line-height:1.78;color:#f0e7d4}
+  .bub b{display:block;font-size:21px;letter-spacing:.3em;color:rgba(214,178,122,.95);margin-bottom:14px;font-weight:400}
+
+  /* 4 — 쉬운 말 */
+  .card{margin-top:38px;background:var(--paper);color:var(--ink);border-radius:18px;padding:34px 38px}
+  .card .q{font-family:var(--fd);font-weight:700;font-size:44px;letter-spacing:.06em;margin-bottom:6px}
+  .card .q u{text-decoration:none;border-bottom:3px dotted var(--cinnabar)}
+  .card .hjs{font-size:26px;color:var(--ink-faint);letter-spacing:.2em;margin-bottom:22px}
+  .card .d{font-size:30px;line-height:1.75}
+  .card .eg{margin-top:20px;padding-top:20px;border-top:1px dashed var(--rule);font-size:28px;line-height:1.75;color:var(--ink-soft)}
+  .card .eg b{color:var(--cinnabar);font-weight:600;font-size:.86em;letter-spacing:.12em;margin-right:12px}
+  .cnt{margin-top:34px;text-align:center;font-size:30px;color:rgba(214,178,122,.9);letter-spacing:.1em}
+</style></head><body>
+
+<div class="s" id="s1">
+  <div class="art"><img src="../page/banner.jpg" alt=""></div>
+  <div class="pad">
+    <div class="blk">
+      <p class="eyebrow"><span>만 세 력</span><i></i></p>
+      <h1>사주명식<em>四柱<br>命式</em></h1>
+      <p class="sub">태어난 날과 시각 하나로<br>네 기둥을 세우고, 지나온 세월까지 펼칩니다.</p>
+    </div>
+    <div class="foot">
+      <p>절기는 천문 계산으로 — 밀리초까지<br>1900 ~ 2099년</p>
+      <div class="seal"><span>四</span><span>柱</span><span>命</span><span>式</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="s" id="s2">
+  <div class="pad">
+    <h2>무엇이 나오나 <span class="hj">目次</span></h2>
+    <div class="grid">
+      <div class="it"><b>명식</b><span>命式</span></div>
+      <div class="it"><b>총평</b><span>總評</span></div>
+      <div class="it"><b>대운·세운</b><span>大運</span></div>
+      <div class="it"><b>지나온 대운</b><span>歷程</span></div>
+      <div class="it"><b>음양오행</b><span>五行</span></div>
+      <div class="it"><b>십성</b><span>十星</span></div>
+      <div class="it"><b>궁위</b><span>宮位</span></div>
+      <div class="it"><b>신살</b><span>神殺</span></div>
+      <div class="it"><b>합충형해파</b><span>合沖</span></div>
+      <div class="it"><b>용신과 방위</b><span>用神</span></div>
+      <div class="it"><b>여덟 영역</b><span>八門</span></div>
+      <div class="it"><b>시기</b><span>時期</span></div>
+      <div class="it"><b>신년운세</b><span>新年</span></div>
+      <div class="it"><b>토정비결</b><span>祕訣</span></div>
+      <div class="it"><b>외국 인연</b><span>異國</span></div>
+      <div class="it"><b>궁합</b><span>宮合</span></div>
+      <div class="it"><b>상담</b><span>相談</span></div>
+      <div class="it"><b>그 해 절기</b><span>節氣</span></div>
+      <div class="it"><b>말풀이</b><span>語釋</span></div>
+      <div class="it"><b>적어 두기</b><span>持参</span></div>
+    </div>
+    <div class="foot">
+      <p>스무 절 · 말풀이 102 낱말<br>모두 한 쪽 안에서</p>
+      <div class="seal"><span>四</span><span>柱</span><span>命</span><span>式</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="s" id="s3">
+  <div class="pad">
+    <h2>산신령과 이야기 <span class="hj">相談</span></h2>
+    <p class="sub" style="margin-top:22px">셈은 결을 말해 줄 뿐입니다.<br>지금 겪고 계신 일은 적어 주셔야 압니다.</p>
+    <div class="talk">
+      <div class="me">계룡시로 이사왔어</div>
+      <div class="sin">
+        <img src="../page/dosa.jpg" alt="">
+        <div class="bub"><b>山神靈</b>기토(己土) 일간이시니 땅의 결을 지니셨습니다. 용신이 금(金)이라 서쪽이 수월한데, 계룡은 그 방위에 닿아 있습니다. 옮기신 뒤로 무엇이 가장 달라졌는지요?</div>
+      </div>
+      <div class="me">일은 풀리는데 사람이 없어요</div>
+      <div class="sin">
+        <img src="../page/dosa.jpg" alt="">
+        <div class="bub"><b>山神靈</b>바라는 것과 지금 둘레가 어긋나 있군요. 명식에 비겁(比劫 · 또래)이 두터운 편이라…</div>
+      </div>
+    </div>
+    <div class="foot">
+      <p>명식을 곁에 두고 답합니다<br>물음은 이어서 계속</p>
+      <div class="seal"><span>四</span><span>柱</span><span>命</span><span>式</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="s" id="s4">
+  <div class="pad">
+    <h2>어려운 말엔 쉬운 말 <span class="hj">語釋</span></h2>
+    <p class="sub" style="margin-top:22px">점선 그어진 글자를 누르면<br>그 자리에서 뜻과 예시가 열립니다.</p>
+    <div class="card">
+      <p class="q"><u>용신</u></p>
+      <p class="hjs">用 神</p>
+      <p class="d">이 사주에 가장 필요한 한 가지 기운.</p>
+      <p class="eg"><b>예</b>싱거운 국에 넣을 소금. 많이가 아니라 ‘이것이’ 필요합니다.</p>
+    </div>
+    <div class="card" style="margin-top:26px">
+      <p class="q"><u>공망</u></p>
+      <p class="hjs">空 亡</p>
+      <p class="d">채워지지 않는 빈자리.</p>
+      <p class="eg"><b>예</b>예약은 돼 있는데 손님이 오지 않은 식탁. 나쁘다기보다 ‘늦게 채우는 자리’로 읽습니다.</p>
+    </div>
+    <div class="foot">
+      <p>이렇게 102 낱말 — 처음 보는 사람도<br>혼자 끝까지 읽습니다</p>
+      <div class="seal"><span>四</span><span>柱</span><span>命</span><span>式</span></div>
+    </div>
+  </div>
+</div>
+
+</body></html>
